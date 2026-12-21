@@ -1,0 +1,56 @@
+# 蘆洲食光 Luzhou Eats
+
+蘆洲人互相分享的美食地圖：依口味、星期、時間篩選，看店家有沒有開，一鍵開 Google 地圖、複製給家人、存成資訊小卡
+
+## 文件
+
+產品規範都在 `docs/`：產品憲章、資料字典、設計系統、互動契約、功能登錄表、差距分析與分階段計畫、回饋閉環、風險管理（`docs/risk-management/`）、品牌語言與文案（`docs/content-design/`）
+更新紀錄見 `CHANGELOG.md`
+
+## 檔案
+
+| 檔案 | 用途 |
+| --- | --- |
+| `index.html` | 整個網站（畫面、樣式、程式都在這裡） |
+| `config.js` | 設定：Google Maps 金鑰、GitHub 專案名稱 |
+| `data/restaurants.json` | 公開店家清單，一行一間 |
+| `data/snapshot.local.json` | 私人 Google 快照（不推上 GitHub） |
+
+## 推上 GitHub 並發佈成網頁
+
+1. 在 GitHub 建一個新的 repository，例如 `luzhou-food-map`（設成 Public）
+2. 把這個資料夾裡的所有檔案上傳（包含 `.nojekyll`）
+3. 到 repository 的 **Settings → Pages**，Source 選 **Deploy from a branch**，Branch 選 `main`、資料夾選 `/ (root)`，按 Save
+4. 一兩分鐘後網址會出現在同一頁，格式是 `https://你的帳號.github.io/luzhou-food-map/`
+
+## 店家資料格式（公開檔）
+
+```json
+{"id":"g5227620093447073866","name":"店名","cuisine":["noodles"],"meals":["latenight"],"diet":["veg"],"url":"https://maps.google.com/?cid=…","placeId":null}
+```
+
+- `cuisine` 口味代碼：noodles 麵食/水餃、rice 滷肉飯/飯類/便當、fried 炸物/串燒/滷味、chinese 中式、hotpot 火鍋、japanese 日式/居酒屋、bbq 燒肉/牛排、italian 義式、thai 泰式、american 美式、brunch 早午餐、drinks 飲品/點心/冰品/咖啡廳/麵包店、healthy 健康餐盒、other 其它
+- `meals` 只放收藏清單特別標記的時段（目前只有 latenight）；其餘時段依營業時間自動判斷
+- `diet` 飲食需求（目前只有 veg），未查證飲食戒律與過敏原
+- 完整欄位說明見 `docs/02-data-dictionary.md`
+
+## 店家資料與 Google 即時讀取（決策 D1）
+
+- 公開的 `data/restaurants.json` 只有店名、分類與 Google 地圖連結
+- `data/snapshot.local.json` 是從 Google 地圖讀到的私人快照，只用來在自己電腦或 Claude 預覽裡看效果，已列入 `.gitignore`，不會推上 GitHub
+- 公開網站要顯示營業時間與位置，需要在 `config.js` 填 Google 金鑰並把 `livePlaces` 改成 `true`
+- 費用提醒：目前設計是「打開店家才查一次」，每次約一筆 Places 查詢；若要讓「營業中」篩選涵蓋全部 216 間店，每位訪客會需要約 216 筆查詢，很快就會超過免費額度，啟用前請先在 Google Cloud 設定每日用量上限與預算警示
+
+## 自動帶入店家資料（選填）
+
+1. 到 Google Cloud Console 建立專案並啟用 **Maps JavaScript API** 與 **Places API (New)**（需要綁定帳單，有每月免費額度，請以 Google 官方說明為準）
+2. 建立 API 金鑰，在「應用程式限制」選 **網站**，只允許 `https://你的帳號.github.io/*`
+3. 把金鑰貼到 `config.js` 的 `googleMapsApiKey`
+
+沒填金鑰也能用：系統會從分享文字讀出店名和地址，營業時間由民眾手動填
+
+## 民眾推薦店家的流程
+
+- 民眾按「存到我的地圖」：只存在他自己的瀏覽器
+- 民眾按「送出推薦給大家」：若 `config.js` 有填 `githubRepo`，會開一張 GitHub Issue，管理者確認後把資料貼進 `data/restaurants.json` 就上線了
+- 系統只接受地址含「蘆洲」的店，其他地區會提示不能放
