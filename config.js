@@ -14,5 +14,16 @@ window.LUZHOU_CONFIG = {
 
   // Google 表單網址（必須是 https://docs.google.com/forms/... 或 https://forms.gle/...）
   // 沒填時，網站只會顯示「回饋表單準備中」，不會出現假的按鈕
-  feedbackFormUrl: ""
+  feedbackFormUrl: "",
+
+  // 「回報營業時間」用的 Google 表單網址（同樣只接受 docs.google.com/forms 或 forms.gle）
+  // 沒填時，店家詳情不會出現回報按鈕
+  reportFormUrl: "",
+
+  // 選填：表單裡「店名」題目的欄位代碼，格式像 "entry.123456789"
+  // 填了之後按回報會自動帶入店名，取得方式見 README.md
+  reportFormNameField: "",
+
+  // 正式網址，用來產生「分享這間店」的連結
+  siteUrl: "https://chennn231-code.github.io/luzhou-eats/"
 };
