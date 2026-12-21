@@ -179,9 +179,10 @@ header .wrap{height:100%;display:flex;align-items:center;gap:18px}
 <section data-view="explore" aria-labelledby="heroTitle">
   <div class="hero">
     <div class="wrap">
+      <p class="vert" aria-hidden="true" data-i="vert">蘆洲・食光・巷口菜單</p>
       <div>
         <p class="kicker" data-i="eyebrow">蘆洲人的美食分享地圖</p>
-        <h1 id="heroTitle"><span data-i="heroT1">今天</span><span data-i="heroT2">想吃什麼</span></h1>
+        <h1 id="heroTitle" tabindex="-1"><span data-i="heroT1">今天</span><span class="mark" data-i="heroT2">想吃什麼</span><span class="stamp" aria-hidden="true">食</span></h1>
         <p class="lead" data-i="heroLead">蘆洲人互相分享的私房好店，轉一下時間，看看哪些店還開著，再傳給家人一起去吃</p>
         <form class="msearch" role="search" data-search>
           <svg aria-hidden="true"><use href="#i-search"/></svg>
@@ -211,13 +212,13 @@ header .wrap{height:100%;display:flex;align-items:center;gap:18px}
       </div>
     </div>
   </div>
-  <div class="sect" id="mealSect"><div class="wrap">
-    <h2 data-i="byMeal">依時段找</h2>
+  <div class="sect rv" id="mealSect"><div class="wrap">
+    <h2 data-no="01" data-i="byMeal">依時段找</h2>
     <p class="sub" data-i="byMealSub">依店家公告的營業時間計算，選好就直接打開地圖</p>
     <div class="meals" id="mealTiles"></div>
   </div></div>
-  <div class="sect" id="cuisineSect" style="padding-top:0"><div class="wrap">
-    <h2 data-i="byCuisine">依口味找</h2>
+  <div class="sect rv" id="cuisineSect" style="padding-top:0"><div class="wrap">
+    <h2 data-no="02" data-i="byCuisine">依口味找</h2>
     <p class="sub" data-i="byCuisineSub">可以多選，之後也能在地圖頁調整</p>
     <div class="tiles" id="cuisineTiles"></div>
   </div></div>
@@ -526,8 +527,8 @@ fieldset.f legend{font-weight:700;font-size:.86rem;color:var(--mute);margin-bott
 </style>
 <footer data-foot>
   <div class="wrap">
-    <p class="big" data-i="footBig">好吃的店，要分享給喜歡的人</p>
-    <p style="margin:0" data-i="aboutText">從一份 Google 地圖收藏清單開始，慢慢長成蘆洲人互相分享的美食地圖，只收蘆洲區的店，營業時間以店家公告為準，出發前可以再確認一下</p>
+    <div><p class="big" data-i="footBig">好吃的店，要分享給喜歡的人</p><p class="fsub"><span data-i="footSub">沒吃飽的話，往上再滑一次</span> <button type="button" class="fup" id="footTop" data-i="footTop">回到最上面</button></p></div>
+    <p class="fabout" data-i="aboutText">從一份 Google 地圖收藏清單開始，慢慢長成蘆洲人互相分享的美食地圖，只收蘆洲區的店，營業時間以店家公告為準，出發前可以再確認一下</p>
   </div>
 </footer>
 
@@ -691,12 +692,148 @@ body.mapmode #topBtn{display:none}
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastTxt"></span><button type="button" id="toastBtn"></button></div>
 
+<style id="v1">
+/* ============ 蘆洲食光 1.0 視覺系統：巷口菜單（見 docs/09-creative-direction.md） ============ */
+:root{
+--bg:light-dark(#f3efe7,#131518);--paper:light-dark(#e9e3d8,#1b1e22);--card:light-dark(#f8f5ef,#181b1f);
+--ink:light-dark(#1c2025,#ece8e1);--mute:light-dark(#5c6168,#a3a7ad);--line:light-dark(#d8d1c4,#2c3036);
+--blue:light-dark(#3d5468,#a9bfd3);--hero:light-dark(#2e4253,#1f2c37);--red:light-dark(#a65c3a,#dda587);--redtint:light-dark(#f1e3d9,#33261e);
+--ok:light-dark(#356548,#93cfaa);--tint:light-dark(#e3e6e6,#232a30);--r:14px}
+:root[data-look=warm]{--hero:#4e3b2d}
+body{letter-spacing:.015em}
+::selection{background:color-mix(in srgb,var(--red) 30%,transparent)}
+/* 按鈕：少一點膠囊，多一點菜單感 */
+.btn{border-radius:12px;letter-spacing:.06em}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.red{background:var(--red);border-color:var(--red)}
+.chip{border-radius:10px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* 頁首：紙色、細線 */
+header{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
+.logo{color:var(--ink)}
+.seal{border-color:var(--red);border-radius:9px;transform:rotate(-4deg);color:var(--red);border-width:1.5px}
+.seal.wob{animation:wob .7s var(--ease)}
+@keyframes wob{20%{transform:rotate(-16deg) scale(1.15)}45%{transform:rotate(10deg)}70%{transform:rotate(-8deg)}100%{transform:rotate(-4deg)}}
+.logo small{opacity:.55}
+.topnav a{color:var(--mute);border-radius:0;position:relative;padding:0 12px}
+.topnav a:hover{background:none;color:var(--ink)}
+.topnav a[aria-current=page]{background:none;color:var(--ink)}
+.topnav a[aria-current=page]::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:2px;background:var(--red)}
+.hsearch{background:var(--paper);border-radius:10px}
+.hsearch input{color:var(--ink)}.hsearch input::placeholder{color:var(--mute)}
+.hsearch:focus-within{background:var(--paper);outline:2px solid var(--ink)}
+.tools button{border-color:var(--line);color:var(--ink);border-radius:10px}
+/* 首頁開場 */
+.hero{background:var(--bg);color:var(--ink);position:relative;overflow:hidden;padding-block:clamp(36px,6vw,88px) clamp(40px,6vw,96px)}
+.hero .wrap{position:relative}
+.vert{position:absolute;right:max(1.5vw,8px);top:0;margin:0;writing-mode:vertical-rl;font:500 .8rem var(--serif);letter-spacing:.6em;color:var(--mute);opacity:.8}
+@media(max-width:860px){.vert{display:none}}
+.kicker{color:var(--mute);letter-spacing:.2em;font-size:.82rem}
+.kicker::before{background:var(--ink);width:36px}
+.hero h1{position:relative;font-size:clamp(3.2rem,10vw,6.6rem);line-height:1.04;letter-spacing:.05em;font-weight:700;outline:none}
+.hero h1 span{animation:rise .9s var(--ease) both}
+.hero h1 .mark{animation-delay:.12s;width:fit-content;background:linear-gradient(transparent 70%,color-mix(in srgb,var(--red) 26%,transparent) 70%,color-mix(in srgb,var(--red) 26%,transparent) 94%,transparent 94%)}
+.hero h1 .stamp{position:absolute;display:grid;place-items:center;right:clamp(0px,4vw,48px);top:.1em;width:clamp(58px,9vw,86px);height:clamp(58px,9vw,86px);font:700 clamp(1.7rem,4vw,2.6rem)/1 var(--serif);letter-spacing:0;border:3px solid var(--red);border-radius:16px;color:var(--red);opacity:.85;transform:rotate(-9deg);animation:stampIn .7s .55s var(--ease) both;pointer-events:none}
+@keyframes stampIn{0%{opacity:0;transform:rotate(-18deg) scale(1.8)}60%{opacity:.95;transform:rotate(-7deg) scale(.94)}100%{opacity:.85;transform:rotate(-9deg) scale(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+.hero .lead{color:var(--mute);max-width:24em;animation:rise .9s .25s var(--ease) both}
+.msearch{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:5px 5px 5px 16px}
+.msearch input{color:var(--ink)}.msearch svg{color:var(--mute)}
+.msearch .btn{background:var(--ink);border-color:var(--ink);color:var(--bg);border-radius:10px}
+.quick{animation:rise .9s .35s var(--ease) both}
+.quick .ghost{color:var(--ink);border-color:var(--line)}
+.quick .btn.red{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+/* 轉盤：放在一個盤子上 */
+.dialwrap{background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--hero) 86%,#fff) 0,var(--hero) 64%);border-radius:50%;padding:4.5%;box-shadow:0 40px 70px -36px rgba(25,35,45,.55),inset 0 0 0 10px color-mix(in srgb,var(--hero) 80%,#000)}
+.dialhint{color:var(--mute)}
+.week7 button{border-color:var(--line);color:var(--ink);border-radius:10px}
+.week7 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dialtools button{border-color:var(--line);color:var(--ink);border-radius:10px}
+.dialtools button[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+/* 查證進度 */
+.progcard{background:none;border:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);border-radius:0;color:var(--ink);padding:22px 0 24px;width:min(100%,440px)}
+.pgk{color:var(--red)}.pgn span{color:var(--mute)}.pgl{color:var(--ink)}
+.pgbar{background:var(--line);height:3px}.pgbar i{background:var(--red)}
+.pgt{color:var(--mute)}
+.progcard .btn.ghost{color:var(--ink);border-color:var(--line)}
+.holnote{background:var(--warntint);color:var(--warn)}
+/* 現在開著：一排小票 */
+.nshead h2{color:var(--ink)}.nshead button{color:var(--ink)}
+.nsrow button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px}
+.nsrow .c{color:var(--mute)}.nsrow .u{color:var(--ok)}
+.nsrow li.none{color:var(--mute)}
+/* 區塊標題 */
+.sect h2{font-size:clamp(1.9rem,4.4vw,3rem);font-weight:700}
+.sect h2[data-no]::before{content:attr(data-no);display:block;font:700 .78rem var(--num);color:var(--red);letter-spacing:.28em;margin-bottom:12px}
+.sect .sub{margin-bottom:28px}
+/* 時段：時刻表 */
+.meals{gap:0;border-top:2px solid var(--ink)}
+.meal{border:0;border-right:1px solid var(--line);border-radius:0;background:none;padding:20px 18px 22px;gap:6px}
+.meal:last-child{border-right:0}
+.meal b{font-size:1.35rem}
+@media(hover:hover){.meal:hover{background:var(--paper);transform:none}}
+@media(max-width:760px){.meals{grid-template-columns:minmax(0,1fr)}.meal{grid-template-columns:minmax(0,1fr) auto;border-right:0;border-bottom:1px solid var(--line);padding:16px 4px;align-items:center}.meal span{grid-column:1}.meal em{grid-column:2;grid-row:1/3}}
+/* 口味：菜單目錄 */
+.tiles{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,5vw,64px);row-gap:0;border-top:2px solid var(--ink)}
+@media(max-width:640px){.tiles{grid-template-columns:minmax(0,1fr)}}
+.tile{display:flex;align-items:baseline;gap:12px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:18px 2px;min-height:0;transition:color .2s}
+.tile::before{content:"";order:1;flex:1;border-bottom:1.5px dotted color-mix(in srgb,var(--mute) 60%,transparent);transform:translateY(-5px)}
+.tile b{order:0;font-size:1.12rem!important}
+.tile small{order:2;font:600 .9rem var(--num);color:var(--ink)}
+.tile .ar{order:3;align-self:center;transform:rotate(45deg)}
+@media(hover:hover){.tile:hover{background:none}.tile:hover b{color:var(--red)}.tile:hover .ar{transform:rotate(45deg) translate(2px,-2px);color:var(--red)}}
+/* 清單：菜單列，不是卡片 */
+.fbar{background:var(--bg)}
+.lpanel{background:var(--bg)}
+.lhead h2{font-size:1.6rem;font-weight:700}
+.list{gap:0;padding:4px 18px 24px;counter-reset:n}
+.card{counter-increment:n;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:16px 4px 16px 0;gap:6px;transition:background .2s}
+#savedList{counter-reset:n}
+.card .top::before{content:counter(n,decimal-leading-zero);flex:none;width:2.4em;align-self:flex-start;margin-top:.35em;font:600 .72rem var(--num);color:var(--mute);letter-spacing:.08em}
+.card .st,.card .hrs,.card .hol,.card .cacts{margin-inline-start:calc(2.4em + 12px)}
+.card h3{font-size:1.14rem;font-weight:600}
+@media(hover:hover){.card:hover{background:color-mix(in srgb,var(--paper) 60%,transparent)}}
+.card.hl{background:var(--paper);box-shadow:inset 3px 0 0 var(--red)}
+.card.closed h3{color:var(--mute)}
+.heart{top:8px;right:0}
+.empty{border:0;border-top:2px solid var(--ink);border-radius:0}
+.empty b{font-size:1.25rem}
+/* 店家詳情 */
+.dhero{background:none;color:var(--ink);padding-bottom:6px}
+.dhero h2{font-size:clamp(1.7rem,6vw,2.3rem);font-weight:700}
+.dhero .cat{color:var(--mute)}
+.dhero .pill{color:var(--mute)}.dhero .pill.open{color:var(--ok)}
+.x{background:var(--paper);color:var(--ink)}
+.qacts{border-top:1px solid var(--line)}
+.qa{border:0;background:var(--paper);border-radius:12px}
+.qa.pri{background:var(--ink);color:var(--bg)}
+.info{border-top:2px solid var(--ink)}
+.pending{background:none;border-top:2px solid var(--ink);border-radius:0;padding-inline:0}
+/* 其他頁 */
+.panel{background:none;border:0;border-top:2px solid var(--ink);border-radius:0;padding-inline:0}
+.tabbar{background:var(--bg);border-top:1px solid var(--line)}
+.helpfab{background:var(--ink);color:var(--bg)}
+.helpfab span{background:color-mix(in srgb,var(--bg) 18%,transparent)}
+.hpi{border-radius:12px}
+/* 結尾 */
+footer{background:var(--hero);padding-block:clamp(48px,8vw,96px)}
+footer .big{font-size:clamp(2.6rem,8vw,5rem);font-weight:700;letter-spacing:.08em}
+.fsub{margin:14px 0 0;color:rgba(255,255,255,.75);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline}
+.fup{border:0;background:none;color:#fff;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:5px;padding:6px 0}
+.fabout{margin:0;align-self:end;color:rgba(255,255,255,.7)}
+.dialmid .t{font-size:clamp(1.9rem,5.4vw,2.6rem)}
+.dialmid .c{font-size:.8rem;padding:4px 12px}
+/* 捲動揭露 */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+</style>
 <script src="config.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
 <script>
 {
-const VERSION = "0.9.0";
+const VERSION = "1.0.0";
 const CFG = Object.assign({googleMapsApiKey:"", livePlaces:false, githubRepo:"", feedbackFormUrl:"", reportFormUrl:"", reportFormNameField:"", siteUrl:""}, window.LUZHOU_CONFIG || {});
 const CENTER = [25.0866, 121.4737];
 const BOX = {s:25.064, n:25.108, w:121.443, e:121.494};
@@ -732,25 +869,25 @@ const SW = ["#3d5468","#5d7790","#8aa0b5","#b9c7d3","#4a6177","#6f889f","#9cb0c2
 const T = {
 zh:{skip:"跳到主要內容",brand:"蘆洲食光",brandSub:"Luzhou Eats",navLabel:"主要導覽",tabLabel:"快速切換",tExplore:"探索",tMap:"地圖",tSaved:"收藏",tAdd:"推薦",tMe:"我的",
 searchLabel:"搜尋店名、路名或口味",searchPh:"搜尋店名、路名、口味",searchBtn:"搜尋",dispLabel:"顯示設定",offline:"目前沒有網路，已載入的店家還可以瀏覽，地圖與 Google 連結暫時打不開",
-eyebrow:"蘆洲人的美食分享地圖",heroT1:"今天",heroT2:"想吃什麼",heroLead:"蘆洲人互相分享的私房好店，轉一下時間，看看哪些店還開著，再傳給家人一起去吃",pick:"幫我選一間",goOpen:"看現在有開的店",
-dialHint:"拖動圓點，選你想吃飯的時間",dialLabel:"用餐時間",fDay:"哪一天",tNow:"現在",tAny:"不限時間",tAt:"指定時間",today:"今天",hourBars:"每小時營業店數",openN:n=>`${n} 間營業中`,
-byMeal:"依時段找",byMealSub:"依店家公告的營業時間計算，選好就直接打開地圖",byCuisine:"依口味找",byCuisineSub:"可以多選，之後也能在地圖頁調整",
+eyebrow:"蘆洲人的口袋名單",heroT1:"今天",heroT2:"吃什麼",heroLead:"巷口那間、老家附近那攤、同事偷偷推的店，全部攤開在這裡，挑好了順手傳給家人",pick:"交給命運",goOpen:"現在誰還開著",
+dialHint:"拖一下圓點，挑個肚子會餓的時間",dialLabel:"用餐時間",fDay:"哪一天",tNow:"現在",tAny:"不限時間",tAt:"指定時間",today:"今天",hourBars:"每小時營業店數",openN:n=>`${n} 間營業中`,
+byMeal:"看時段",byMealSub:"從早餐到宵夜，選個時間直接帶你去地圖",byCuisine:"看口味",byCuisineSub:"可以多選，反正胃是自己的",
 filterTitle:"篩選",filterBtn:"篩選",fOpenShort:"營業中",fFavShort:"只看收藏",sortLabel:"排序",sOpen:"營業中優先",sDist:"離我最近",sName:"依店名",handleLabel:"展開或收合清單",listTitle:"蘆洲美食",activeLabel:"目前的篩選",mapLabel:"店家地圖，所有店家也列在清單中",
 searchArea:"搜尋這個區域",locate:"我的位置",area:"這個區域",
 fWhen:"什麼時候",fCuisine:"口味（可多選）",fMeal:"時段",fBudget:"每人預算",fDiet:"飲食需求",dVeg:"素食",budgetNote:"依 Google 地圖的價位區間，沒有價位資料的店在設定預算時不會顯示",bAny:"不限",bUnder:v=>`$${v} 以內`,reset:"清除所有篩選",showN:n=>`顯示 ${n} 間`,all:"全部",allLbl:"全部口味",selected:n=>`已選 ${n} 種`,
 sum:(d,t,o)=>o===null?`${d} · ${t}`:`${d} · ${t} · ${o} 間營業中`,
-emptyT:"暫時沒有符合條件的店",emptySub:"試試換個口味、放寬時間，或清除篩選",loading:"正在載入美食地圖…",loadErr:"店家資料暫時載入不了",loadErrSub:"可能是網路不穩，已經存下的收藏不受影響",retry:"重新載入",
+emptyT:"這個組合有點挑",emptySub:"蘆洲一時交不出來，放寬一點條件再試試",loading:"翻菜單中",loadErr:"菜單暫時翻不開",loadErrSub:"可能是網路在鬧脾氣，收藏都還在，等一下再試試",retry:"重新載入",
 open:t=>`營業中 到 ${t}`,opensAt:t=>`${t} 開門`,closedNow:"已打烊",dayOff:"公休",noHours:"營業時間尚未確認",unknown:"尚未確認",
 km:d=>d<1?`直線 ${Math.round(d*1000)} 公尺`:`直線 ${d.toFixed(1)} 公里`,
 detail:"看詳細",gmaps:"在 Google 地圖打開",gmapsShort:"Google 地圖",copyAddr:"複製地址",copied:"已複製",del:"刪除",mine:"我新增的",hoursTitle:"營業時間",close:"關閉",cancel:"取消",
-favAdd:"加入收藏",favDel:"取消收藏",favOn:"已加入收藏",favOff:"已取消收藏",undo:"復原",
-shareFam:"傳給家人",shareDone:"已複製，貼到 LINE 傳給家人吧",makeCard:"存成小卡",cardHint:"長按圖片，就能存到手機相簿",cardDl:"下載小卡",todayH:"今天",cardFoot:"蘆洲食光 Luzhou Eats",
-picking:"挑選中…",picked:n=>`今天就吃「${n}」`,noPick:"目前條件下沒有店可以選",
+favAdd:"加入收藏",favDel:"取消收藏",favOn:"收進口袋了",favOff:"從口袋拿出來了",undo:"手滑了",
+shareFam:"傳給家人",shareDone:"複製好了，貼到 LINE 給家人吧",makeCard:"存成小卡",cardHint:"長按圖片，就能存到手機相簿",cardDl:"下載小卡",todayH:"今天",cardFoot:"蘆洲食光 Luzhou Eats",
+picking:"翻菜單中",picked:n=>`就決定是「${n}」了`,noPick:"這個條件下，命運也挑不出來",
 perPerson:"每人",iPrice:"價位",iType:"類型",iStatus:"營運狀態",iSource:"資料來源",iDist:"距離",permClosed:"已永久歇業",tempClosed:"暫停營業",vegNote:"素食標籤來自收藏清單，飲食戒律與過敏原尚未查證，請向店家確認",latenightNote:"收藏清單推薦的宵夜店",
 staleNote:d=>`資料整理於 ${d}，可能已有變動`,partialNote:n=>`有 ${n} 間店的營業時間尚未確認，選「營業中」時不會被算進去`,liveNote:"這間店的營業時間來自 Google 地圖即時資料",
 locOk:"已取得位置，清單改成離你最近的順序",locDenied:"沒有取得位置，不用定位也能直接在地圖上找",locUnavail:"這個瀏覽器無法定位，可以直接在地圖上找",locOutside:"你目前不在蘆洲附近，距離只供參考",
-tilesFail:"地圖底圖暫時載入不了，店家清單一樣可以用",dnShort:n=>`${n} 間店營業時間尚未確認`,dnSeen:"營業時間說明",qaMap:"地圖",qaShare:"分享",qaCard:"資訊卡",qaFav:"收藏",qaFavOn:"已收藏",nowOpenT:"現在開著",seeAll:"看全部",nowNone:"現在沒有確認營業中的店，營業時間還在陸續補齊",elderT:"長輩模式",elderSub:"字和按鈕更大、畫面更簡單，只看現在有開的店",goThere:"帶我去",detailBtn:"看詳細",call:"打電話",untilT:t=>`營業到 ${t}`,srcLink:"查看營業時間來源",nShops:n=>`${n} 間`,sumSparse:n=>`依口味和店名瀏覽 · 已查證 ${n} 間營業時間`,pgKicker:"營業時間整理中",pgLabel:"間店已經查證營業時間",pgText:"每間店都從店家自己的公告查證，查好就會自動出現，現在先依口味逛逛",pgGo:"依口味逛",pgHow:"怎麼查證的",pendT:"資料整理中",pendTxt:"營業時間、地址和價位還在查證，出發前可以先按上面的「地圖」看看，知道的話也歡迎回報",toTop:"回到頂端",holidayDef:"年節休息",holidayOff:(n,t)=>`${n}，到 ${t}`,holidaySoon:(r,n)=>`${r} ${n}`,holTitle:"休息公告",holSrc:"來源：",holChecked:"查證於",holLink:"查看公告",holBanner:n=>`近期有 ${n} 間店公告休息，已標在店家上，出發前可以再確認`,helperT:"小幫手",helperSub:"想做什麼呢？點一下，我帶你過去",hp_open:"現在有哪些店開著",hps_open:"直接看現在營業中的店",hp_pick:"不知道吃什麼",hps_pick:"幫你隨機選一間現在有開的",hp_near:"找離我最近的",hps_near:"需要你同意定位，位置不會被儲存",hp_veg:"只看素食",hps_veg:"素食標籤來自收藏清單，請再向店家確認",hp_big:"字太小、看不清楚",hps_big:"打開或關閉長輩模式",hp_hours:"營業時間是怎麼來的",hps_hours:"看資料來源和查證方式",hp_holiday:"過年有開嗎",hps_holiday:"年節休息怎麼標示",hp_share:"推薦新店、回報營業時間",hps_share:"知道好店或正確時間，告訴我們",hp_tour:"重看新手導覽",hps_tour:"四個步驟，一分鐘看完",hpa_hours:(n,t)=>`目前 ${t} 間店中有 ${n} 間有營業時間，都是從店家自己的公告查到的，例如店家的 Facebook、Instagram、官網或外送平台頁面，每間店都會寫來源和查證日期，查不到的會寫「尚未確認」，出發前建議再看一下店家公告`,hpa_holiday:n=>`年節或臨時休息會另外查證店家公開的公告，並在店家上寫出休息日期、在哪裡查到、什麼時候查的，目前有 ${n} 間店有休息公告，沒有標示不代表一定有開，過年期間出發前請再確認`,onbSkip:"略過",onbNext:"下一步",onbGo:"開始使用",onbElder:"字和按鈕更大，之後也可以在「我的」裡切換",tourBtn:"重看新手導覽",noPos:"店家位置還在整理中，先用清單找",reportHours:"回報營業時間",reportNote:"知道這間店的營業時間嗎？告訴我們，確認後就會放上來",siteLink:"在蘆洲食光看這間店",installT:"加到手機桌面",installBtn:"加到主畫面",installIos:"iPhone：用 Safari 打開，按下方的分享按鈕，選「加入主畫面」",installAndroid:"Android：用 Chrome 打開，按右上角選單，選「加到主畫面」或「安裝應用程式」",installDone:"已經在主畫面上了",noCoords:n=>`${n} 間店還沒有位置資料，只會出現在清單裡`,
-savedTitle:"留給下一次的美味",savedSub:"收藏只存在這個瀏覽器裡，換手機或清除瀏覽資料會不見，可以到「我的」匯出備份",savedEmpty:"還沒有收藏的店",savedEmptySub:"喜歡的味道，值得慢慢收藏，按卡片右上角的愛心就能收進來",goMap:"去地圖看看",
+tilesFail:"地圖底圖暫時載入不了，店家清單一樣可以用",dnShort:n=>`${n} 間店營業時間尚未確認`,dnSeen:"營業時間說明",qaMap:"地圖",qaShare:"分享",qaCard:"資訊卡",qaFav:"收藏",qaFavOn:"已收藏",nowOpenT:"現在開著",seeAll:"看全部",nowNone:"現在還沒有確認營業中的店，營業時間正在一間一間補",elderT:"長輩模式",elderSub:"字和按鈕更大、畫面更簡單，只看現在有開的店",goThere:"帶我去",detailBtn:"看詳細",call:"打電話",untilT:t=>`營業到 ${t}`,srcLink:"查看營業時間來源",vert:"蘆洲・食光・巷口菜單",footSub:"沒吃飽的話，往上再滑一次",footTop:"回到最上面",egg1:"好啦，知道你餓了",eggLate:"這個時間還醒著？宵夜之神與你同在",eggWhat:"這題蘆洲人也想了三十年，交給命運吧",nShops:n=>`${n} 間`,sumSparse:n=>`依口味和店名瀏覽 · 已查證 ${n} 間營業時間`,pgKicker:"營業時間整理中",pgLabel:"間店已經查證營業時間",pgText:"每間店都照店家自己的公告查證，查好就會自己出現，在那之前先看口味逛逛",pgGo:"先看口味",pgHow:"怎麼查證的",pendT:"資料整理中",pendTxt:"營業時間、地址和價位還在查證，出發前先按上面的「地圖」看一眼，知道的話也歡迎回報",toTop:"回到頂端",holidayDef:"年節休息",holidayOff:(n,t)=>`${n}，到 ${t}`,holidaySoon:(r,n)=>`${r} ${n}`,holTitle:"休息公告",holSrc:"來源：",holChecked:"查證於",holLink:"查看公告",holBanner:n=>`近期有 ${n} 間店公告休息，已標在店家上，出發前可以再確認`,helperT:"小幫手",helperSub:"想做什麼？點一下，我帶你去",hp_open:"現在有哪些店開著",hps_open:"直接看現在營業中的店",hp_pick:"不知道吃什麼",hps_pick:"幫你隨機選一間現在有開的",hp_near:"找離我最近的",hps_near:"需要你同意定位，位置不會被儲存",hp_veg:"只看素食",hps_veg:"素食標籤來自收藏清單，請再向店家確認",hp_big:"字太小、看不清楚",hps_big:"打開或關閉長輩模式",hp_hours:"營業時間是怎麼來的",hps_hours:"看資料來源和查證方式",hp_holiday:"過年有開嗎",hps_holiday:"年節休息怎麼標示",hp_share:"推薦新店、回報營業時間",hps_share:"知道好店或正確時間，告訴我們",hp_tour:"重看新手導覽",hps_tour:"四個步驟，一分鐘看完",hpa_hours:(n,t)=>`目前 ${t} 間店中有 ${n} 間有營業時間，都是從店家自己的公告查到的，例如店家的 Facebook、Instagram、官網或外送平台頁面，每間店都會寫來源和查證日期，查不到的會寫「尚未確認」，出發前建議再看一下店家公告`,hpa_holiday:n=>`年節或臨時休息會另外查證店家公開的公告，並在店家上寫出休息日期、在哪裡查到、什麼時候查的，目前有 ${n} 間店有休息公告，沒有標示不代表一定有開，過年期間出發前請再確認`,onbSkip:"略過",onbNext:"下一步",onbGo:"開始使用",onbElder:"字和按鈕更大，之後也可以在「我的」裡切換",tourBtn:"重看新手導覽",noPos:"店家位置還在整理中，先用清單找",reportHours:"回報營業時間",reportNote:"知道這間店的營業時間嗎？告訴我們，確認後就會放上來",siteLink:"在蘆洲食光看這間店",installT:"加到手機桌面",installBtn:"加到主畫面",installIos:"iPhone：用 Safari 打開，按下方的分享按鈕，選「加入主畫面」",installAndroid:"Android：用 Chrome 打開，按右上角選單，選「加到主畫面」或「安裝應用程式」",installDone:"已經在主畫面上了",noCoords:n=>`${n} 間店還沒有位置資料，只會出現在清單裡`,
+savedTitle:"口袋名單",savedSub:"收藏只存在這個瀏覽器裡，換手機或清除瀏覽資料會不見，可以到「我的」匯出備份",savedEmpty:"口袋還空空的",savedEmptySub:"看到喜歡的店按愛心，就會收進這裡，下次不用再想",goMap:"去地圖看看",
 addTitle:"推薦一間蘆洲的店",addLead:"在 Google 地圖找到喜歡的店，按分享、複製後貼到這裡，系統會幫你整理店名和地址",step1:"貼上 Google 地圖的分享內容或連結",step2:"確認資料，選一個口味",step3:"存到你的地圖，或推薦給大家",
 mineTitle:"我新增的店",mineEmpty:"還沒有新增的店，推薦第一間吧",pasteLabel:"Google 地圖連結或分享內容",pastePh:"例如\n大象切仔麵\nhttps://maps.app.goo.gl/...",parseBtn:"幫我整理",
 fName:"店名",fAddr:"地址",addrPh:"新北市蘆洲區…",fCatSel:"口味",pickCat:"請選一個口味",mHours:"營業時間（選填）",fOpenT:"開門",fCloseT:"打烊",fOff:"公休日",fNote:"推薦一句話（選填）",saveBtn:"存到我的地圖",sendBtn:"推薦給大家",
@@ -764,29 +901,29 @@ clrTitle:"清除我的資料",clrText:"收藏、你新增的店和顯示設定�
 helpTitle:"使用說明",h1q:"怎麼找現在有開的店",h1a:"打開地圖頁，按上方的「營業中」，清單只會留下這個時間有開的店，營業時間尚未確認的店不會被算進去",h2q:"時間轉盤怎麼用",h2a:"在探索頁拖動轉盤上的圓點，或用方向鍵每次調整 15 分鐘，下方可以換星期，「現在」會回到目前時間",h3q:"距離怎麼算",h3a:"按「我的位置」並同意定位後，會顯示你和店家的直線距離，不是步行或開車距離，位置只用在這個畫面，不會儲存或上傳",h4q:"為什麼有些店沒有營業時間",h4a:"店家資料還在確認中，沒有把握的資訊會標示「尚未確認」，出發前可以按 Google 地圖看看最新狀況",h5q:"素食標籤可以信嗎",h5a:"素食標籤來自收藏清單，飲食戒律與過敏原都沒有查證，請直接向店家確認",
 fbTitle:"一起讓這裡變得更好",fbSub:"有哪裡用起來不太順手，或發現店家資料有誤，歡迎告訴我",fbGo:"開啟回饋表單",fbSoon:"回饋表單準備中，上線後會出現在這裡",privacy:"隱私：這個網站沒有帳號，也不追蹤你，收藏、位置和筆記都只在你的裝置上",version:"版本",
 fsLabel:"文字大小",fsPreview:"今天想吃一碗熱呼呼的麵",lookLabel:"顏色模式",looks:{auto:"自動",light:"淺色",dark:"深色",warm:"暖色"},
-footBig:"好吃的店，要分享給喜歡的人",aboutText:"從一份 Google 地圖收藏清單開始，慢慢長成蘆洲人互相分享的美食地圖，只收蘆洲區的店，營業時間以店家公告為準，出發前可以再確認一下",
+footBig:"吃飽了嗎",aboutText:"從一份 Google 地圖收藏清單開始，慢慢長成蘆洲人互相分享的美食地圖，營業時間以店家公告為準，出發前記得再確認一下",
 days:["週日","週一","週二","週三","週四","週五","週六"]},
 en:{skip:"Skip to main content",brand:"Luzhou Eats",brandSub:"蘆洲食光",navLabel:"Main",tabLabel:"Quick switch",tExplore:"Explore",tMap:"Map",tSaved:"Saved",tAdd:"Recommend",tMe:"Me",
 searchLabel:"Search by name, street or cuisine",searchPh:"Search name, street or cuisine",searchBtn:"Search",dispLabel:"Display settings",offline:"You are offline, loaded places still work but the map and Google links will not open",
-eyebrow:"A food map shared by Luzhou locals",heroT1:"What to eat",heroT2:"today",heroLead:"Favourite spots shared by Luzhou locals, turn the dial to a time, see what is still open and send it to your family",pick:"Pick one for me",goOpen:"See what is open now",
+eyebrow:"Luzhou locals' pocket list",heroT1:"What to eat",heroT2:"today",heroLead:"The corner shop, the stall near home, the place a coworker swore by, all laid out here, pick one and send it to the family",pick:"Let fate decide",goOpen:"Who is open now",
 dialHint:"Drag the dot to choose a time",dialLabel:"Meal time",fDay:"Day",tNow:"Now",tAny:"Any time",tAt:"At a time",today:"Today",hourBars:"Places open each hour",openN:n=>`${n} open`,
-byMeal:"By meal time",byMealSub:"Worked out from posted opening hours, tap one to open the map",byCuisine:"By cuisine",byCuisineSub:"Pick as many as you like, you can change them on the map",
+byMeal:"By time",byMealSub:"Worked out from posted opening hours, tap one to open the map",byCuisine:"By cuisine",byCuisineSub:"Pick several, it is your stomach",
 filterTitle:"Filters",filterBtn:"Filters",fOpenShort:"Open",fFavShort:"Saved only",sortLabel:"Sort",sOpen:"Open first",sDist:"Nearest",sName:"By name",handleLabel:"Expand or collapse the list",listTitle:"Luzhou food",activeLabel:"Active filters",mapLabel:"Map of places, every place is also in the list",
 searchArea:"Search this area",locate:"My location",area:"This area",
 fWhen:"When",fCuisine:"Cuisine (pick any)",fMeal:"Meal time",fBudget:"Budget per person",fDiet:"Dietary needs",dVeg:"Vegetarian",budgetNote:"Based on Google Maps price ranges, places without a price are hidden when a budget is set",bAny:"Any",bUnder:v=>`Up to $${v}`,reset:"Clear all filters",showN:n=>`Show ${n} places`,all:"All",allLbl:"All cuisines",selected:n=>`${n} picked`,
 sum:(d,t,o)=>o===null?`${d} · ${t}`:`${d} · ${t} · ${o} open`,
-emptyT:"Nothing matches right now",emptySub:"Try another cuisine, a wider time or clear the filters",loading:"Loading the food map…",loadErr:"Places could not be loaded",loadErrSub:"The connection may be unstable, your saved places are safe",retry:"Try again",
+emptyT:"That combo is a bit picky",emptySub:"Luzhou cannot deliver right now, loosen a filter and try again",loading:"Flipping the menu",loadErr:"The menu will not open",loadErrSub:"The connection may be unstable, your saved places are safe",retry:"Try again",
 open:t=>`Open until ${t}`,opensAt:t=>`Opens at ${t}`,closedNow:"Closed now",dayOff:"Closed today",noHours:"Hours not confirmed yet",unknown:"Not confirmed yet",
 km:d=>d<1?`${Math.round(d*1000)} m straight-line`:`${d.toFixed(1)} km straight-line`,
 detail:"Details",gmaps:"Open in Google Maps",gmapsShort:"Google Maps",copyAddr:"Copy address",copied:"Copied",del:"Delete",mine:"Added by me",hoursTitle:"Opening hours",close:"Close",cancel:"Cancel",
-favAdd:"Save",favDel:"Remove from saved",favOn:"Saved",favOff:"Removed from saved",undo:"Undo",
+favAdd:"Save",favDel:"Remove from saved",favOn:"In your pocket",favOff:"Out of your pocket",undo:"Oops, undo",
 shareFam:"Send to family",shareDone:"Copied, paste it into a chat",makeCard:"Save as card",cardHint:"Long-press the image to save it",cardDl:"Download card",todayH:"Today",cardFoot:"Luzhou Eats 蘆洲食光",
-picking:"Choosing…",picked:n=>`Let's go to ${n}`,noPick:"Nothing to pick with these filters",
+picking:"Flipping the menu",picked:n=>`Let's go to ${n}`,noPick:"Even fate cannot pick with these filters",
 perPerson:"per person",iPrice:"Price",iType:"Type",iStatus:"Status",iSource:"Source",iDist:"Distance",permClosed:"Permanently closed",tempClosed:"Temporarily closed",vegNote:"The vegetarian tag comes from a saved list, dietary rules and allergens are not verified, please check with the shop",latenightNote:"Recommended for late night in the saved list",
 staleNote:d=>`Data gathered on ${d}, things may have changed`,partialNote:n=>`${n} places have unconfirmed hours and are left out when Open is on`,liveNote:"Hours for this place come live from Google Maps",
 locOk:"Got your location, the list now starts with the nearest places",locDenied:"No location, you can still browse the map",locUnavail:"This browser cannot share a location, you can still browse the map",locOutside:"You seem to be away from Luzhou, distances are only a guide",
-tilesFail:"Map tiles could not load, the list still works",dnShort:n=>`${n} places have unconfirmed hours`,dnSeen:"About opening hours",qaMap:"Maps",qaShare:"Share",qaCard:"Card",qaFav:"Save",qaFavOn:"Saved",nowOpenT:"Open now",seeAll:"See all",nowNone:"No places confirmed open right now, hours are still being added",elderT:"Senior mode",elderSub:"Bigger text and buttons, a simpler screen, open places only",goThere:"Take me there",detailBtn:"Details",call:"Call",untilT:t=>`Open until ${t}`,srcLink:"View the source for these hours",nShops:n=>`${n} places`,sumSparse:n=>`Browse by cuisine and name · ${n} places with checked hours`,pgKicker:"Hours in progress",pgLabel:"places have checked opening hours",pgText:"Every place is checked against its own announcements and shows up once done, browse by cuisine for now",pgGo:"Browse by cuisine",pgHow:"How we check",pendT:"Still gathering details",pendTxt:"Hours, address and price are being checked, tap Maps above before you go, and tell us if you know",toTop:"Back to top",holidayDef:"Holiday closure",holidayOff:(n,t)=>`${n}, until ${t}`,holidaySoon:(r,n)=>`${r} ${n}`,holTitle:"Closure notices",holSrc:"Source: ",holChecked:"checked",holLink:"View notice",holBanner:n=>`${n} places have announced upcoming closures, marked on each place, check before you go`,helperT:"Helper",helperSub:"What would you like to do? Tap and I will take you there",hp_open:"What is open now",hps_open:"Jump to places open right now",hp_pick:"Not sure what to eat",hps_pick:"Pick a random place that is open",hp_near:"Find the nearest",hps_near:"Needs location permission, never stored",hp_veg:"Vegetarian only",hps_veg:"Tags come from the saved lists, please confirm with the place",hp_big:"Text too small",hps_big:"Turn senior mode on or off",hp_hours:"Where do the hours come from",hps_hours:"Sources and how they are checked",hp_holiday:"Open during the holidays",hps_holiday:"How holiday closures are marked",hp_share:"Recommend or report hours",hps_share:"Know a good place or the right hours, tell us",hp_tour:"Replay the tour",hps_tour:"Four steps, one minute",hpa_hours:(n,t)=>`${n} of ${t} places have opening hours, all taken from the places' own announcements such as their Facebook, Instagram, website or delivery app page, each shows its source and check date, the rest say unconfirmed`,hpa_holiday:n=>`Holiday or temporary closures are checked against the places' public notices, and each shows the dates, where it was found and when, ${n} places have a notice now, no notice does not mean open, please check before you go`,onbSkip:"Skip",onbNext:"Next",onbGo:"Get started",onbElder:"Bigger text and buttons, you can change this later in Me",tourBtn:"Replay the tour",noPos:"Locations are still being added, use the list for now",reportHours:"Report opening hours",reportNote:"Know this place's hours? Tell us and they will go up once checked",siteLink:"See it on Luzhou Eats",installT:"Add to your home screen",installBtn:"Add to home screen",installIos:"iPhone: open in Safari, tap Share at the bottom, then Add to Home Screen",installAndroid:"Android: open in Chrome, tap the menu at the top right, then Add to Home screen or Install app",installDone:"Already on your home screen",noCoords:n=>`${n} places have no location yet and only appear in the list`,
-savedTitle:"Saved for next time",savedSub:"Saved places live in this browser only, back them up from Me before switching phones",savedEmpty:"No saved places yet",savedEmptySub:"Tap the heart on any card to keep a place here",goMap:"Go to the map",
+tilesFail:"Map tiles could not load, the list still works",dnShort:n=>`${n} places have unconfirmed hours`,dnSeen:"About opening hours",qaMap:"Maps",qaShare:"Share",qaCard:"Card",qaFav:"Save",qaFavOn:"Saved",nowOpenT:"Open now",seeAll:"See all",nowNone:"No places confirmed open right now, hours are still being added",elderT:"Senior mode",elderSub:"Bigger text and buttons, a simpler screen, open places only",goThere:"Take me there",detailBtn:"Details",call:"Call",untilT:t=>`Open until ${t}`,srcLink:"View the source for these hours",vert:"Luzhou · Eats · A pocket menu",footSub:"Still hungry, scroll up once more",footTop:"Back to the top",egg1:"Alright, we get it, you are hungry",eggLate:"Still awake at this hour, the late-night gods are with you",eggWhat:"Locals have pondered this for thirty years, let fate decide",nShops:n=>`${n} places`,sumSparse:n=>`Browse by cuisine and name · ${n} places with checked hours`,pgKicker:"Hours in progress",pgLabel:"places have checked opening hours",pgText:"Every place is checked against its own announcements and shows up once done, browse by cuisine for now",pgGo:"Browse by cuisine",pgHow:"How we check",pendT:"Still gathering details",pendTxt:"Hours, address and price are being checked, tap Maps above before you go, and tell us if you know",toTop:"Back to top",holidayDef:"Holiday closure",holidayOff:(n,t)=>`${n}, until ${t}`,holidaySoon:(r,n)=>`${r} ${n}`,holTitle:"Closure notices",holSrc:"Source: ",holChecked:"checked",holLink:"View notice",holBanner:n=>`${n} places have announced upcoming closures, marked on each place, check before you go`,helperT:"Helper",helperSub:"What would you like to do? Tap and I will take you there",hp_open:"What is open now",hps_open:"Jump to places open right now",hp_pick:"Not sure what to eat",hps_pick:"Pick a random place that is open",hp_near:"Find the nearest",hps_near:"Needs location permission, never stored",hp_veg:"Vegetarian only",hps_veg:"Tags come from the saved lists, please confirm with the place",hp_big:"Text too small",hps_big:"Turn senior mode on or off",hp_hours:"Where do the hours come from",hps_hours:"Sources and how they are checked",hp_holiday:"Open during the holidays",hps_holiday:"How holiday closures are marked",hp_share:"Recommend or report hours",hps_share:"Know a good place or the right hours, tell us",hp_tour:"Replay the tour",hps_tour:"Four steps, one minute",hpa_hours:(n,t)=>`${n} of ${t} places have opening hours, all taken from the places' own announcements such as their Facebook, Instagram, website or delivery app page, each shows its source and check date, the rest say unconfirmed`,hpa_holiday:n=>`Holiday or temporary closures are checked against the places' public notices, and each shows the dates, where it was found and when, ${n} places have a notice now, no notice does not mean open, please check before you go`,onbSkip:"Skip",onbNext:"Next",onbGo:"Get started",onbElder:"Bigger text and buttons, you can change this later in Me",tourBtn:"Replay the tour",noPos:"Locations are still being added, use the list for now",reportHours:"Report opening hours",reportNote:"Know this place's hours? Tell us and they will go up once checked",siteLink:"See it on Luzhou Eats",installT:"Add to your home screen",installBtn:"Add to home screen",installIos:"iPhone: open in Safari, tap Share at the bottom, then Add to Home Screen",installAndroid:"Android: open in Chrome, tap the menu at the top right, then Add to Home screen or Install app",installDone:"Already on your home screen",noCoords:n=>`${n} places have no location yet and only appear in the list`,
+savedTitle:"Saved for next time",savedSub:"Saved places live in this browser only, back them up from Me before switching phones",savedEmpty:"Your pocket is empty",savedEmptySub:"Tap the heart on any card to keep a place here",goMap:"Go to the map",
 addTitle:"Recommend a Luzhou place",addLead:"Find a place in Google Maps, tap Share, copy and paste it here, we sort out the name and address",step1:"Paste the Google Maps share text or link",step2:"Check the details and pick a cuisine",step3:"Save it to your map or recommend it",
 mineTitle:"Places I added",mineEmpty:"Nothing yet, recommend your first place",pasteLabel:"Google Maps link or share text",pastePh:"For example\nRestaurant name\nhttps://maps.app.goo.gl/...",parseBtn:"Sort it out",
 fName:"Name",fAddr:"Address",addrPh:"Luzhou District, New Taipei…",fCatSel:"Cuisine",pickCat:"Pick a cuisine",mHours:"Opening hours (optional)",fOpenT:"Opens",fCloseT:"Closes",fOff:"Days off",fNote:"Why you love it (optional)",saveBtn:"Save to my map",sendBtn:"Recommend it",
@@ -800,7 +937,7 @@ clrTitle:"Clear my data",clrText:"Saved places, places you added and display set
 helpTitle:"Help",h1q:"How do I find places open now",h1a:"On the map, tap Open, only places open at that time stay, places with unconfirmed hours are left out",h2q:"How does the time dial work",h2a:"On Explore, drag the dot or use the arrow keys in 15-minute steps, change the day below, Now goes back to the current time",h3q:"How is distance worked out",h3a:"Tap My location and allow it, we show straight-line distance, not walking or driving, your location stays on this screen only",h4q:"Why do some places have no hours",h4a:"Details are still being checked, anything uncertain says Not confirmed yet, check Google Maps before you go",h5q:"Can I trust the vegetarian tag",h5a:"It comes from a saved list, dietary rules and allergens are not verified, please ask the shop",
 fbTitle:"Help make this better",fbSub:"If something feels awkward or a place's details are wrong, let me know",fbGo:"Open the feedback form",fbSoon:"The feedback form is on its way and will appear here",privacy:"Privacy: no accounts and no tracking, saved places, location and notes stay on your device",version:"Version",
 fsLabel:"Text size",fsPreview:"A warm bowl of noodles sounds good today",lookLabel:"Colour mode",looks:{auto:"Auto",light:"Light",dark:"Dark",warm:"Warm"},
-footBig:"Good food is for sharing with people you love",aboutText:"It began as a Google Maps saved list and grew into a food map Luzhou locals share, it only lists places in Luzhou District, and hours follow what each shop announces so check before you go",
+footBig:"Full yet",aboutText:"It began as a Google Maps saved list and grew into a food map Luzhou locals share, it only lists places in Luzhou District, and hours follow what each shop announces so check before you go",
 days:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]}
 };
 
@@ -953,6 +1090,7 @@ function drawDial(){
   $("dialTime").textContent = m === null ? "24h" : fmt(m);
   $("dialDay").textContent = (S.day === "today" ? L_("today") + " · " : "") + dayName(d);
   $("dialCount").textContent = open === null ? L_("tAny") : L_("openN")(open);
+  const dh = document.querySelector('.dialhint [data-i="dialHint"]'); if (dh) dh.textContent = m !== null && m >= 120 && m < 300 ? L_("eggLate") : L_("dialHint");
   $("dNow").setAttribute("aria-pressed", S.time === "now"); $("dAny").setAttribute("aria-pressed", S.time === "any");
   const today = new Date().getDay();
   $("week7").innerHTML = WEEK.map(x => `<button type="button" data-day="${x === today ? "today" : x}" aria-pressed="${d === x}"><span>${esc(dayName(x).replace("週",""))}</span><small>${x === today ? esc(L_("today")) : "&nbsp;"}</small></button>`).join("");
@@ -1384,7 +1522,7 @@ document.addEventListener("input", e => { if (e.target.matches("[data-fs]")){ S.
 document.querySelectorAll("[data-search]").forEach(f => {
   const inp = f.querySelector("input");
   inp.addEventListener("input", () => { S.q = inp.value; document.querySelectorAll("[data-search] input").forEach(i => { if (i !== inp) i.value = inp.value; }); clearTimeout(f.t); f.t = setTimeout(refresh, 160); });
-  f.addEventListener("submit", e => { e.preventDefault(); S.q = inp.value; refresh(); inp.blur(); goMap(); });
+  f.addEventListener("submit", e => { e.preventDefault(); if (/^(吃什麼|要吃什麼|不知道|隨便|what to eat)$/i.test(inp.value.trim())){ inp.value = ""; S.q = ""; document.querySelectorAll("[data-search] input").forEach(i => i.value = ""); refresh(); inp.blur(); toast(L_("eggWhat")); setTimeout(pickOne, 1400); return; } S.q = inp.value; refresh(); inp.blur(); goMap(); });
 });
 $("fAll").onclick = () => { lastFocus = $("fAll"); $("fsheet").showModal(); };
 $("fTime").onclick = () => { lastFocus = $("fTime"); $("fsheet").showModal(); $("fsTime").scrollIntoView({block:"start"}); };
@@ -1509,6 +1647,9 @@ applyLang(); renderDisp(); applySize(); applyLook(); applyElder(); renderAddForm
 $("offline").hidden = navigator.onLine !== false;
 route(); load();
 $("tourBtn").onclick = openOnb;
+{ let taps = [], seal = document.querySelector(".logo .seal"); document.querySelector(".logo").addEventListener("click", () => { const t = Date.now(); taps = taps.filter(x => t - x < 2500).concat(t); if (taps.length >= 5){ taps = []; seal.classList.remove("wob"); void seal.offsetWidth; seal.classList.add("wob"); toast(L_("egg1")); } }); }
+$("footTop").onclick = () => { scrollTo({top:0, behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); };
+{ const els = document.querySelectorAll(".rv"); if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) els.forEach(e => e.classList.add("in")); else { const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting){ x.target.classList.add("in"); io.unobserve(x.target); } }), {rootMargin:"0px 0px -8% 0px"}); els.forEach(e => io.observe(e)); } }
 $("pgHow").onclick = () => { renderHelper(); lastFocus = document.activeElement; $("helper").showModal(); helperDo("hours"); };
 if (!store.get("lz.onb.v1", 0) && !/^#shop\//.test(location.hash) && location.hash !== "#map") setTimeout(() => { if (!document.querySelector("dialog[open]")) openOnb(); }, 900);
 setInterval(() => { if (S.time === "now" && !document.querySelector("dialog[open]") && !document.activeElement.closest("#list,#dial")) refresh(); }, 60000);
