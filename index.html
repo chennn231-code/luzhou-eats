@@ -205,7 +205,13 @@ header .wrap{height:100%;display:flex;align-items:center;gap:18px}
         <div class="pgacts"><a class="btn pri" href="#cuisineSect" data-i="pgGo">依口味逛</a><button class="btn ghost" type="button" id="pgHow" data-i="pgHow">怎麼查證的</button></div>
       </div>
       <div class="dialcard">
-        <div class="dialwrap"><svg id="dial" viewBox="0 0 400 400"></svg><div class="dialmid" aria-hidden="true"><span class="t" id="dialTime">--:--</span><span class="d" id="dialDay"></span><span class="c" id="dialCount"></span></div></div>
+        <div class="ruler" id="ruler">
+          <div class="rhead"><b class="rt" id="dialTime">--:--</b><span class="rd" id="dialDay"></span></div>
+          <p class="rc" id="dialCount"></p>
+          <div class="rtrack"><div class="rbars" id="rBars" aria-hidden="true"></div><input type="range" id="tRange" min="0" max="1425" step="15" value="720" aria-label="用餐時間" data-ia="dialLabel"></div>
+          <div class="rscale" aria-hidden="true"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div>
+          <div class="rmeals" id="rMeals" aria-hidden="true"></div>
+        </div>
         <p class="dialhint"><svg width="16" height="16" aria-hidden="true"><use href="#i-clock"/></svg><span data-i="dialHint">拖動圓點，選你想吃飯的時間</span></p>
         <div class="week7" id="week7" role="group" aria-label="哪一天" data-ia="fDay"></div>
         <div class="dialtools"><button type="button" id="dNow" data-i="tNow">現在</button><button type="button" id="dAny" data-i="tAny">不限時間</button></div>
@@ -686,9 +692,19 @@ body.mapmode #topBtn{display:none}
   <button class="x" type="button" data-close aria-label="關閉" data-ia="close"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
   <div class="dbody"><div><h2 id="hpT" style="font-size:1.25rem" data-i="helperT">小幫手</h2><p class="hpsub" data-i="helperSub">想做什麼呢？點一下，我帶你過去</p></div><div class="hplist" id="hpList"></div><div id="hpOut" class="hpout" hidden></div></div>
 </dialog>
-<dialog id="onb" class="sheet onb" aria-labelledby="onbT">
-  <div class="dbody"><div class="onbart" id="onbArt" aria-hidden="true"></div><p class="onbstep" id="onbStep"></p><h2 id="onbT"></h2><p class="onbtxt" id="onbTxt"></p><div id="onbExtra"></div><div class="onbdots" id="onbDots" aria-hidden="true"></div>
-  <div class="acts"><button class="btn" type="button" id="onbSkip" data-i="onbSkip">略過</button><button class="btn pri" type="button" id="onbNext" autofocus></button></div></div>
+<dialog id="onb" class="sheet onb" aria-labelledby="onbT" aria-roledescription="導覽">
+  <div class="onbwrap">
+    <div class="onbdemo" id="onbDemo" aria-hidden="true"></div>
+    <div class="onbbody">
+      <div class="onbprog" id="onbProg" aria-hidden="true"></div>
+      <p class="onbstep" id="onbStep"></p>
+      <h2 id="onbT" tabindex="-1"></h2>
+      <p class="onbtxt" id="onbTxt"></p>
+      <p class="onbwhere" id="onbWhere"></p>
+      <div id="onbExtra"></div>
+      <div class="onbacts"><button class="onbskip" type="button" id="onbSkip" data-i="onbSkip">略過</button><div><button class="btn" type="button" id="onbBack" data-i="onbBack">上一步</button><button class="btn pri" type="button" id="onbNext" autofocus></button></div></div>
+    </div>
+  </div>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastTxt"></span><button type="button" id="toastBtn"></button></div>
 
@@ -846,6 +862,86 @@ footer .big{font-size:clamp(2.6rem,8vw,5rem);font-weight:700;letter-spacing:.08e
 .msearch:focus-within{outline:2px solid var(--ink);outline-offset:2px}
 html[lang=en] .hero h1 .stamp{top:-.95em;right:0;width:54px;height:54px;font-size:1.5rem}
 @media(max-width:600px){html[lang=en] .hero h1 .stamp{display:none}}
+/* 時間尺 */
+.dialcard{gap:14px;width:min(100%,460px)}
+.ruler{width:100%;display:grid;gap:4px;padding:22px 0 8px;border-top:2px solid var(--ink)}
+.rhead{display:flex;align-items:baseline;gap:12px}
+.rt{font:600 clamp(2.6rem,8vw,3.4rem)/1 var(--num);letter-spacing:-.02em}
+.rd{color:var(--mute);font-size:.92rem}
+.rc{margin:2px 0 10px;font-size:.9rem;color:var(--ok);font-weight:600;display:flex;align-items:center;gap:8px}
+.rc::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.rtrack{position:relative;height:88px}
+.rbars{position:absolute;left:13px;right:13px;bottom:26px;top:0;display:flex;align-items:flex-end;gap:2px}
+.rbars i{flex:1;border-radius:2px 2px 0 0;background:color-mix(in srgb,var(--blue) 30%,transparent);transition:height .4s var(--ease),background .2s}
+.rbars i.on{background:var(--red)}
+#tRange{-webkit-appearance:none;appearance:none;position:absolute;left:0;right:0;bottom:0;width:100%;height:44px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y}
+#tRange::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:linear-gradient(90deg,var(--ink) var(--p,50%),var(--line) var(--p,50%))}
+#tRange::-moz-range-track{height:3px;border-radius:3px;background:var(--line)}
+#tRange::-moz-range-progress{height:3px;background:var(--ink)}
+#tRange::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-12.5px;border-radius:50%;background:var(--red);border:4px solid var(--bg);box-shadow:0 0 0 1.5px var(--red),0 6px 14px rgba(0,0,0,.18);transition:transform .15s}
+#tRange::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--red);border:4px solid var(--bg);box-shadow:0 0 0 1.5px var(--red)}
+#tRange:active::-webkit-slider-thumb{transform:scale(1.12)}
+#tRange:focus-visible{outline:none}
+#tRange:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 1.5px var(--red),0 0 0 6px color-mix(in srgb,var(--red) 30%,transparent)}
+#tRange.any::-webkit-slider-thumb{background:var(--bg);box-shadow:0 0 0 1.5px var(--mute)}
+#tRange.any::-webkit-slider-runnable-track{background:var(--line)}
+.rscale{display:flex;justify-content:space-between;padding:0 6px;font:600 .72rem var(--num);color:var(--mute)}
+.rmeals{position:relative;height:30px;margin:6px 13px 0}
+.rmeals span{position:absolute;top:0;height:100%;display:grid;place-items:center;font-size:.72rem;color:var(--mute);border-top:2px solid var(--line);white-space:nowrap;overflow:hidden}
+.rmeals span:nth-child(odd){border-color:color-mix(in srgb,var(--blue) 45%,transparent)}
+/* 新手導覽 */
+.onb{width:min(480px,calc(100vw - 32px));padding:0;overflow:hidden}
+.onbwrap{display:grid}
+.onbdemo{position:relative;height:210px;background:var(--paper);display:grid;place-items:center;overflow:hidden;touch-action:pan-y;border-bottom:1px solid var(--line)}
+.onbbody{padding:22px clamp(20px,5vw,30px) calc(22px + env(safe-area-inset-bottom));display:grid;gap:8px}
+.onbprog{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.onbprog i{height:3px;border-radius:3px;background:var(--line);overflow:hidden;position:relative}
+.onbprog i.done{background:var(--ink)}
+.onbprog i.on::after{content:"";position:absolute;inset:0;background:var(--red);animation:prog .6s var(--ease) both;transform-origin:left}
+@keyframes prog{from{transform:scaleX(0)}}
+.onbstep{margin:0;font:700 .76rem var(--num);letter-spacing:.24em;color:var(--red)}
+.onb h2{font:700 clamp(1.5rem,5.4vw,1.85rem)/1.3 var(--serif);letter-spacing:.04em;outline:none;margin:2px 0 0}
+.onbtxt{margin:0;color:var(--ink);line-height:1.85}
+.onbwhere{margin:0;font-size:.82rem;color:var(--mute);display:flex;align-items:center;gap:8px}
+.onbwhere::before{content:"";width:16px;height:1px;background:var(--mute)}
+.onbacts{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.onbacts>div{display:flex;gap:8px}
+.onbskip{border:0;background:none;color:var(--mute);font:inherit;cursor:pointer;padding:10px 4px;text-decoration:underline;text-underline-offset:4px}
+.onb .elderSw{margin-top:6px}
+.onbdemo>*{animation:demoIn .5s var(--ease) both}
+@keyframes demoIn{from{opacity:0;transform:translateY(10px)}}
+.dm-ruler{width:78%;display:grid;gap:6px}
+.dm-ruler b{font:600 2rem/1 var(--num)}
+.dm-bars{height:56px;display:flex;align-items:flex-end;gap:3px}
+.dm-bars i{flex:1;background:color-mix(in srgb,var(--blue) 32%,transparent);border-radius:2px 2px 0 0}
+.dm-track{position:relative;height:3px;background:var(--line);border-radius:3px;margin-top:6px}
+.dm-thumb{position:absolute;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--red);border:3px solid var(--paper);box-shadow:0 0 0 1.5px var(--red);animation:slide 3.2s var(--ease) infinite}
+@keyframes slide{0%,100%{left:20%}50%{left:72%}}
+.dm-scale{display:flex;justify-content:space-between;font:600 .7rem var(--num);color:var(--mute)}
+.dm-menu{width:80%;display:grid;gap:0;border-top:2px solid var(--ink);position:relative}
+.dm-menu>div{display:flex;align-items:baseline;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.86rem}
+.dm-menu>div b{font:600 .95rem var(--serif)}
+.dm-menu>div i{flex:1;border-bottom:1.5px dotted var(--mute);transform:translateY(-4px)}
+.dm-menu>div span{font:600 .8rem var(--num)}
+.dm-menu>div.on b{color:var(--red);animation:pulse 2.4s infinite}
+@keyframes pulse{50%{opacity:.45}}
+.dm-fate{position:absolute;right:0;top:-40px;background:var(--ink);color:var(--bg);font-size:.78rem;padding:6px 12px;border-radius:9px;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.dm-save{width:80%;display:grid;gap:10px;justify-items:start}
+.dm-row{width:100%;display:grid;grid-template-columns:1fr auto;border-bottom:1px solid var(--line);padding:6px 0 10px}
+.dm-row b{font:600 1.05rem var(--serif)}.dm-row small{grid-column:1;color:var(--mute);font-size:.76rem}
+.dm-heart{grid-column:2;grid-row:1/3;align-self:center;font-size:1.3rem;color:var(--red);animation:heart 2.8s var(--ease) infinite}
+@keyframes heart{0%,20%{transform:scale(1);opacity:.25}30%{transform:scale(1.4);opacity:1}40%,100%{transform:scale(1);opacity:1}}
+.dm-toast,.dm-share{font-size:.78rem;padding:6px 12px;border-radius:9px;background:var(--ink);color:var(--bg);animation:pop2 2.8s var(--ease) infinite}
+.dm-share{background:var(--card);color:var(--ink);border:1px solid var(--line);animation-delay:.5s}
+@keyframes pop2{0%,25%{opacity:0;transform:translateY(6px)}35%,90%{opacity:1;transform:none}100%{opacity:0}}
+.dm-src{width:82%;display:grid;border-top:2px solid var(--ink)}
+.dm-src>div{display:grid;grid-template-columns:5.5em 1fr;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.8rem}
+.dm-src span{color:var(--mute)}
+.dm-src>div:nth-child(2) b{background:linear-gradient(transparent 60%,color-mix(in srgb,var(--red) 28%,transparent) 60%);animation:pulse 2.6s infinite}
+.dm-hol b{color:var(--warn)}
+@media(max-width:640px){.onb{width:100vw}.onbdemo{height:190px}}
+
 /* 捲動揭露 */
 .rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .rv.in{opacity:1;transform:none}
@@ -856,7 +952,7 @@ html[lang=en] .hero h1 .stamp{top:-.95em;right:0;width:54px;height:54px;font-siz
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
 <script>
 {
-const VERSION = "1.0.1";
+const VERSION = "1.1.0";
 const CFG = Object.assign({googleMapsApiKey:"", livePlaces:false, githubRepo:"", feedbackFormUrl:"", reportFormUrl:"", reportFormNameField:"", siteUrl:""}, window.LUZHOU_CONFIG || {});
 const CENTER = [25.0866, 121.4737];
 const BOX = {s:25.064, n:25.108, w:121.443, e:121.494};
@@ -893,7 +989,7 @@ const T = {
 zh:{skip:"跳到主要內容",brand:"蘆洲食光",brandSub:"Luzhou Eats",navLabel:"主要導覽",tabLabel:"快速切換",tExplore:"探索",tMap:"地圖",tSaved:"收藏",tAdd:"推薦",tMe:"我的",
 searchLabel:"搜尋店名、路名或口味",searchPh:"搜尋店名、路名、口味",searchBtn:"搜尋",dispLabel:"顯示設定",offline:"目前沒有網路，已載入的店家還可以瀏覽，地圖與 Google 連結暫時打不開",
 eyebrow:"蘆洲人的口袋名單",heroT1:"今天",heroT2:"吃什麼",heroLead:"巷口那間、老家附近那攤、同事偷偷推的店，全部攤開在這裡，挑好了順手傳給家人",pick:"交給命運",goOpen:"現在誰還開著",
-dialHint:"拖一下圓點，挑個肚子會餓的時間",dialLabel:"用餐時間",fDay:"哪一天",tNow:"現在",tAny:"不限時間",tAt:"指定時間",today:"今天",hourBars:"每小時營業店數",openN:n=>`${n} 間營業中`,
+dialHint:"左右拖一下，挑個肚子會餓的時間",dialLabel:"用餐時間",fDay:"哪一天",tNow:"現在",tAny:"不限時間",tAt:"指定時間",today:"今天",hourBars:"每小時營業店數",openN:n=>`${n} 間營業中`,
 byMeal:"看時段",byMealSub:"從早餐到宵夜，選個時間直接帶你去地圖",byCuisine:"看口味",byCuisineSub:"可以多選，反正胃是自己的",
 filterTitle:"篩選",filterBtn:"篩選",fOpenShort:"營業中",fFavShort:"只看收藏",sortLabel:"排序",sOpen:"營業中優先",sDist:"離我最近",sName:"依店名",handleLabel:"展開或收合清單",listTitle:"蘆洲美食",activeLabel:"目前的篩選",mapLabel:"店家地圖，所有店家也列在清單中",
 searchArea:"搜尋這個區域",locate:"我的位置",area:"這個區域",
@@ -909,7 +1005,7 @@ picking:"翻菜單中",picked:n=>`就決定是「${n}」了`,noPick:"這個條�
 perPerson:"每人",iPrice:"價位",iType:"類型",iStatus:"營運狀態",iSource:"資料來源",iDist:"距離",permClosed:"已永久歇業",tempClosed:"暫停營業",vegNote:"素食標籤來自收藏清單，飲食戒律與過敏原尚未查證，請向店家確認",latenightNote:"收藏清單推薦的宵夜店",
 staleNote:d=>`資料整理於 ${d}，可能已有變動`,partialNote:n=>`有 ${n} 間店的營業時間尚未確認，選「營業中」時不會被算進去`,liveNote:"這間店的營業時間來自 Google 地圖即時資料",
 locOk:"已取得位置，清單改成離你最近的順序",locDenied:"沒有取得位置，不用定位也能直接在地圖上找",locUnavail:"這個瀏覽器無法定位，可以直接在地圖上找",locOutside:"你目前不在蘆洲附近，距離只供參考",
-tilesFail:"地圖底圖暫時載入不了，店家清單一樣可以用",dnShort:n=>`${n} 間店營業時間尚未確認`,dnSeen:"營業時間說明",qaMap:"地圖",qaShare:"分享",qaCard:"資訊卡",qaFav:"收藏",qaFavOn:"已收藏",nowOpenT:"現在開著",seeAll:"看全部",nowNone:"現在還沒有確認營業中的店，營業時間正在一間一間補",elderT:"長輩模式",elderSub:"字和按鈕更大、畫面更簡單，只看現在有開的店",goThere:"帶我去",detailBtn:"看詳細",call:"打電話",untilT:t=>`營業到 ${t}`,srcLink:"查看營業時間來源",photoBy:"照片：",vert:"蘆洲・食光・巷口菜單",footSub:"沒吃飽的話，往上再滑一次",footTop:"回到最上面",egg1:"好啦，知道你餓了",eggLate:"這個時間還醒著？宵夜之神與你同在",eggWhat:"這題蘆洲人也想了三十年，交給命運吧",nShops:n=>`${n} 間`,sumSparse:n=>`依口味和店名瀏覽 · 已查證 ${n} 間營業時間`,pgKicker:"營業時間整理中",pgLabel:"間店已經查證營業時間",pgText:"每間店都照店家自己的公告查證，查好就會自己出現，在那之前先看口味逛逛",pgGo:"先看口味",pgHow:"怎麼查證的",pendT:"資料整理中",pendTxt:"營業時間、地址和價位還在查證，出發前先按上面的「地圖」看一眼，知道的話也歡迎回報",toTop:"回到頂端",holidayDef:"年節休息",holidayOff:(n,t)=>`${n}，到 ${t}`,holidaySoon:(r,n)=>`${r} ${n}`,holTitle:"休息公告",holSrc:"來源：",holChecked:"查證於",holLink:"查看公告",holBanner:n=>`近期有 ${n} 間店公告休息，已標在店家上，出發前可以再確認`,helperT:"小幫手",helperSub:"想做什麼？點一下，我帶你去",hp_open:"現在有哪些店開著",hps_open:"直接看現在營業中的店",hp_pick:"不知道吃什麼",hps_pick:"幫你隨機選一間現在有開的",hp_near:"找離我最近的",hps_near:"需要你同意定位，位置不會被儲存",hp_veg:"只看素食",hps_veg:"素食標籤來自收藏清單，請再向店家確認",hp_big:"字太小、看不清楚",hps_big:"打開或關閉長輩模式",hp_hours:"營業時間是怎麼來的",hps_hours:"看資料來源和查證方式",hp_holiday:"過年有開嗎",hps_holiday:"年節休息怎麼標示",hp_share:"推薦新店、回報營業時間",hps_share:"知道好店或正確時間，告訴我們",hp_tour:"重看新手導覽",hps_tour:"四個步驟，一分鐘看完",hpa_hours:(n,t)=>`目前 ${t} 間店中有 ${n} 間有營業時間，都是從店家自己的公告查到的，例如店家的 Facebook、Instagram、官網或外送平台頁面，每間店都會寫來源和查證日期，查不到的會寫「尚未確認」，出發前建議再看一下店家公告`,hpa_holiday:n=>`年節或臨時休息會另外查證店家公開的公告，並在店家上寫出休息日期、在哪裡查到、什麼時候查的，目前有 ${n} 間店有休息公告，沒有標示不代表一定有開，過年期間出發前請再確認`,onbSkip:"略過",onbNext:"下一步",onbGo:"開始使用",onbElder:"字和按鈕更大，之後也可以在「我的」裡切換",tourBtn:"重看新手導覽",noPos:"店家位置還在整理中，先用清單找",reportHours:"回報營業時間",reportNote:"知道這間店的營業時間嗎？告訴我們，確認後就會放上來",siteLink:"在蘆洲食光看這間店",installT:"加到手機桌面",installBtn:"加到主畫面",installIos:"iPhone：用 Safari 打開，按下方的分享按鈕，選「加入主畫面」",installAndroid:"Android：用 Chrome 打開，按右上角選單，選「加到主畫面」或「安裝應用程式」",installDone:"已經在主畫面上了",noCoords:n=>`${n} 間店還沒有位置資料，只會出現在清單裡`,
+tilesFail:"地圖底圖暫時載入不了，店家清單一樣可以用",dnShort:n=>`${n} 間店營業時間尚未確認`,dnSeen:"營業時間說明",qaMap:"地圖",qaShare:"分享",qaCard:"資訊卡",qaFav:"收藏",qaFavOn:"已收藏",nowOpenT:"現在開著",seeAll:"看全部",nowNone:"現在還沒有確認營業中的店，營業時間正在一間一間補",elderT:"長輩模式",elderSub:"字和按鈕更大、畫面更簡單，只看現在有開的店",goThere:"帶我去",detailBtn:"看詳細",call:"打電話",untilT:t=>`營業到 ${t}`,srcLink:"查看營業時間來源",photoBy:"照片：",vert:"蘆洲・食光・巷口菜單",footSub:"沒吃飽的話，往上再滑一次",footTop:"回到最上面",egg1:"好啦，知道你餓了",eggLate:"這個時間還醒著？宵夜之神與你同在",eggWhat:"這題蘆洲人也想了三十年，交給命運吧",nShops:n=>`${n} 間`,sumSparse:n=>`依口味和店名瀏覽 · 已查證 ${n} 間營業時間`,pgKicker:"營業時間整理中",pgLabel:"間店已經查證營業時間",pgText:"每間店都照店家自己的公告查證，查好就會自己出現，在那之前先看口味逛逛",pgGo:"先看口味",pgHow:"怎麼查證的",pendT:"資料整理中",pendTxt:"營業時間、地址和價位還在查證，出發前先按上面的「地圖」看一眼，知道的話也歡迎回報",toTop:"回到頂端",holidayDef:"年節休息",holidayOff:(n,t)=>`${n}，到 ${t}`,holidaySoon:(r,n)=>`${r} ${n}`,holTitle:"休息公告",holSrc:"來源：",holChecked:"查證於",holLink:"查看公告",holBanner:n=>`近期有 ${n} 間店公告休息，已標在店家上，出發前可以再確認`,helperT:"小幫手",helperSub:"想做什麼？點一下，我帶你去",hp_open:"現在有哪些店開著",hps_open:"直接看現在營業中的店",hp_pick:"不知道吃什麼",hps_pick:"幫你隨機選一間現在有開的",hp_near:"找離我最近的",hps_near:"需要你同意定位，位置不會被儲存",hp_veg:"只看素食",hps_veg:"素食標籤來自收藏清單，請再向店家確認",hp_big:"字太小、看不清楚",hps_big:"打開或關閉長輩模式",hp_hours:"營業時間是怎麼來的",hps_hours:"看資料來源和查證方式",hp_holiday:"過年有開嗎",hps_holiday:"年節休息怎麼標示",hp_share:"推薦新店、回報營業時間",hps_share:"知道好店或正確時間，告訴我們",hp_tour:"重看新手導覽",hps_tour:"四個步驟，一分鐘看完",hpa_hours:(n,t)=>`目前 ${t} 間店中有 ${n} 間有營業時間，都是從店家自己的公告查到的，例如店家的 Facebook、Instagram、官網或外送平台頁面，每間店都會寫來源和查證日期，查不到的會寫「尚未確認」，出發前建議再看一下店家公告`,hpa_holiday:n=>`年節或臨時休息會另外查證店家公開的公告，並在店家上寫出休息日期、在哪裡查到、什麼時候查的，目前有 ${n} 間店有休息公告，沒有標示不代表一定有開，過年期間出發前請再確認`,onbSkip:"略過",onbBack:"上一步",onbNext:"下一步",onbGo:"開始使用",onbElder:"字和按鈕更大，之後也可以在「我的」裡切換",tourBtn:"重看新手導覽",noPos:"店家位置還在整理中，先用清單找",reportHours:"回報營業時間",reportNote:"知道這間店的營業時間嗎？告訴我們，確認後就會放上來",siteLink:"在蘆洲食光看這間店",installT:"加到手機桌面",installBtn:"加到主畫面",installIos:"iPhone：用 Safari 打開，按下方的分享按鈕，選「加入主畫面」",installAndroid:"Android：用 Chrome 打開，按右上角選單，選「加到主畫面」或「安裝應用程式」",installDone:"已經在主畫面上了",noCoords:n=>`${n} 間店還沒有位置資料，只會出現在清單裡`,
 savedTitle:"口袋名單",savedSub:"收藏只存在這個瀏覽器裡，換手機或清除瀏覽資料會不見，可以到「我的」匯出備份",savedEmpty:"口袋還空空的",savedEmptySub:"看到喜歡的店按愛心，就會收進這裡，下次不用再想",goMap:"去地圖看看",
 addTitle:"推薦一間蘆洲的店",addLead:"在 Google 地圖找到喜歡的店，按分享、複製後貼到這裡，系統會幫你整理店名和地址",step1:"貼上 Google 地圖的分享內容或連結",step2:"確認資料，選一個口味",step3:"存到你的地圖，或推薦給大家",
 mineTitle:"我新增的店",mineEmpty:"還沒有新增的店，推薦第一間吧",pasteLabel:"Google 地圖連結或分享內容",pastePh:"例如\n大象切仔麵\nhttps://maps.app.goo.gl/...",parseBtn:"幫我整理",
@@ -929,7 +1025,7 @@ days:["週日","週一","週二","週三","週四","週五","週六"]},
 en:{skip:"Skip to main content",brand:"Luzhou Eats",brandSub:"蘆洲食光",navLabel:"Main",tabLabel:"Quick switch",tExplore:"Explore",tMap:"Map",tSaved:"Saved",tAdd:"Recommend",tMe:"Me",
 searchLabel:"Search by name, street or cuisine",searchPh:"Search name, street or cuisine",searchBtn:"Search",dispLabel:"Display settings",offline:"You are offline, loaded places still work, the map and Google links will not open",
 eyebrow:"Luzhou locals' pocket list",heroT1:"What to eat",heroT2:"today",heroLead:"The corner shop, the stall near home, the place a coworker swore by, all laid out here, pick one and send it to the family",pick:"Let fate decide",goOpen:"Who is open now",
-dialHint:"Drag the dot to the hour your stomach starts talking",dialLabel:"Meal time",fDay:"Day",tNow:"Now",tAny:"Any time",tAt:"At a time",today:"Today",hourBars:"Places open each hour",openN:n=>`${n} open`,
+dialHint:"Slide to the hour your stomach starts talking",dialLabel:"Meal time",fDay:"Day",tNow:"Now",tAny:"Any time",tAt:"At a time",today:"Today",hourBars:"Places open each hour",openN:n=>`${n} open`,
 byMeal:"By time",byMealSub:"Breakfast to late night, pick a time and we will take you to the map",byCuisine:"By cuisine",byCuisineSub:"Pick as many as you like, it is your stomach",
 filterTitle:"Filters",filterBtn:"Filters",fOpenShort:"Open",fFavShort:"Saved only",sortLabel:"Sort",sOpen:"Open first",sDist:"Nearest",sName:"By name",handleLabel:"Expand or collapse the list",listTitle:"Places in Luzhou",activeLabel:"Active filters",mapLabel:"Map of places, every place is also in the list",
 searchArea:"Search this area",locate:"My location",area:"This area",
@@ -945,7 +1041,7 @@ picking:"Flipping the menu",picked:n=>`${n} it is`,noPick:"Even fate cannot pick
 perPerson:"per person",iPrice:"Price",iType:"Type",iStatus:"Status",iSource:"Source",iDist:"Distance",permClosed:"Permanently closed",tempClosed:"Temporarily closed",vegNote:"The vegetarian tag comes from a saved list, dietary rules and allergens are not verified, please check with the shop",latenightNote:"Recommended for late night in the saved list",
 staleNote:d=>`Data gathered on ${d}, things may have changed`,partialNote:n=>`${n} places have unconfirmed hours and are left out when Open is on`,liveNote:"Hours for this place come live from Google Maps",
 locOk:"Got your location, the list now starts with the nearest places",locDenied:"No location, no problem, the map still works",locUnavail:"This browser cannot share a location, you can still browse the map",locOutside:"You seem to be away from Luzhou, distances are only a guide",
-tilesFail:"Map tiles could not load, the list still works",dnShort:n=>`${n} places have unconfirmed hours`,dnSeen:"About opening hours",qaMap:"Map",qaShare:"Share",qaCard:"Card",qaFav:"Save",qaFavOn:"Saved",nowOpenT:"Open now",seeAll:"See all",nowNone:"Nothing confirmed open right now, hours are going in one place at a time",elderT:"Senior mode",elderSub:"Bigger text and buttons, a simpler screen, open places only",goThere:"Take me there",detailBtn:"Details",call:"Call",untilT:t=>`Open until ${t}`,srcLink:"View the source for these hours",photoBy:"Photo: ",vert:"Luzhou · Eats · A pocket menu",footSub:"Still hungry? Scroll up and go again",footTop:"Back to the top",egg1:"Okay, okay, we get it, you are hungry",eggLate:"Still up? The late-night snack gods are with you",eggWhat:"Locals have argued about this for thirty years, over to fate",nShops:n=>`${n} places`,sumSparse:n=>`Browse by cuisine and name · ${n} places with checked hours`,pgKicker:"Hours, in progress",pgLabel:"places have checked opening hours",pgText:"Every place is checked against its own posts and shows up once done, browse by cuisine in the meantime",pgGo:"Browse by cuisine",pgHow:"How we check",pendT:"Still gathering details",pendTxt:"Hours, address and price are still being checked, peek at Maps above before you go, and tell us if you know",toTop:"Back to top",holidayDef:"Holiday closure",holidayOff:(n,t)=>`${n}, until ${t}`,holidaySoon:(r,n)=>`${r} ${n}`,holTitle:"Closure notices",holSrc:"Source: ",holChecked:"checked",holLink:"View notice",holBanner:n=>`${n} places have announced upcoming closures, marked on each place, check before you go`,helperT:"Helper",helperSub:"What do you need? Tap and I will take you there",hp_open:"What is open now",hps_open:"Jump to places open right now",hp_pick:"Cannot decide",hps_pick:"Let fate pick something that is open",hp_near:"Find the nearest",hps_near:"Needs location permission, never stored",hp_veg:"Vegetarian only",hps_veg:"Tags come from the saved lists, please confirm with the place",hp_big:"Text too small",hps_big:"Turn senior mode on or off",hp_hours:"Where do the hours come from",hps_hours:"Sources and how they are checked",hp_holiday:"Open during the holidays",hps_holiday:"How holiday closures are marked",hp_share:"Recommend or report hours",hps_share:"Know a good place or the right hours, tell us",hp_tour:"Replay the tour",hps_tour:"Four steps, one minute",hpa_hours:(n,t)=>`${n} of ${t} places have opening hours, all taken from the places' own announcements such as their Facebook, Instagram, website or delivery app page, each shows its source and check date, the rest say unconfirmed`,hpa_holiday:n=>`Holiday or temporary closures are checked against the places' public notices, and each shows the dates, where it was found and when, ${n} places have a notice now, no notice does not mean open, please check before you go`,onbSkip:"Skip",onbNext:"Next",onbGo:"Get started",onbElder:"Bigger text and buttons, you can change this later in Me",tourBtn:"Replay the tour",noPos:"Locations are still being added, use the list for now",reportHours:"Report opening hours",reportNote:"Know this place's hours? Tell us and they will go up once checked",siteLink:"See it on Luzhou Eats",installT:"Add to your home screen",installBtn:"Add to home screen",installIos:"iPhone: open in Safari, tap Share at the bottom, then Add to Home Screen",installAndroid:"Android: open in Chrome, tap the menu at the top right, then Add to Home screen or Install app",installDone:"Already on your home screen",noCoords:n=>`${n} places have no location yet and only appear in the list`,
+tilesFail:"Map tiles could not load, the list still works",dnShort:n=>`${n} places have unconfirmed hours`,dnSeen:"About opening hours",qaMap:"Map",qaShare:"Share",qaCard:"Card",qaFav:"Save",qaFavOn:"Saved",nowOpenT:"Open now",seeAll:"See all",nowNone:"Nothing confirmed open right now, hours are going in one place at a time",elderT:"Senior mode",elderSub:"Bigger text and buttons, a simpler screen, open places only",goThere:"Take me there",detailBtn:"Details",call:"Call",untilT:t=>`Open until ${t}`,srcLink:"View the source for these hours",photoBy:"Photo: ",vert:"Luzhou · Eats · A pocket menu",footSub:"Still hungry? Scroll up and go again",footTop:"Back to the top",egg1:"Okay, okay, we get it, you are hungry",eggLate:"Still up? The late-night snack gods are with you",eggWhat:"Locals have argued about this for thirty years, over to fate",nShops:n=>`${n} places`,sumSparse:n=>`Browse by cuisine and name · ${n} places with checked hours`,pgKicker:"Hours, in progress",pgLabel:"places have checked opening hours",pgText:"Every place is checked against its own posts and shows up once done, browse by cuisine in the meantime",pgGo:"Browse by cuisine",pgHow:"How we check",pendT:"Still gathering details",pendTxt:"Hours, address and price are still being checked, peek at Maps above before you go, and tell us if you know",toTop:"Back to top",holidayDef:"Holiday closure",holidayOff:(n,t)=>`${n}, until ${t}`,holidaySoon:(r,n)=>`${r} ${n}`,holTitle:"Closure notices",holSrc:"Source: ",holChecked:"checked",holLink:"View notice",holBanner:n=>`${n} places have announced upcoming closures, marked on each place, check before you go`,helperT:"Helper",helperSub:"What do you need? Tap and I will take you there",hp_open:"What is open now",hps_open:"Jump to places open right now",hp_pick:"Cannot decide",hps_pick:"Let fate pick something that is open",hp_near:"Find the nearest",hps_near:"Needs location permission, never stored",hp_veg:"Vegetarian only",hps_veg:"Tags come from the saved lists, please confirm with the place",hp_big:"Text too small",hps_big:"Turn senior mode on or off",hp_hours:"Where do the hours come from",hps_hours:"Sources and how they are checked",hp_holiday:"Open during the holidays",hps_holiday:"How holiday closures are marked",hp_share:"Recommend or report hours",hps_share:"Know a good place or the right hours, tell us",hp_tour:"Replay the tour",hps_tour:"Four steps, one minute",hpa_hours:(n,t)=>`${n} of ${t} places have opening hours, all taken from the places' own announcements such as their Facebook, Instagram, website or delivery app page, each shows its source and check date, the rest say unconfirmed`,hpa_holiday:n=>`Holiday or temporary closures are checked against the places' public notices, and each shows the dates, where it was found and when, ${n} places have a notice now, no notice does not mean open, please check before you go`,onbSkip:"Skip",onbBack:"Back",onbNext:"Next",onbGo:"Get started",onbElder:"Bigger text and buttons, you can change this later in Me",tourBtn:"Replay the tour",noPos:"Locations are still being added, use the list for now",reportHours:"Report opening hours",reportNote:"Know this place's hours? Tell us and they will go up once checked",siteLink:"See it on Luzhou Eats",installT:"Add to your home screen",installBtn:"Add to home screen",installIos:"iPhone: open in Safari, tap Share at the bottom, then Add to Home Screen",installAndroid:"Android: open in Chrome, tap the menu at the top right, then Add to Home screen or Install app",installDone:"Already on your home screen",noCoords:n=>`${n} places have no location yet and only appear in the list`,
 savedTitle:"Your pocket list",savedSub:"Saved places live in this browser only, back them up from Me before switching phones",savedEmpty:"Your pocket is empty",savedEmptySub:"Tap the heart on any place to keep it here, no more deciding twice",goMap:"Go to the map",
 addTitle:"Recommend a Luzhou place",addLead:"Find a place in Google Maps, tap Share, copy and paste it here, we sort out the name and address",step1:"Paste the Google Maps share text or link",step2:"Check the details and pick a cuisine",step3:"Save it to your map or recommend it",
 mineTitle:"Places I added",mineEmpty:"Nothing yet, recommend your first place",pasteLabel:"Google Maps link or share text",pastePh:"For example\nRestaurant name\nhttps://maps.app.goo.gl/...",parseBtn:"Sort it out",
@@ -1094,21 +1190,16 @@ function applyLook(){
 }
 function save(){ store.set("lz.ui.v3", {lang:S.lang, fsz:S.fsz, look:S.look, cuisine:S.cuisine, meals:S.meals, diet:S.diet, budget:S.budget, day:S.day, time:S.time, at:S.at, openOnly:S.openOnly, favOnly:S.favOnly, sort:S.sort, elder:S.elder, prevFsz:S.prevFsz}); }
 
-/* 時間轉盤 */
-const DC = 200, DR = 158;
-const ang = m => (m / 1440) * Math.PI * 2 - Math.PI / 2;
-const pt = (r, a) => [DC + r * Math.cos(a), DC + r * Math.sin(a)];
+/* 時間尺（取代圓形轉盤：左右拖動選時間，上下滑動照常捲動頁面） */
 function drawDial(){
   const m = selMin(), d = selDay(), list = base(false);
-  const counts = Array.from({length:24}, (_, h) => list.filter(s => !offOn(s) && status(s, d, h*60 + 30).k === "open").length), mx = Math.max(1, ...counts);
+  const counts = Array.from({length:24}, (_, hh) => list.filter(s => !offOn(s) && status(s, d, hh*60 + 30).k === "open").length), mx = Math.max(1, ...counts);
   const hm = m === null ? -1 : Math.floor(m / 60);
-  let bars = "";
-  counts.forEach((c, h) => { const a0 = ang(h*60 + 6), a1 = ang(h*60 + 54), r0 = 92, r1 = 92 + 6 + (c / mx) * 42; const [x0,y0] = pt(r0, a0), [x1,y1] = pt(r1, a0), [x2,y2] = pt(r1, a1), [x3,y3] = pt(r0, a1); bars += `<path d="M${x0} ${y0}L${x1} ${y1}A${r1} ${r1} 0 0 1 ${x2} ${y2}L${x3} ${y3}A${r0} ${r0} 0 0 0 ${x0} ${y0}Z" fill="${h === hm ? "var(--red)" : "#fff"}" opacity="${h === hm ? 1 : (c ? .28 + .5 * c / mx : .1)}"/>`; });
-  const labels = [0,3,6,9,12,15,18,21].map(h => { const [x,y] = pt(DR + 26, ang(h*60)); return `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" fill="#fff" opacity="${h % 6 ? .5 : .9}" font-family="Manrope,sans-serif" font-weight="700" font-size="${h % 6 ? 11 : 13}">${String(h).padStart(2,"0")}</text>`; }).join("");
-  const ticks = Array.from({length:96}, (_, i) => { const a = ang(i*15), r1 = i % 4 ? DR - 4 : DR - 9; const [x0,y0] = pt(DR + 4, a), [x1,y1] = pt(r1, a); return `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="#fff" stroke-opacity="${i % 4 ? .18 : .4}" stroke-width="${i % 4 ? 1 : 1.6}"/>`; }).join("");
-  const hv = m === null ? null : m, [hx,hy] = pt(DR, ang(hv ?? 0));
-  const hd = `<g id="handle" tabindex="0" role="slider" aria-label="${esc(L_("dialLabel"))}" aria-valuemin="0" aria-valuemax="1425"${hv === null ? "" : ` aria-valuenow="${hv}"`} aria-valuetext="${esc(dayName(d) + " " + (hv === null ? L_("tAny") : fmt(hv)))}"><circle cx="${hx}" cy="${hy}" r="24" fill="transparent"/><circle class="ring" cx="${hx}" cy="${hy}" r="${hv === null ? 12 : 15}" fill="${hv === null ? "transparent" : "var(--red)"}" stroke="#fff" stroke-width="3"${hv === null ? ' stroke-dasharray="3 3"' : ""}/>${hv === null ? "" : `<circle cx="${hx}" cy="${hy}" r="4" fill="#fff"/>`}</g>`;
-  $("dial").innerHTML = `<title>${esc(L_("hourBars"))}</title><circle cx="${DC}" cy="${DC}" r="${DR}" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="22"/>${ticks}${bars}${labels}<circle cx="${DC}" cy="${DC}" r="84" fill="rgba(255,255,255,.06)"/>${hd}`;
+  $("rBars").innerHTML = counts.map((c, hh) => `<i class="${hh === hm ? "on" : ""}" style="height:${c ? 8 + 92 * c / mx : 3}%"></i>`).join("");
+  $("rMeals").innerHTML = MEALS.map(M => { const a = M.a, b = Math.min(M.b, 1440); return `<span style="left:${(a/14.4).toFixed(2)}%;width:${((b-a)/14.4).toFixed(2)}%">${esc(M[S.lang])}</span>`; }).join("");
+  const r = $("tRange"); r.value = m === null ? 720 : m; r.classList.toggle("any", m === null);
+  r.style.setProperty("--p", ((m === null ? 720 : m) / 14.25).toFixed(2) + "%");
+  r.setAttribute("aria-valuetext", dayName(d) + " " + (m === null ? L_("tAny") : fmt(m)));
   const open = m === null ? null : list.filter(s => !offOn(s) && status(s, d, m).k === "open").length;
   $("dialTime").textContent = m === null ? "24h" : fmt(m);
   $("dialDay").textContent = (S.day === "today" ? L_("today") + " · " : "") + dayName(d);
@@ -1118,19 +1209,8 @@ function drawDial(){
   const today = new Date().getDay();
   $("week7").innerHTML = WEEK.map(x => `<button type="button" data-day="${x === today ? "today" : x}" aria-pressed="${d === x}"><span>${esc(dayName(x).replace("週",""))}</span><small>${x === today ? esc(L_("today")) : "&nbsp;"}</small></button>`).join("");
 }
-function dialSet(m, live){ m = ((Math.round(m / 15) * 15) % 1440 + 1440) % 1440; S.time = "at"; S.at = fmt(m); drawDial(); clearTimeout(dialSet.t); dialSet.t = setTimeout(() => refresh(), live ? 120 : 0); }
-{
-  const svg = $("dial"); let drag = false;
-  const rel = (cx, cy) => { const r = svg.getBoundingClientRect(); return [(cx - r.left) / r.width * 400 - DC, (cy - r.top) / r.height * 400 - DC]; };
-  const onRing = (cx, cy) => { const [x,y] = rel(cx, cy), d = Math.hypot(x, y); return d > 118 && d < 196; };
-  const toM = e => { const [x,y] = rel(e.clientX, e.clientY); let a = Math.atan2(y, x) + Math.PI / 2; if (a < 0) a += Math.PI * 2; return a / (Math.PI * 2) * 1440; };
-  svg.addEventListener("touchstart", e => { const t = e.touches[0]; if (t && onRing(t.clientX, t.clientY)) e.preventDefault(); }, {passive:false});
-  svg.addEventListener("pointerdown", e => { if (!onRing(e.clientX, e.clientY)) return; drag = true; svg.setPointerCapture(e.pointerId); dialSet(toM(e), true); e.preventDefault(); });
-  svg.addEventListener("pointermove", e => { if (drag) dialSet(toM(e), true); });
-  const end = () => { if (!drag) return; drag = false; const h = $("handle"); h && h.focus({preventScroll:true}); };
-  svg.addEventListener("pointerup", end); svg.addEventListener("pointercancel", end);
-  svg.addEventListener("keydown", e => { if (!e.target.closest("#handle")) return; const m = selMin() ?? new Date().getHours()*60; const step = {ArrowRight:15, ArrowUp:15, ArrowLeft:-15, ArrowDown:-15, PageUp:60, PageDown:-60}[e.key]; if (step !== undefined){ e.preventDefault(); dialSet(m + step); $("handle").focus(); } else if (e.key === "Home"){ e.preventDefault(); dialSet(0); $("handle").focus(); } else if (e.key === "End"){ e.preventDefault(); dialSet(1425); $("handle").focus(); } });
-}
+function dialSet(m, live){ m = Math.max(0, Math.min(1425, Math.round(m / 15) * 15)); S.time = "at"; S.at = fmt(m); drawDial(); clearTimeout(dialSet.t); dialSet.t = setTimeout(() => refresh(), live ? 140 : 0); }
+$("tRange").addEventListener("input", e => dialSet(Number(e.target.value), true));
 
 /* 探索頁：時段與口味入口 */
 const isSparse = () => loadState === "ok" && all().length > 0 && all().filter(s => s.hours).length / all().length < .2;
@@ -1596,30 +1676,43 @@ async function load(){
   refresh(); if (map) drawMarkers(true); openPending();
 }
 
-/* 新手導覽 */
+/* 新手導覽：每一步都有一個小小的示範畫面 */
 const ONB = () => S.lang === "zh" ? [
-  ["i-clock","轉一下時間","在探索頁拖動轉盤，選你想吃飯的時間，就會知道那時候有哪些店開著"],
-  ["i-filter","口味、時段、預算一起選","到地圖頁按「篩選」，可以同時選口味、早午晚餐和每人預算，清單和地圖會一起更新"],
-  ["i-share","收藏、傳給家人","喜歡的店按愛心收藏，也可以一鍵分享給家人，或存成資訊卡圖片"],
-  ["i-search","營業時間都有寫來源","每間店會寫在哪裡查到、什麼時候查的，年節休息也會特別標出來，沒把握的會寫「尚未確認」"]
+  ["time","選個肚子會餓的時間","左右拖一下時間尺，馬上知道那個時間有哪些店開著","在「探索」頁上方"],
+  ["menu","挑口味，或交給命運","從菜單目錄挑口味；真的選不出來，就按「交給命運」","在「探索」頁和「地圖」頁"],
+  ["save","收進口袋，傳給家人","按愛心收藏，按分享就能貼到 LINE 家族群組","在每間店的詳情裡"],
+  ["src","每間店都寫來源","營業時間和年節休息，都會寫在哪裡查到、什麼時候查的，不確定的就寫「尚未確認」","在店家詳情的資料欄"]
 ] : [
-  ["i-clock","Turn the dial","On Explore, drag the dial to the time you want to eat and see what is open then"],
-  ["i-filter","Cuisine, meal and budget together","On the map, tap Filter to pick cuisine, meal time and budget at once, the list and map update together"],
-  ["i-heart","Save and share with family","Tap the heart to save, share with family in one tap, or save an image card"],
-  ["i-search","Every opening time has a source","Each place shows where and when its hours were checked, holiday closures are marked, anything unsure says unconfirmed"]
+  ["time","Pick a hungry hour","Slide the time ruler and see what is open at that hour","Top of Explore"],
+  ["menu","Pick a cuisine, or let fate decide","Choose from the menu index, or tap Let fate decide when you cannot","On Explore and Map"],
+  ["save","Pocket it, send it to family","Tap the heart to save, tap Share to paste it into the family chat","In each place's details"],
+  ["src","Every place shows its source","Hours and holiday closures say where and when they were checked, anything unsure says unconfirmed","In the details of each place"]
 ];
+const ONB_DEMO = {
+  time:`<div class="dm-ruler"><b>12:00</b><div class="dm-bars">${[2,3,5,8,6,4,3,5,9,10,7,4].map(v => `<i style="height:${v*9}%"></i>`).join("")}</div><div class="dm-track"><span class="dm-thumb"></span></div><div class="dm-scale"><span>6</span><span>12</span><span>18</span></div></div>`,
+  menu:`<div class="dm-menu">${[["麵食水餃","33"],["早午餐","21"],["火鍋","20"],["飲品甜點","17"]].map(([a,b],i) => `<div class="${i===1?"on":""}"><b>${a}</b><i></i><span>${b}</span></div>`).join("")}<span class="dm-fate">交給命運</span></div>`,
+  save:`<div class="dm-save"><div class="dm-row"><b>三鮮麵</b><small>麵食水餃</small><span class="dm-heart">♥</span></div><div class="dm-toast">收進口袋了</div><div class="dm-share">複製好了，貼到 LINE 給家人吧</div></div>`,
+  src:`<div class="dm-src"><div><span>營業時間</span><b>06:30–14:00</b></div><div><span>來源</span><b>店家 Facebook · 查證於 12/22</b></div><div class="dm-hol"><span>休息公告</span><b>2/5–2/10 年節休息</b></div></div>`
+};
 let onbI = 0;
-function renderOnb(){
-  const st = ONB(), [ic, t, x] = st[onbI], last = onbI === st.length - 1;
-  $("onbArt").innerHTML = `<svg><use href="#${ic}"/></svg>`; $("onbStep").textContent = (onbI + 1) + " / " + st.length;
-  $("onbT").textContent = t; $("onbTxt").textContent = x;
-  $("onbDots").innerHTML = st.map((_, i) => `<i class="${i === onbI ? "on" : ""}"></i>`).join("");
+function renderOnb(focus){
+  const st = ONB(), [k, t, x, w] = st[onbI], last = onbI === st.length - 1;
+  const demo = $("onbDemo"); demo.innerHTML = ONB_DEMO[k]; demo.dataset.k = k;
+  $("onbStep").textContent = String(onbI + 1).padStart(2, "0") + " / " + String(st.length).padStart(2, "0");
+  $("onbT").textContent = t; $("onbTxt").textContent = x; $("onbWhere").textContent = w;
+  $("onbProg").innerHTML = st.map((_, i) => `<i class="${i < onbI ? "done" : i === onbI ? "on" : ""}"></i>`).join("");
   $("onbExtra").innerHTML = last ? `<label class="elderSw"><input type="checkbox" role="switch" data-elder${S.elder ? " checked" : ""}><span><b>${esc(L_("elderT"))}</b><small>${esc(L_("onbElder"))}</small></span></label>` : "";
   $("onbNext").textContent = last ? L_("onbGo") : L_("onbNext");
+  $("onbBack").hidden = onbI === 0;
+  if (focus) $("onbT").focus({preventScroll:true});
 }
 function openOnb(){ onbI = 0; renderOnb(); lastFocus = document.activeElement; if (!$("onb").open) $("onb").showModal(); }
-$("onbNext").onclick = () => { if (onbI < ONB().length - 1){ onbI++; renderOnb(); } else $("onb").close(); };
+const onbGo = dir => { const n = onbI + dir; if (n < 0) return; if (n >= ONB().length){ $("onb").close(); return; } onbI = n; renderOnb(true); };
+$("onbNext").onclick = () => onbGo(1);
+$("onbBack").onclick = () => onbGo(-1);
 $("onbSkip").onclick = () => $("onb").close();
+$("onb").addEventListener("keydown", e => { if (e.key === "ArrowRight") onbGo(1); if (e.key === "ArrowLeft") onbGo(-1); });
+{ let x0 = null; const d = $("onbDemo"); d.addEventListener("pointerdown", e => { x0 = e.clientX; }); d.addEventListener("pointerup", e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) onbGo(dx < 0 ? 1 : -1); }); }
 $("onb").addEventListener("close", () => store.set("lz.onb.v1", 1));
 
 /* 小幫手：不連任何 AI 或外部服務，只是把常用的事情放在一起 */
@@ -1678,7 +1771,7 @@ $("footTop").onclick = () => { scrollTo({top:0, behavior:matchMedia("(prefers-re
 { const els = document.querySelectorAll(".rv"); if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) els.forEach(e => e.classList.add("in")); else { const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting){ x.target.classList.add("in"); io.unobserve(x.target); } }), {rootMargin:"0px 0px -8% 0px"}); els.forEach(e => io.observe(e)); } }
 $("pgHow").onclick = () => { renderHelper(); lastFocus = document.activeElement; $("helper").showModal(); helperDo("hours"); };
 if (!store.get("lz.onb.v1", 0) && !/^#shop\//.test(location.hash) && location.hash !== "#map") setTimeout(() => { if (!document.querySelector("dialog[open]")) openOnb(); }, 900);
-setInterval(() => { if (S.time === "now" && !document.querySelector("dialog[open]") && !document.activeElement.closest("#list,#dial")) refresh(); }, 60000);
+setInterval(() => { if (S.time === "now" && !document.querySelector("dialog[open]") && !document.activeElement.closest("#list,#ruler")) refresh(); }, 60000);
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#addForm input,#addForm textarea').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
