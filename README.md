@@ -47,6 +47,10 @@
 2. 放在 `images/shops/`，檔名用店家代碼，例如 `images/shops/g5238738474445164618.jpg`，建議寬 1200px、JPG
 3. 在 `data/restaurants.json` 那間店加上 `"photo":{"src":"images/shops/檔名.jpg","credit":"自己拍攝","alt":"招牌乾麵"}`
 
+## 蘆洲人說
+
+在 `data/restaurants.json` 那間店加上 `"says":[{"text":"乾麵一定要加辣","by":"阿姨"}]`，最多顯示三句；只放自己或親友真的說過的話
+
 ## 回報營業時間表單（選填）
 
 1. 到 Google 表單建一份表單，建議題目：店名（簡答）、營業時間（段落）、年節或臨時休息（段落）、資訊從哪裡看到的（簡答，例如店門口公告、粉專網址）
