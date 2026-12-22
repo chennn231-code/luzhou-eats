@@ -183,7 +183,7 @@ header .wrap{height:100%;display:flex;align-items:center;gap:18px}
       <div>
         <p class="kicker" data-i="eyebrow">蘆洲人的美食分享地圖</p>
         <h1 id="heroTitle" tabindex="-1"><span data-i="heroT1">今天</span><span class="mark" data-i="heroT2">想吃什麼</span><span class="stamp" aria-hidden="true">食</span></h1>
-        <p class="lead" data-i="heroLead">蘆洲人互相分享的私房好店，轉一下時間，看看哪些店還開著，再傳給家人一起去吃</p>
+        <p class="lead" data-i="heroLead">這些店都是大家之前一間一間存下來的口袋名單，巷口那攤、老家附近那間，全部攤開在這裡，挑好了順手傳給家人</p>
         <form class="msearch" role="search" data-search>
           <svg aria-hidden="true"><use href="#i-search"/></svg>
           <label class="sr" for="qm" data-i="searchLabel">搜尋店名、路名或口味</label>
@@ -1082,9 +1082,9 @@ const SW = ["#3d5468","#5d7790","#8aa0b5","#b9c7d3","#4a6177","#6f889f","#9cb0c2
 const T = {
 zh:{skip:"跳到主要內容",brand:"蘆洲食光",brandSub:"Luzhou Eats",navLabel:"主要導覽",tabLabel:"快速切換",tExplore:"探索",tMap:"地圖",tSaved:"收藏",tAdd:"推薦",tMe:"我的",
 searchLabel:"搜尋店名、路名或口味",searchPh:"搜尋店名、路名、口味",searchBtn:"搜尋",dispLabel:"顯示設定",offline:"目前沒有網路，已載入的店家還可以瀏覽，地圖與 Google 連結暫時打不開",
-eyebrow:"蘆洲人的口袋名單",heroT1:"今天",heroT2:"吃什麼",heroLead:"巷口那間、老家附近那攤、同事偷偷推的店，全部攤開在這裡，挑好了順手傳給家人",pick:"交給命運",goOpen:"現在誰還開著",
+eyebrow:"蘆洲人的口袋名單",heroT1:"今天",heroT2:"吃什麼",heroLead:"這些店都是大家之前一間一間存下來的口袋名單，巷口那攤、老家附近那間，全部攤開在這裡，挑好了順手傳給家人",pick:"交給命運",goOpen:"現在誰還開著",
 dialHint:"左右拖一下，挑個肚子會餓的時間",dialLabel:"用餐時間",fDay:"哪一天",tNow:"現在",tAny:"不限時間",tAt:"指定時間",today:"今天",hourBars:"每小時營業店數",openN:n=>`${n} 間營業中`,
-byMeal:"看時段",byMealSub:"從早餐到宵夜，選個時間直接帶你去地圖",byCuisine:"看口味",byCuisineSub:"可以多選，反正胃是自己的",
+byMeal:"看時段",byMealSub:"從早餐到宵夜，選個時間直接帶你去地圖",byCuisine:"看口味",byCuisineSub:"大家一起收藏的店，可以多選，反正胃是自己的",
 filterTitle:"篩選",filterBtn:"篩選",fOpenShort:"營業中",fFavShort:"只看收藏",sortLabel:"排序",sOpen:"營業中優先",sDist:"離我最近",sName:"依店名",handleLabel:"展開或收合清單",listTitle:"蘆洲美食",activeLabel:"目前的篩選",mapLabel:"店家地圖，所有店家也列在清單中",
 searchArea:"搜尋這個區域",locate:"我的位置",area:"這個區域",
 fWhen:"什麼時候",fCuisine:"口味（可多選）",fMeal:"時段",fBudget:"每人預算",fDiet:"飲食需求",dVeg:"素食",budgetNote:"依 Google 地圖的價位區間，沒有價位資料的店在設定預算時不會顯示",bAny:"不限",bUnder:v=>`$${v} 以內`,reset:"清除所有篩選",showN:n=>`顯示 ${n} 間`,all:"全部",allLbl:"全部口味",selected:n=>`已選 ${n} 種`,
@@ -1114,11 +1114,11 @@ clrTitle:"清除我的資料",clrText:"收藏、你新增的店和顯示設定�
 helpTitle:"使用說明",h1q:"怎麼找現在有開的店",h1a:"打開地圖頁，按上方的「營業中」，清單只會留下這個時間有開的店，營業時間尚未確認的店不會被算進去",h2q:"時間轉盤怎麼用",h2a:"在探索頁拖動轉盤上的圓點，或用方向鍵每次調整 15 分鐘，下方可以換星期，「現在」會回到目前時間",h3q:"距離怎麼算",h3a:"按「我的位置」並同意定位後，會顯示你和店家的直線距離，不是步行或開車距離，位置只用在這個畫面，不會儲存或上傳",h4q:"為什麼有些店沒有營業時間",h4a:"店家資料還在確認中，沒有把握的資訊會標示「尚未確認」，出發前可以按 Google 地圖看看最新狀況",h5q:"素食標籤可以信嗎",h5a:"素食標籤來自收藏清單，飲食戒律與過敏原都沒有查證，請直接向店家確認",
 fbTitle:"一起讓這裡變得更好",fbSub:"有哪裡用起來不太順手，或發現店家資料有誤，歡迎告訴我",fbGo:"開啟回饋表單",fbSoon:"回饋表單準備中，上線後會出現在這裡",privacy:"隱私：這個網站沒有帳號，也不追蹤你，收藏、位置和筆記都只在你的裝置上",version:"版本",
 fsLabel:"文字大小",fsPreview:"今天想吃一碗熱呼呼的麵",lookLabel:"顏色模式",looks:{auto:"自動",light:"淺色",dark:"深色",warm:"暖色"},
-footBig:"吃飽了嗎",aboutText:"從一份 Google 地圖收藏清單開始，慢慢長成蘆洲人互相分享的美食地圖，營業時間以店家公告為準，出發前記得再確認一下",
+footBig:"吃飽了嗎",aboutText:"目前的店家，都是大家之前在 Google 地圖上一起收藏的蘆洲清單，慢慢整理成這張地圖，營業時間以公開資料為準，出發前記得再確認一下",
 days:["週日","週一","週二","週三","週四","週五","週六"]},
 en:{skip:"Skip to main content",brand:"Luzhou Eats",brandSub:"蘆洲食光",navLabel:"Main",tabLabel:"Quick switch",tExplore:"Explore",tMap:"Map",tSaved:"Saved",tAdd:"Recommend",tMe:"Me",
 searchLabel:"Search by name, street or cuisine",searchPh:"Search name, street or cuisine",searchBtn:"Search",dispLabel:"Display settings",offline:"You are offline, loaded places still work, the map and Google links will not open",
-eyebrow:"Luzhou locals' pocket list",heroT1:"What to eat",heroT2:"today",heroLead:"The corner shop, the stall near home, the place a coworker swore by, all laid out here, pick one and send it to the family",pick:"Let fate decide",goOpen:"Who is open now",
+eyebrow:"Luzhou locals' pocket list",heroT1:"What to eat",heroT2:"today",heroLead:"Every place here was saved one by one by people who love Luzhou, the corner stall, the spot near home, all laid out so you can pick one and send it to the family",pick:"Let fate decide",goOpen:"Who is open now",
 dialHint:"Slide to the hour your stomach starts talking",dialLabel:"Meal time",fDay:"Day",tNow:"Now",tAny:"Any time",tAt:"At a time",today:"Today",hourBars:"Places open each hour",openN:n=>`${n} open`,
 byMeal:"By time",byMealSub:"Breakfast to late night, pick a time and we will take you to the map",byCuisine:"By cuisine",byCuisineSub:"Pick as many as you like, it is your stomach",
 filterTitle:"Filters",filterBtn:"Filters",fOpenShort:"Open",fFavShort:"Saved only",sortLabel:"Sort",sOpen:"Open first",sDist:"Nearest",sName:"By name",handleLabel:"Expand or collapse the list",listTitle:"Places in Luzhou",activeLabel:"Active filters",mapLabel:"Map of places, every place is also in the list",
@@ -1150,7 +1150,7 @@ clrTitle:"Clear my data",clrText:"Saved places, places you added and display set
 helpTitle:"Help",h1q:"How do I find places open now",h1a:"On the map, tap Open, only places open at that time stay, places with unconfirmed hours are left out",h2q:"How does the time dial work",h2a:"On Explore, drag the dot or use the arrow keys in 15-minute steps, change the day below, Now goes back to the current time",h3q:"How is distance worked out",h3a:"Tap My location and allow it, we show straight-line distance, not walking or driving, your location stays on this screen only",h4q:"Why do some places have no hours",h4a:"Details are still being checked, anything uncertain says Not confirmed yet, check Google Maps before you go",h5q:"Can I trust the vegetarian tag",h5a:"It comes from a saved list, dietary rules and allergens are not verified, please ask the shop",
 fbTitle:"Help make this better",fbSub:"If something feels awkward or a place's details are wrong, let me know",fbGo:"Open the feedback form",fbSoon:"The feedback form is on its way and will appear here",privacy:"Privacy: no accounts and no tracking, saved places, location and notes stay on your device",version:"Version",
 fsLabel:"Text size",fsPreview:"A warm bowl of noodles sounds good today",lookLabel:"Colour mode",looks:{auto:"Auto",light:"Light",dark:"Dark",warm:"Warm"},
-footBig:"Full yet?",aboutText:"It started as one Google Maps saved list and grew into a food map Luzhou locals share, hours follow each place's own notices, so check before you go",
+footBig:"Full yet?",aboutText:"Every place here comes from Luzhou lists people saved together on Google Maps, slowly turned into this map, hours follow public sources, so check before you go",
 days:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]}
 };
 
