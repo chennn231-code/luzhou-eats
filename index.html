@@ -14,7 +14,7 @@
 <meta name="description" content="蘆洲人互相分享的美食地圖，選時間、口味、預算，看哪些店還開著">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@300;400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600&family=Noto+Sans+TC:wght@300;400;500;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css">
 <style>
@@ -27,14 +27,14 @@
 --ok:light-dark(#3c6f54,#93cfaa);--oktint:light-dark(#e3ede6,#1b2c22);--warn:light-dark(#8a5a12,#e6c27a);--warntint:light-dark(#f6ecd9,#2e2616);
 --sh:light-dark(0 1px 2px rgba(37,42,49,.05),0 1px 2px rgba(0,0,0,.5));--sh2:light-dark(0 22px 50px -24px rgba(37,52,70,.3),0 22px 50px -24px rgba(0,0,0,.7));
 --r:20px;--fs:100%;--hd:60px;--fb:56px;--tb:0px;--ease:cubic-bezier(.2,.8,.2,1);
---num:"Manrope","LXGW WenKai TC","Noto Sans TC",sans-serif;--serif:"LXGW WenKai TC","Noto Serif TC","Songti TC","PMingLiU",serif}
+--num:"Manrope","Noto Sans TC",sans-serif;--serif:"Noto Serif TC","Songti TC","PMingLiU",serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root[data-look=light]{color-scheme:light}:root[data-look=dark]{color-scheme:dark}
 :root[data-look=warm]{color-scheme:light;--bg:#f7f1e7;--paper:#efe6d8;--card:#fcf8f1;--ink:#33281f;--mute:#6a5a4b;--line:#e5dacb;--blue:#6f5038;--on:#fcf8f1;--tint:#efe3d3;--hero:#5c4635;--red:#a0603d;--redtint:#f6e2d6;--ok:#4f6b2a;--oktint:#ebeed8;--sh:0 1px 2px rgba(90,60,30,.06);--sh2:0 22px 50px -24px rgba(90,60,30,.3)}
 :root[data-look=warm] body{line-height:1.85;letter-spacing:.02em}
 *{box-sizing:border-box;min-width:0}
 html{font-size:var(--fs);-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--hd) + 16px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.8 "LXGW WenKai TC","Noto Sans TC","Manrope","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.8 "Noto Sans TC","Manrope","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{margin:0;font-family:var(--serif);font-weight:600;line-height:1.2;letter-spacing:.06em}
 p,li{text-wrap:pretty}h1,h2,h3{text-wrap:balance}
 a{color:var(--blue)}
@@ -353,14 +353,14 @@ header .wrap{height:100%;display:flex;align-items:center;gap:18px}
 @keyframes sk{to{background-position:-200% 0}}
 .empty{border:1px dashed var(--line);border-radius:18px;padding:36px 20px;text-align:center;color:var(--mute);display:grid;gap:14px;justify-items:center}
 .empty b{color:var(--ink);font:600 1.05rem var(--serif);letter-spacing:.06em}
-.mk{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;color:#3d5468;border:2px solid #3d5468;font:700 13px/1 "LXGW WenKai TC","Noto Sans TC",sans-serif;box-shadow:0 4px 12px rgba(61,84,104,.3);transition:transform .2s}
+.mk{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;color:#3d5468;border:2px solid #3d5468;font:700 13px/1 "Noto Sans TC",sans-serif;box-shadow:0 4px 12px rgba(61,84,104,.3);transition:transform .2s}
 .mk.on{background:#3d5468;color:#fff}
 .mk.fav{border-color:#9a6347}
 .mk.hl{transform:scale(1.35);background:#9a6347;border-color:#9a6347;color:#fff;z-index:1000}
 .me-dot{width:18px;height:18px;border-radius:50%;background:#2f6fd6;border:3px solid #fff;box-shadow:0 0 0 6px rgba(47,111,214,.25)}
 .cl{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#3d5468;color:#fff;font:700 14px var(--num);border:3px solid rgba(255,255,255,.85);box-shadow:0 6px 16px rgba(61,84,104,.35)}
 .leaflet-popup-content-wrapper{border-radius:14px}
-.leaflet-popup-content{font:14px/1.6 "LXGW WenKai TC","Noto Sans TC",sans-serif;margin:12px 14px}
+.leaflet-popup-content{font:14px/1.6 "Noto Sans TC",sans-serif;margin:12px 14px}
 .leaflet-popup-content button{margin-top:8px;min-height:36px;border-radius:999px;border:0;background:#252a31;color:#fff;font-weight:500;padding:0 14px;cursor:pointer}
 </style>
 
@@ -892,13 +892,13 @@ footer .big{font-size:clamp(2.6rem,8vw,5rem);font-weight:700;letter-spacing:.08e
 .dialmid .t{font-size:clamp(1.9rem,5.4vw,2.6rem)}
 .dialmid .c{font-size:.8rem;padding:4px 12px}
 /* 地圖標記：墨色印章 */
-.mk{background:#f8f5ef!important;color:#1c2025!important;border:1.5px solid #1c2025!important;box-shadow:0 4px 10px rgba(28,32,37,.25)!important;font-family:"LXGW WenKai TC","Noto Serif TC",serif!important}
+.mk{background:#f8f5ef!important;color:#1c2025!important;border:1.5px solid #1c2025!important;box-shadow:0 4px 10px rgba(28,32,37,.25)!important;font-family:"Noto Serif TC",serif!important}
 .mk.on{background:#1c2025!important;color:#f8f5ef!important}
 .mk.fav{border-color:#a65c3a!important;border-width:2.5px!important}
 .mk.hl{background:#a65c3a!important;border-color:#a65c3a!important;color:#fff!important}
 .cl{background:#2e4253!important;border-color:#f3efe7!important;font-family:Manrope,sans-serif!important}
 .leaflet-popup-content-wrapper{border-radius:12px!important;box-shadow:0 14px 30px -12px rgba(28,32,37,.4)!important}
-.leaflet-popup-content b{font-family:"LXGW WenKai TC","Noto Serif TC",serif;font-size:1rem}
+.leaflet-popup-content b{font-family:"Noto Serif TC",serif;font-size:1rem}
 .leaflet-popup-content button{background:#1c2025!important;border-radius:10px!important}
 .leaflet-bar a{border-radius:0!important;color:#1c2025!important}
 .leaflet-bar{border:1px solid #d8d1c4!important;border-radius:10px!important;overflow:hidden;box-shadow:none!important}
@@ -1057,7 +1057,7 @@ html[lang=en] .hero h1 .stamp{top:-.95em;right:0;width:54px;height:54px;font-siz
 .chk{display:flex;gap:12px;align-items:flex-start;cursor:pointer;line-height:1.7}
 .chk input{accent-color:var(--red);width:20px;height:20px;flex:none;margin-top:3px}
 .confirm{display:grid;gap:10px;padding:16px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
-.sumbox{white-space:pre-wrap;margin:0;padding:14px 16px;border-radius:12px;background:var(--paper);font:500 .86rem/1.7 var(--num),"LXGW WenKai TC","Noto Sans TC",sans-serif;max-width:100%;overflow:auto}
+.sumbox{white-space:pre-wrap;margin:0;padding:14px 16px;border-radius:12px;background:var(--paper);font:500 .86rem/1.7 var(--num),"Noto Sans TC",sans-serif;max-width:100%;overflow:auto}
 /* 分類：大類＋細類 */
 .mcat{border-bottom:1px solid var(--line);padding-bottom:12px}
 .mcat .tile{border-bottom:0;padding-bottom:6px;width:100%}
@@ -1117,8 +1117,8 @@ body.mapmode .picktray{bottom:calc(var(--tb) + 12px)}
 .postwrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:14px}
 .poster{width:100%;max-width:520px;aspect-ratio:210/297;margin:0 auto;background:#f3efe7;color:#1c2025;padding:7% 8%;display:grid;align-content:start;gap:2.2%;position:relative;font-size:clamp(9px,2.2vw,13px)}
 .poster .pk{margin:0;font-size:.9em;letter-spacing:.4em;color:#5c6168}
-.poster .pstamp{position:absolute;right:8%;top:6%;width:3.6em;height:3.6em;display:grid;place-items:center;border:.25em solid #a65c3a;border-radius:.8em;color:#a65c3a;font:700 2em/1 "LXGW WenKai TC","Noto Serif TC",serif;transform:rotate(-9deg)}
-.poster h1{margin:4% 0 0;font:700 4.4em/1.08 "LXGW WenKai TC","Noto Serif TC",serif;letter-spacing:.05em}
+.poster .pstamp{position:absolute;right:8%;top:6%;width:3.6em;height:3.6em;display:grid;place-items:center;border:.25em solid #a65c3a;border-radius:.8em;color:#a65c3a;font:700 2em/1 "Noto Serif TC",serif;transform:rotate(-9deg)}
+.poster h1{margin:4% 0 0;font:700 4.4em/1.08 "Noto Serif TC",serif;letter-spacing:.05em}
 .poster h1 span{background:linear-gradient(transparent 70%,rgba(166,92,58,.28) 70%,rgba(166,92,58,.28) 94%,transparent 94%)}
 .poster .pl{margin:0;font-size:1.3em;color:#3a3f45;border-top:.18em solid #1c2025;padding-top:3%}
 .poster .pqr{width:38%;justify-self:center;margin-top:3%;background:#fff;padding:2%;border-radius:4px}
@@ -1312,11 +1312,12 @@ html.loaderr #fTime,html.loaderr #fOpen{display:none}
 .stamp1.bleed{filter:url(#inkBleed)}
 .stamp0{width:78px;height:78px;border-radius:14px;border:1.5px dashed var(--line);display:grid;place-items:center;color:var(--line);font:700 1.6rem var(--serif);transform:rotate(var(--r))}
 .field .hint{display:block;margin-top:6px;font-size:.82rem;line-height:1.7;color:var(--mute)}
-/* ===== 1.12 霞鶩文楷與大幅精簡 ===== */
-:root{--serif:"LXGW WenKai TC","Noto Serif TC","PMingLiU",serif;--sans:"LXGW WenKai TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--num:"LXGW WenKai TC","PingFang TC",system-ui,sans-serif}
+/* ===== 1.12 雜誌明體與大幅精簡 ===== */
+:root{--serif:"Noto Serif TC","Songti TC","PMingLiU",serif;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--num:"Noto Sans TC","PingFang TC",system-ui,sans-serif}
 body,button,input,select,textarea{font-family:var(--sans)}
-body{line-height:1.85;letter-spacing:.02em}
-h1,h2,h3{font-weight:700}
+body{line-height:1.85;letter-spacing:.03em}
+h1,h2,h3,.fth,.tile b,.card h3,.grp h3{font-family:var(--serif);font-weight:600;letter-spacing:.08em}
+.hero h1{font-weight:400;letter-spacing:.12em}
 b,strong{font-weight:700}
 .kicker,.pgk,.lbl,.adtag{letter-spacing:.08em}
 /* 首頁 */
@@ -1364,7 +1365,7 @@ dl.info,.info{border-top:0}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
 <script>
 {
-const VERSION = "1.12.0";
+const VERSION = "1.12.1";
 const CFG = Object.assign({googleMapsApiKey:"", livePlaces:false, githubRepo:"", feedbackFormUrl:"", reportFormUrl:"", reportFormNameField:"", siteUrl:"", cny:{from:"2027-02-05", to:"2027-02-10", showFrom:"2027-01-10", showTo:"2027-02-14"}}, window.LUZHOU_CONFIG || {});
 const CENTER = [25.0866, 121.4737];
 const BOX = {s:25.064, n:25.108, w:121.443, e:121.494};
@@ -1942,7 +1943,7 @@ function wrapText(ctx, text, max){ const out = []; let line = ""; for (const ch 
 async function makeCard(s){
   try { await document.fonts.ready; } catch {}
   const sayX = saysOf(s)[0], hcX = closureSoon(s, 21), W = 1080, H = 1350 + (sayX ? 170 : 0) + (hcX ? 60 : 0) + (s.address && wrapText(document.createElement("canvas").getContext("2d"), s.address, 700).length > 1 ? 40 : 0), cv = document.createElement("canvas"); cv.width = W; cv.height = H;
-  const x = cv.getContext("2d"), SF = '"LXGW WenKai TC","Noto Serif TC","Songti TC",serif', F = '"LXGW WenKai TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif', N = '"Manrope","LXGW WenKai TC","Noto Sans TC",sans-serif';
+  const x = cv.getContext("2d"), SF = '"Noto Serif TC","Songti TC",serif', F = '"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif', N = '"Manrope","Noto Sans TC",sans-serif';
   const bg = "#f3efe7", ink = "#1c2025", mute = "#5c6168", line = "#d8d1c4", clay = "#a65c3a", slate = "#2e4253", ok = "#356548";
   const P = 88, rr = (X, Y, w, h, r) => { x.beginPath(); if (x.roundRect) x.roundRect(X, Y, w, h, r); else x.rect(X, Y, w, h); };
   x.fillStyle = bg; x.fillRect(0, 0, W, H);
