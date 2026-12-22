@@ -24,6 +24,10 @@ window.LUZHOU_CONFIG = {
   // 填了之後按回報會自動帶入店名，取得方式見 README.md
   reportFormNameField: "",
 
+  // 照片上傳用的 Google 表單網址（表單裡要有「檔案上傳」題目，建議獨立一份）
+  // 沒填時，照片選項顯示「準備中」，文字心得仍可使用；內容規格見 docs/11-photo-consent.md
+  photoFormUrl: "",
+
   // 正式網址，用來產生「分享這間店」的連結
   siteUrl: "https://chennn231-code.github.io/luzhou-eats/"
 };
