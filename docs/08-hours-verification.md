@@ -2,10 +2,12 @@
 
 版本 1.0｜2026-12-22
 
-## 原則
-- 只用店家自己維護的來源：店家的 Facebook、Instagram、LINE 官方帳號、官網，或店家自己在外送平台（Uber Eats、foodpanda）設定的店家頁
+## 原則（2026-12-22 依使用者決定放寬）
+- 優先用店家自己維護的來源：店家的 Facebook、Instagram、LINE 官方帳號、官網、外送平台店家頁（sourceType: official）
+- 也接受一年內的媒體報導、美食整理文章、訂位或外送平台資料（sourceType: media 或 platform），網站會標示「非店家官方」
+- 個人部落格、論壇、一年以上的文章、看不出發布日期的頁面都不採用
 - 不從 Google 地圖複製營業時間、地址或座標（Google 使用條款）
-- 部落格、新聞、懶人包只能當線索，不能當來源；一年以上的貼文不採用
+- 來源互相矛盾時，採用日期較新的那一筆
 - 查不到就維持「尚未確認」，不推測、不補造
 - 店家公告暫停營業或歇業，照實記錄 status
 
@@ -18,6 +20,7 @@
 | status | operational／temporarily_closed／permanently_closed | operational |
 | source | 來源種類 | 店家 Facebook |
 | sourceUrl | 來源網址，必須是 https | https://www.facebook.com/… |
+| sourceType | official（店家官方）、media（媒體或整理文章）、platform（訂位或外送平台）、resident（民眾回報、已確認） | media |
 | checkedAt | 查證日期 YYYY-MM-DD（台北時間） | 2026-12-22 |
 | closures | 年節或臨時休息，每筆都要有來源 | [{"from":"2027-02-05","to":"2027-02-10","note":"年節休息","source":"店家 Facebook","sourceUrl":"https://…","checkedAt":"2027-01-15"}] |
 | lat、lng | 依店家公告的地址，用 OpenStreetMap 轉換的位置，只接受落在蘆洲區範圍內的結果 | 25.0866、121.4737 |
