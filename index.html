@@ -240,6 +240,7 @@ header .wrap{height:100%;display:flex;align-items:center;gap:18px}
       </div>
     </div>
   </div>
+  <div class="scenes" aria-hidden="true"><img src="images/scene/scene1.webp" alt="" width="520" height="530" decoding="async"><img src="images/scene/scene2.webp" alt="" width="520" height="527" decoding="async"><img src="images/scene/scene3.webp" alt="" width="520" height="531" decoding="async"></div>
   <div class="sect rv" id="mealSect"><div class="wrap">
     <h2 data-no="01" data-i="byMeal">依時段找</h2>
     <p class="sub" data-i="byMealSub">依店家公告的營業時間計算，選好就直接打開地圖</p>
@@ -1390,6 +1391,13 @@ b,strong,.btn.pri,.fatemeals b{font-weight:700}
   .fatemeals button{min-height:76px}
   .fatemeals b{font-size:1.2rem}
 }
+/* 首頁照片帶 */
+.scenes{display:flex;justify-content:center;align-items:flex-start;gap:clamp(6px,3vw,40px);max-width:1080px;margin:0 auto;padding:clamp(4px,2vw,16px) max(4vw,16px) clamp(8px,3vw,24px)}
+.scenes img{width:clamp(100px,28vw,250px);height:auto;filter:drop-shadow(0 10px 16px rgba(28,32,37,.14));transform:rotate(-4deg);transition:transform var(--d3) var(--ease)}
+.scenes img:nth-child(2){transform:rotate(2.5deg) translateY(-8px)}
+.scenes img:nth-child(3){transform:rotate(-1.5deg) translateY(4px)}
+@media(hover:hover){.scenes img:hover{transform:rotate(0) translateY(-6px) scale(1.03)}}
+:root[data-look=dark] .scenes img{filter:drop-shadow(0 10px 16px rgba(0,0,0,.4)) brightness(.92)}
 /* 捲動揭露 */
 .rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .rv.in{opacity:1;transform:none}
@@ -1400,7 +1408,7 @@ b,strong,.btn.pri,.fatemeals b{font-weight:700}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
 <script>
 {
-const VERSION = "1.13.1";
+const VERSION = "1.14.0";
 const CFG = Object.assign({googleMapsApiKey:"", livePlaces:false, githubRepo:"", feedbackFormUrl:"", reportFormUrl:"", reportFormNameField:"", siteUrl:"", cny:{from:"2027-02-05", to:"2027-02-10", showFrom:"2027-01-10", showTo:"2027-02-14"}}, window.LUZHOU_CONFIG || {});
 const CENTER = [25.0866, 121.4737];
 const BOX = {s:25.064, n:25.108, w:121.443, e:121.494};
