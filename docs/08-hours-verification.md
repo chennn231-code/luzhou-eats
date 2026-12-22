@@ -20,6 +20,8 @@
 | status | operational／temporarily_closed／permanently_closed | operational |
 | source | 來源種類 | 店家 Facebook |
 | sourceUrl | 來源網址，必須是 https | https://www.facebook.com/… |
+| locText | 小吃攤的位置說明（投稿時必填） | 得勝街和三民路口，湧蓮寺側門旁 |
+| hoursNote | 營業時間補充 | 賣完為止 |
 | sourceType | official（店家官方）、media（媒體或整理文章）、platform（訂位或外送平台）、resident（民眾回報、已確認） | media |
 | checkedAt | 查證日期 YYYY-MM-DD（台北時間） | 2026-12-22 |
 | closures | 年節或臨時休息，每筆都要有來源 | [{"from":"2027-02-05","to":"2027-02-10","note":"年節休息","source":"店家 Facebook","sourceUrl":"https://…","checkedAt":"2027-01-15"}] |
@@ -41,3 +43,9 @@
 - 一次找不到可靠來源就放棄，12 週後再試
 - 紀錄只寫三到五行，回報只傳兩三行
 - 預估第一輪約 7 個月查完全部店家，之後每次通常只需確認少數幾間
+
+## 民眾與店家投稿
+- 投稿必須有：店名、位置（Google 地圖連結、地址或位置說明三選一，小吃攤一定要有位置說明）、營業時間、投稿人身分（民眾或店家）、親自確認勾選、確認日期（兩個月內）
+- 管理者（網站擁有者）看過表單回覆、覺得可信，才寫進 data/restaurants.json
+- 寫入時 sourceType 用 resident 或 owner，source 寫「民眾投稿」或「店家提供」，checkedAt 用投稿人的確認日期
+- 有疑慮的投稿先不放；同一間店有兩位以上民眾回報一致時優先採用
