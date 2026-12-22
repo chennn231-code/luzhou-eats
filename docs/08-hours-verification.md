@@ -49,3 +49,11 @@
 - 管理者（網站擁有者）看過表單回覆、覺得可信，才寫進 data/restaurants.json
 - 寫入時 sourceType 用 resident 或 owner，source 寫「民眾投稿」或「店家提供」，checkedAt 用投稿人的確認日期
 - 有疑慮的投稿先不放；同一間店有兩位以上民眾回報一致時優先採用
+
+## 預約與特殊須知（notice，1.9.0 起）
+
+- 格式：`notice: {booking, tags, note, source, sourceUrl, checkedAt}`
+- booking：`required` 需要預約、`recommended` 建議先訂位、`walkin` 不收訂位，查不到寫 `null`
+- tags：`queue` `cashOnly` `timeLimit` `minCharge` `noFee` `svcFee` `soldOut` `petOk` `access`
+- 只寫來源明確寫到的內容，note 用「來源寫……」轉述，不自行推測
+- 來源規則與營業時間相同：店家公告優先，其次一年內的媒體與平台資料，標示非店家官方
