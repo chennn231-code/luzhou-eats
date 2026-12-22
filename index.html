@@ -223,6 +223,8 @@ header .wrap{height:100%;display:flex;align-items:center;gap:18px}
     <p class="sub" data-i="byMealSub">依店家公告的營業時間計算，選好就直接打開地圖</p>
     <div class="meals" id="mealTiles"></div>
   </div></div>
+  <div class="sect" id="cnySect" hidden><div class="wrap"><h2 data-no="春" data-i="cnyT">過年營業清單</h2><p class="sub" id="cnySub"></p><div class="cnygrid"><div><h3 data-i="cnyOff">公告休息</h3><ul class="cnylist" id="cnyOffList"></ul></div><div><h3 data-i="cnyNone">還沒看到休息公告</h3><p class="note" id="cnyNoneTxt"></p></div></div><button type="button" class="btn" id="cnyShare" data-i="cnyShare">把這份清單傳給家人</button></div></div>
+  <div class="sect rv" id="routeSect" hidden><div class="wrap"><h2 data-no="03" data-i="routeT">蘆洲散步路線</h2><p class="sub" data-i="routeSub">照著走，一路吃下去</p><div class="routes" id="routeList"></div></div></div>
   <div class="sect rv" id="cuisineSect" style="padding-top:0"><div class="wrap">
     <h2 data-no="02" data-i="byCuisine">依口味找</h2>
     <p class="sub" data-i="byCuisineSub">可以多選，之後也能在地圖頁調整</p>
@@ -355,6 +357,7 @@ header .wrap{height:100%;display:flex;align-items:center;gap:18px}
   <div class="wrap">
     <h2 id="savedTitle" data-i="savedTitle">留給下一次的美味</h2>
     <p class="sub" data-i="savedSub">收藏只存在這個瀏覽器裡，換手機或清除瀏覽資料會不見，可以到「我的」匯出備份</p>
+    <p class="savedsum" id="savedSum" hidden></p>
     <ul class="list" id="savedList" style="padding:0;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))"></ul>
   </div>
 </section>
@@ -457,6 +460,8 @@ details.help p{padding-bottom:10px}
     <p class="sub" data-i="meSub">顯示設定、資料備份、使用說明與回饋都在這裡</p>
     <div class="megrid">
       <div class="panel" id="dispPanelHome"></div>
+      <div class="panel" id="stampPanel"><h3 data-i="stampT">我的集章</h3><p id="stampSum"></p><div class="stamps" id="stampGrid"></div><div class="stampcats" id="stampCats"></div></div>
+      <div class="panel"><h3 data-i="posterT">列印海報</h3><p data-i="posterSub">A4 直式，貼在社區布告欄、廟口或活動中心，長輩掃 QR Code 就能用</p><button class="btn" type="button" id="posterBtn" data-i="posterBtn">產生海報</button></div>
       <div class="panel">
         <h3 data-i="dataTitle">我的資料</h3>
         <p data-i="dataSub">收藏和你新增的店只存在這個瀏覽器，不會上傳，換裝置前可以先匯出</p>
@@ -634,7 +639,7 @@ body.mapmode #topBtn{display:none}
 .hrs{margin:0;font:600 .84rem var(--num);color:var(--mute);letter-spacing:.02em}
 .meta{font-size:.82rem}
 .cacts{display:none}
-.qacts{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 calc(-1*clamp(20px,4vw,30px));padding:12px clamp(20px,4vw,30px);background:var(--card);border-bottom:1px solid var(--line)}
+.qacts{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 calc(-1*clamp(20px,4vw,30px));padding:12px clamp(20px,4vw,30px);background:var(--card);border-bottom:1px solid var(--line)}
 .qa{display:grid;justify-items:center;text-align:center;line-height:1.3;align-content:center;gap:4px;min-height:64px;padding:8px 4px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:.8rem;font-weight:600;text-decoration:none;cursor:pointer;transition:transform .2s var(--ease),border-color .2s}
 .qa svg{width:22px;height:22px}
 .qa.pri{background:var(--hero);border-color:var(--hero);color:#fff}
@@ -687,6 +692,7 @@ body.mapmode #topBtn{display:none}
     <fieldset class="f" id="fsTime"><legend data-i="fWhen">什麼時候</legend><div class="chips" id="dayChips"></div><div class="chips" id="timeChips"></div><div id="atBox"></div></fieldset>
     <fieldset class="f"><legend data-i="fCuisine">口味（可多選）</legend><div class="donut" id="donut"></div><div class="chips" id="cuisineChips"></div><div class="subchips" id="subChips"></div></fieldset>
     <fieldset class="f"><legend data-i="fMeal">時段</legend><div class="chips" id="mealChips"></div></fieldset>
+    <fieldset class="f"><legend data-i="fMrt">靠近捷運站</legend><div class="chips" id="mrtChips"></div><p class="note" id="mrtNote"></p></fieldset>
     <fieldset class="f"><legend data-i="fBudget">每人預算</legend><div class="chips" id="budgetChips"></div><p class="note" data-i="budgetNote">依 Google 地圖的價位區間，沒有價位資料的店在設定預算時不會顯示</p></fieldset>
     <fieldset class="f"><legend data-i="fDiet">飲食需求</legend><div class="chips" id="dietChips"></div></fieldset>
     <div class="acts"><button type="button" class="btn" data-reset data-i="reset">清除所有篩選</button><button class="btn red" type="button" data-close id="fsDone"></button></div>
@@ -699,6 +705,9 @@ body.mapmode #topBtn{display:none}
 <dialog id="confirm" class="sheet" aria-labelledby="cfTitle">
   <div class="dbody"><h2 id="cfTitle" style="font-size:1.2rem"></h2><p id="cfText" style="margin:0;color:var(--mute)"></p><div class="acts"><button class="btn" type="button" data-close data-i="cancel">取消</button><button class="btn red" type="button" id="cfGo"></button></div></div>
 </dialog>
+<div class="picktray" id="pickTray" hidden><span id="pickTxt"></span><button type="button" class="btn pri" id="pickShare" data-i="pickShare">傳給家人</button><button type="button" class="linkbtn" id="pickView" data-i="pickView">預覽</button><button type="button" class="linkbtn" id="pickClear" data-i="pickClear">清空</button></div>
+<dialog id="voteDlg" class="sheet" aria-labelledby="voteT"><button class="x" type="button" data-close aria-label="關閉" data-ia="close"><svg aria-hidden="true"><use href="#i-x"/></svg></button><div class="dbody"><div><p class="pgk" data-i="voteKicker">家人出的選擇題</p><h2 id="voteT" data-i="voteT">今晚吃哪間？</h2><p class="hpsub" data-i="voteSub">看看每間店，選好了回覆給出題的人</p></div><ol class="votelist" id="voteList"></ol></div></dialog>
+<dialog id="posterDlg" class="sheet" aria-labelledby="posterT"><button class="x" type="button" data-close aria-label="關閉" data-ia="close"><svg aria-hidden="true"><use href="#i-x"/></svg></button><div class="dbody"><h2 id="posterT" data-i="posterT">列印海報</h2><p class="hpsub" data-i="posterSub">A4 直式，貼在社區布告欄、廟口或活動中心，長輩掃 QR Code 就能用</p><div class="postwrap"><div class="poster" id="posterSheet"></div></div><div class="acts"><button class="btn pri" type="button" id="posterPrint" data-i="posterPrint">列印或存成 PDF</button></div></div></dialog>
 <button type="button" class="totop" id="topBtn" hidden data-ia="toTop" aria-label="回到頂端"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <button type="button" class="helpfab" id="helpFab" aria-haspopup="dialog"><span aria-hidden="true">?</span><b data-i="helperT">小幫手</b></button>
 <dialog id="helper" class="sheet chat" aria-labelledby="hpT">
@@ -1026,6 +1035,77 @@ html[lang=en] .hero h1 .stamp{top:-.95em;right:0;width:54px;height:54px;font-siz
 .msubs button{border:0;background:none;padding:4px 0;font:inherit;font-size:.84rem;color:var(--mute);cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:color .2s,text-decoration-color .2s}
 @media(hover:hover){.msubs button:hover{color:var(--red);text-decoration-color:currentColor}}
 .chip.sm{min-height:36px;padding:0 12px;font-size:.86rem}
+/* 收藏頁今天狀態 */
+.savedsum{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;margin:0 0 18px;padding:14px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);font-size:.92rem}
+.savedsum b{font:700 .78rem var(--num);letter-spacing:.2em;color:var(--red)}
+.savedsum .on{color:var(--ok);font-weight:600}.savedsum .hol{color:var(--warn);font-weight:600}.savedsum .off,.savedsum .unk{color:var(--mute)}
+/* 詳情：吃過、選擇題 */
+.qstamp{display:grid;place-items:center;width:24px;height:24px;border:1.8px solid currentColor;border-radius:6px;font:700 .78rem var(--serif);transform:rotate(-6deg)}
+.qa[aria-pressed=true] .qstamp{background:var(--red);border-color:var(--red);color:#fff}
+.qa.stamped .qstamp{animation:stampIn .6s var(--ease)}
+.pickrow{display:flex;flex-wrap:wrap;gap:6px 18px}
+.linkbtn{border:0;background:none;padding:6px 0;font:inherit;font-size:.9rem;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.linkbtn[aria-pressed=true]{color:var(--red)}
+.picktray{position:fixed;z-index:64;left:max(12px,env(safe-area-inset-left));bottom:calc(var(--tb) + 16px);display:flex;align-items:center;gap:12px;padding:8px 10px 8px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:0 16px 34px -18px rgba(25,35,45,.5);max-width:calc(100vw - 24px);animation:fade .3s var(--ease)}
+.picktray[hidden]{display:none}
+.picktray span{font-weight:600;font-size:.9rem;white-space:nowrap}
+.picktray .linkbtn{white-space:nowrap;font-size:.84rem}
+@media(max-width:640px){.picktray{max-width:calc(100vw - 92px);gap:8px;padding:6px 8px 6px 12px}.picktray span{font-size:.82rem}}
+.picktray .btn{min-height:40px}
+body.mapmode .picktray{bottom:calc(var(--tb) + 12px)}
+.votelist{list-style:none;margin:0;padding:0;display:grid;border-top:2px solid var(--ink)}
+.votelist li{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.vn{flex:none;font:700 1.6rem/1 var(--num);color:var(--red);width:1.4em}
+.votelist b{font:600 1.15rem var(--serif);display:block}
+.votelist small{display:block;color:var(--mute);font-size:.84rem;margin-top:2px}
+.vacts{display:flex;gap:14px;align-items:center;margin-top:10px}
+/* 集章 */
+.stamps{display:flex;flex-wrap:wrap;gap:10px}
+.stamp1{width:78px;height:78px;border-radius:14px;border:2px solid var(--red);background:color-mix(in srgb,var(--red) 6%,transparent);color:var(--red);display:grid;place-content:center;gap:2px;text-align:center;transform:rotate(var(--r,0deg));cursor:pointer;padding:4px}
+.stamp1 b{font:700 .8rem/1.2 var(--serif)}.stamp1 small{font:600 .66rem var(--num);opacity:.8}
+.stampcats{display:grid;gap:8px}
+.scat{display:grid;grid-template-columns:7.5em 1fr auto;align-items:center;gap:10px;font-size:.86rem}
+.scat i{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--red) var(--p),var(--line) var(--p))}
+.scat b{font:600 .78rem var(--num);color:var(--mute)}
+.scat em{grid-column:1/-1;font-style:normal;font-size:.76rem;color:var(--red);font-weight:700;letter-spacing:.2em;margin-top:-4px}
+.scat.done span{color:var(--red);font-weight:700}
+/* 過年清單、路線 */
+.cnygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,5vw,64px);border-top:2px solid var(--ink);padding-top:18px;margin-bottom:18px}
+@media(max-width:700px){.cnygrid{grid-template-columns:minmax(0,1fr)}}
+.cnygrid h3{font:700 1.05rem var(--serif);margin:0 0 8px}
+.cnylist{list-style:none;margin:0;padding:0}
+.cnylist button{display:grid;gap:2px;width:100%;text-align:start;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 0;color:var(--ink);font:inherit;cursor:pointer}
+.cnylist b{font:600 1rem var(--serif)}.cnylist span{color:var(--warn);font-weight:600;font-size:.86rem}.cnylist small{color:var(--mute);font-size:.78rem}
+.cnylist .none{color:var(--mute);padding:8px 0}
+.routes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 clamp(24px,5vw,48px);border-top:2px solid var(--ink)}
+.route{display:grid;gap:6px;text-align:start;border:0;border-bottom:1px solid var(--line);background:none;padding:18px 0;color:var(--ink);font:inherit;cursor:pointer}
+.route>b{font:700 1.2rem var(--serif)}.route>span{color:var(--mute);font-size:.88rem}
+.route ol{margin:6px 0 0;padding-left:1.4em;display:grid;gap:4px;font-size:.92rem}
+.route small{display:block;color:var(--mute);font-size:.78rem}
+@media(hover:hover){.route:hover>b{color:var(--red)}}
+/* 海報 */
+.postwrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:14px}
+.poster{width:100%;max-width:520px;aspect-ratio:210/297;margin:0 auto;background:#f3efe7;color:#1c2025;padding:7% 8%;display:grid;align-content:start;gap:2.2%;position:relative;font-size:clamp(9px,2.2vw,13px)}
+.poster .pk{margin:0;font-size:.9em;letter-spacing:.4em;color:#5c6168}
+.poster .pstamp{position:absolute;right:8%;top:6%;width:3.6em;height:3.6em;display:grid;place-items:center;border:.25em solid #a65c3a;border-radius:.8em;color:#a65c3a;font:700 2em/1 "Noto Serif TC",serif;transform:rotate(-9deg)}
+.poster h1{margin:4% 0 0;font:700 4.4em/1.08 "Noto Serif TC",serif;letter-spacing:.05em}
+.poster h1 span{background:linear-gradient(transparent 70%,rgba(166,92,58,.28) 70%,rgba(166,92,58,.28) 94%,transparent 94%)}
+.poster .pl{margin:0;font-size:1.3em;color:#3a3f45;border-top:.18em solid #1c2025;padding-top:3%}
+.poster .pqr{width:38%;justify-self:center;margin-top:3%;background:#fff;padding:2%;border-radius:4px}
+.poster .pqr svg{display:block;width:100%;height:auto}
+.poster .purl{margin:0;text-align:center;font:600 1.1em Manrope,sans-serif;letter-spacing:.04em}
+.poster .pfeat{margin:2% 0 0;padding:0;list-style:none;display:grid;gap:.4em;font-size:1.15em}
+.poster .pfeat li::before{content:"・";color:#a65c3a}
+.poster .pfoot{position:absolute;left:8%;right:8%;bottom:5%;margin:0;font-size:.85em;color:#5c6168;border-top:1px solid #d8d1c4;padding-top:2%}
+@media print{
+  @page{size:A4 portrait;margin:0}
+  body.printing>*:not(#posterDlg){display:none!important}
+  body.printing #posterDlg{position:static;display:block;border:0;padding:0;margin:0;max-width:none;max-height:none;width:100%;box-shadow:none;background:#fff}
+  body.printing #posterDlg::backdrop{display:none}
+  body.printing #posterDlg>*:not(.dbody),body.printing #posterDlg .dbody>*:not(.postwrap){display:none!important}
+  body.printing .postwrap{border:0;padding:0;background:none;overflow:visible}
+  body.printing .poster{max-width:none;width:210mm;height:297mm;aspect-ratio:auto;font-size:15px}
+}
 /* 捲動揭露 */
 .rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .rv.in{opacity:1;transform:none}
@@ -1036,8 +1116,8 @@ html[lang=en] .hero h1 .stamp{top:-.95em;right:0;width:54px;height:54px;font-siz
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
 <script>
 {
-const VERSION = "1.5.0";
-const CFG = Object.assign({googleMapsApiKey:"", livePlaces:false, githubRepo:"", feedbackFormUrl:"", reportFormUrl:"", reportFormNameField:"", siteUrl:""}, window.LUZHOU_CONFIG || {});
+const VERSION = "1.6.0";
+const CFG = Object.assign({googleMapsApiKey:"", livePlaces:false, githubRepo:"", feedbackFormUrl:"", reportFormUrl:"", reportFormNameField:"", siteUrl:"", cny:{from:"2027-02-05", to:"2027-02-10", showFrom:"2027-01-10", showTo:"2027-02-14"}}, window.LUZHOU_CONFIG || {});
 const CENTER = [25.0866, 121.4737];
 const BOX = {s:25.064, n:25.108, w:121.443, e:121.494};
 const KEYS = ["sun","mon","tue","wed","thu","fri","sat"];
@@ -1099,7 +1179,7 @@ picking:"翻菜單中",picked:n=>`就決定是「${n}」了`,noPick:"這個條�
 perPerson:"每人",iPrice:"價位",iType:"類型",iStatus:"營運狀態",iSource:"資料來源",iDist:"距離",permClosed:"已永久歇業",tempClosed:"暫停營業",vegNote:"素食標籤來自收藏清單，飲食戒律與過敏原尚未查證，請向店家確認",latenightNote:"收藏清單推薦的宵夜店",
 staleNote:d=>`資料整理於 ${d}，可能已有變動`,partialNote:n=>`有 ${n} 間店的營業時間尚未確認，選「營業中」時不會被算進去`,liveNote:"這間店的營業時間來自 Google 地圖即時資料",
 locOk:"已取得位置，清單改成離你最近的順序",locDenied:"沒有取得位置，不用定位也能直接在地圖上找",locUnavail:"這個瀏覽器無法定位，可以直接在地圖上找",locOutside:"你目前不在蘆洲附近，距離只供參考",
-tilesFail:"地圖底圖暫時載入不了，店家清單一樣可以用",dnShort:n=>`${n} 間店營業時間尚未確認`,dnSeen:"營業時間說明",qaMap:"地圖",qaShare:"分享",qaCard:"資訊卡",qaFav:"收藏",qaFavOn:"已收藏",nowOpenT:"現在開著",seeAll:"看全部",nowNone:"現在還沒有確認營業中的店，營業時間正在一間一間補",elderT:"長輩模式",elderSub:"字和按鈕更大、畫面更簡單，只看現在有開的店",goThere:"帶我去",detailBtn:"看詳細",call:"打電話",untilT:t=>`營業到 ${t}`,srcLink:"查看營業時間來源",subPick:"再細分（可多選）",modeQ:"這間店在 Google 地圖上找得到嗎",modeGmap:"找得到，我有連結",modeStall:"找不到，是小吃攤或新開的店",fLoc:"位置說明",req:"必填",optional:"選填",reqSend:"推薦給大家時必填",locPh:"例如：得勝街和三民路口，湧蓮寺側門旁的紅色攤車",pinBtn:"站在攤位旁？記下這裡的位置",pinWait:"定位中…",pinOk:n=>`記下了，誤差約 ${n} 公尺，只會存攤位位置，不會記錄你`,pinOut:"這個位置不在蘆洲區，沒有記下",mHours2:"營業時間",fHNote:"營業時間補充",hNotePh:"例如：賣完為止、下雨不擺攤",whoQ:"你是",whoRes:"民眾，吃過或路過看到",whoOwner:"店家，老闆或員工",whoResShort:"民眾",whoOwnerShort:"店家",confirmTxt:"我最近親自確認過這間店的位置和營業時間，資料不是猜的",luzTxt:"這個攤位在蘆洲區",cDate:"最後確認的日期",needLoc:"請寫清楚位置，例如在哪條路、靠近哪裡",needLuz:"請確認攤位在蘆洲區，或在位置說明寫上路名",needHours:"推薦給大家需要填營業時間",needWho:"請選擇你是民眾還是店家",needConfirm:"請確認你最近親自看過這間店的位置和營業時間",needCDate:"請填最後確認的日期，不能是未來的日期",oldCDate:"確認日期超過兩個月了，麻煩再去確認一次",sendFormCopied:"投稿內容已複製，打開表單後貼到「補充說明」，管理者確認後就會放上網站",sendFormManual:"請複製下面的內容，打開表單後貼上",sendNoForm:"投稿內容已複製，表單還在準備中，可以先傳給管理者",sendNoFormManual:"表單還在準備中，請複製下面的內容傳給管理者",openForm:"打開投稿表單",byResident:d=>`這筆資料由民眾投稿，投稿人在 ${d} 親自確認過，管理者審核後才放上來`,byOwner:d=>`這筆資料由店家提供（${d} 確認），管理者審核後才放上來`,notOfficial:"這筆營業時間來自媒體或平台的公開資料，不是店家官方公告，出發前建議再確認",chatSub:"從網站的店家資料回答，不知道的不會亂編",chatLabel:"問小幫手",chatPh:"例如：現在有開的早餐",chatSend:"問",saysT:"蘆洲人說",cardKicker:"蘆洲食光・巷口菜單",cardToday:"今天",cardNoHours:"營業時間整理中，出發前請再確認",cardSrc:"營業時間來源",cardChecked:"查證於",cardSee:"在蘆洲食光看這間店",cardEnd:"吃飽了嗎",photoBy:"照片：",vert:"蘆洲・食光・巷口菜單",footSub:"沒吃飽的話，往上再滑一次",footTop:"回到最上面",egg1:"好啦，知道你餓了",eggLate:"這個時間還醒著？宵夜之神與你同在",eggWhat:"這題蘆洲人也想了三十年，交給命運吧",nShops:n=>`${n} 間`,sumSparse:n=>`依口味和店名瀏覽 · 已查證 ${n} 間營業時間`,pgKicker:"營業時間整理中",pgLabel:"間店已經查證營業時間",pgText:"每間店都照店家自己的公告查證，查好就會自己出現，在那之前先看口味逛逛",pgGo:"先看口味",pgHow:"怎麼查證的",pendT:"資料整理中",pendTxt:"營業時間、地址和價位還在查證，出發前先按上面的「地圖」看一眼，知道的話也歡迎回報",toTop:"回到頂端",holidayDef:"年節休息",holidayOff:(n,t)=>`${n}，到 ${t}`,holidaySoon:(r,n)=>`${r} ${n}`,holTitle:"休息公告",holSrc:"來源：",holChecked:"查證於",holLink:"查看公告",holBanner:n=>`近期有 ${n} 間店公告休息，已標在店家上，出發前可以再確認`,helperT:"小幫手",helperSub:"想做什麼？點一下，我帶你去",hp_open:"現在有哪些店開著",hps_open:"直接看現在營業中的店",hp_pick:"不知道吃什麼",hps_pick:"幫你隨機選一間現在有開的",hp_near:"找離我最近的",hps_near:"需要你同意定位，位置不會被儲存",hp_veg:"只看素食",hps_veg:"素食標籤來自收藏清單，請再向店家確認",hp_big:"字太小、看不清楚",hps_big:"打開或關閉長輩模式",hp_hours:"營業時間是怎麼來的",hps_hours:"看資料來源和查證方式",hp_holiday:"過年有開嗎",hps_holiday:"年節休息怎麼標示",hp_share:"推薦新店、回報營業時間",hps_share:"知道好店或正確時間，告訴我們",hp_tour:"重看新手導覽",hps_tour:"四個步驟，一分鐘看完",hpa_hours:(n,t)=>`目前 ${t} 間店中有 ${n} 間有營業時間，都是從店家自己的公告查到的，例如店家的 Facebook、Instagram、官網或外送平台頁面，每間店都會寫來源和查證日期，查不到的會寫「尚未確認」，出發前建議再看一下店家公告`,hpa_holiday:n=>`年節或臨時休息會另外查證店家公開的公告，並在店家上寫出休息日期、在哪裡查到、什麼時候查的，目前有 ${n} 間店有休息公告，沒有標示不代表一定有開，過年期間出發前請再確認`,onbSkip:"略過",onbBack:"上一步",onbNext:"下一步",onbGo:"開始使用",onbElder:"字和按鈕更大，之後也可以在「我的」裡切換",tourBtn:"重看新手導覽",noPos:"店家位置還在整理中，先用清單找",reportHours:"回報營業時間",reportNote:"知道這間店的營業時間嗎？告訴我們，確認後就會放上來",siteLink:"在蘆洲食光看這間店",installT:"加到手機桌面",installBtn:"加到主畫面",installIos:"iPhone：用 Safari 打開，按下方的分享按鈕，選「加入主畫面」",installAndroid:"Android：用 Chrome 打開，按右上角選單，選「加到主畫面」或「安裝應用程式」",installDone:"已經在主畫面上了",noCoords:n=>`${n} 間店還沒有位置資料，只會出現在清單裡`,
+tilesFail:"地圖底圖暫時載入不了，店家清單一樣可以用",dnShort:n=>`${n} 間店營業時間尚未確認`,dnSeen:"營業時間說明",qaMap:"地圖",qaShare:"分享",qaCard:"資訊卡",qaFav:"收藏",qaFavOn:"已收藏",nowOpenT:"現在開著",seeAll:"看全部",nowNone:"現在還沒有確認營業中的店，營業時間正在一間一間補",elderT:"長輩模式",elderSub:"字和按鈕更大、畫面更簡單，只看現在有開的店",goThere:"帶我去",detailBtn:"看詳細",call:"打電話",untilT:t=>`營業到 ${t}`,srcLink:"查看營業時間來源",fMrt:"靠近捷運站",nearSt:n=>`近${n}`,mrtNote:(n,t)=>`以車站為中心直線 800 公尺內，走路時間是推估；目前 ${t} 間中有 ${n} 間有位置資料`,walkSt:m=>`走路約 ${m} 分`,savedNow:"現在",svOpen:n=>`${n} 間營業中`,svOff:n=>`${n} 間沒開`,svHol:n=>`${n} 間公告休息`,svUnk:n=>`${n} 間時間未確認`,ate:"吃過",ateOn:"吃過了",ateToast:p=>p ? `蓋章了，${subName(p.sub)} ${p.n} / ${p.t}` : "蓋章了",stampT:"我的集章",stampSum:(n,t)=>`已經吃過 ${n} 間，還有 ${t - n} 間等你`,stampEmpty:"在店家詳情按「吃過」，就會在這裡蓋一枚章，只存在這支手機裡",stampDone:"制霸",pickIn:n=>`加入選擇題（${n} / 4）`,pickOut:"從選擇題拿掉",pickFull:"選擇題最多 4 間",pickMin:"至少選 2 間才能出題",pickTray:n=>`選擇題 ${n} 間`,pickShare:"傳給家人",pickView:"預覽",pickClear:"清空",pickMsg:t=>`今晚吃哪間？${t}，點連結看看，選好回我`,voteKicker:"家人出的選擇題",voteT:"今晚吃哪間？",voteSub:"看看每間店，選好了回覆給出題的人",voteMe:"我選這間",voteReply:n=>`我選「${n}」`,voteCopied:"複製好了，貼回給出題的人吧",voteNone:"這份選擇題裡的店找不到了",phone:"電話",cnyT:"過年營業清單",cnySub:(a,b)=>`除夕到初五（${a}–${b}），有查到休息公告的店都列在這裡，日期和來源都寫清楚`,cnyOff:"公告休息",cnyNone:"還沒看到休息公告",cnyNoOff:"目前還沒查到任何休息公告",cnyNoneTxt:n=>`其他 ${n} 間還沒查到公告，沒有公告不代表一定有開，出發前記得再確認`,cnyShare:"把這份清單傳給家人",cnyMsg:"過年哪些店有休息？蘆洲食光整理好了",routeT:"蘆洲散步路線",routeSub:"照著走，一路吃下去",routeChip:t=>`路線：${t}`,posterT:"列印海報",posterSub:"A4 直式，貼在社區布告欄、廟口或活動中心，長輩掃 QR Code 就能用",posterBtn:"產生海報",posterPrint:"列印或存成 PDF",posterLead:"大家一起收藏的蘆洲美食地圖，掃一下就能看",pf1:"轉一下時間，看哪些店開著",pf2:"字太小？打開長輩模式",pf3:"好店一鍵傳給家人",posterFoot:"營業時間以公開資料為準，出發前請再確認",qrFail:"QR Code 暫時產生不了，請直接寫上網址",subPick:"再細分（可多選）",modeQ:"這間店在 Google 地圖上找得到嗎",modeGmap:"找得到，我有連結",modeStall:"找不到，是小吃攤或新開的店",fLoc:"位置說明",req:"必填",optional:"選填",reqSend:"推薦給大家時必填",locPh:"例如：得勝街和三民路口，湧蓮寺側門旁的紅色攤車",pinBtn:"站在攤位旁？記下這裡的位置",pinWait:"定位中…",pinOk:n=>`記下了，誤差約 ${n} 公尺，只會存攤位位置，不會記錄你`,pinOut:"這個位置不在蘆洲區，沒有記下",mHours2:"營業時間",fHNote:"營業時間補充",hNotePh:"例如：賣完為止、下雨不擺攤",whoQ:"你是",whoRes:"民眾，吃過或路過看到",whoOwner:"店家，老闆或員工",whoResShort:"民眾",whoOwnerShort:"店家",confirmTxt:"我最近親自確認過這間店的位置和營業時間，資料不是猜的",luzTxt:"這個攤位在蘆洲區",cDate:"最後確認的日期",needLoc:"請寫清楚位置，例如在哪條路、靠近哪裡",needLuz:"請確認攤位在蘆洲區，或在位置說明寫上路名",needHours:"推薦給大家需要填營業時間",needWho:"請選擇你是民眾還是店家",needConfirm:"請確認你最近親自看過這間店的位置和營業時間",needCDate:"請填最後確認的日期，不能是未來的日期",oldCDate:"確認日期超過兩個月了，麻煩再去確認一次",sendFormCopied:"投稿內容已複製，打開表單後貼到「補充說明」，管理者確認後就會放上網站",sendFormManual:"請複製下面的內容，打開表單後貼上",sendNoForm:"投稿內容已複製，表單還在準備中，可以先傳給管理者",sendNoFormManual:"表單還在準備中，請複製下面的內容傳給管理者",openForm:"打開投稿表單",byResident:d=>`這筆資料由民眾投稿，投稿人在 ${d} 親自確認過，管理者審核後才放上來`,byOwner:d=>`這筆資料由店家提供（${d} 確認），管理者審核後才放上來`,notOfficial:"這筆營業時間來自媒體或平台的公開資料，不是店家官方公告，出發前建議再確認",chatSub:"從網站的店家資料回答，不知道的不會亂編",chatLabel:"問小幫手",chatPh:"例如：現在有開的早餐",chatSend:"問",saysT:"蘆洲人說",cardKicker:"蘆洲食光・巷口菜單",cardToday:"今天",cardNoHours:"營業時間整理中，出發前請再確認",cardSrc:"營業時間來源",cardChecked:"查證於",cardSee:"在蘆洲食光看這間店",cardEnd:"吃飽了嗎",photoBy:"照片：",vert:"蘆洲・食光・巷口菜單",footSub:"沒吃飽的話，往上再滑一次",footTop:"回到最上面",egg1:"好啦，知道你餓了",eggLate:"這個時間還醒著？宵夜之神與你同在",eggWhat:"這題蘆洲人也想了三十年，交給命運吧",nShops:n=>`${n} 間`,sumSparse:n=>`依口味和店名瀏覽 · 已查證 ${n} 間營業時間`,pgKicker:"營業時間整理中",pgLabel:"間店已經查證營業時間",pgText:"每間店都照店家自己的公告查證，查好就會自己出現，在那之前先看口味逛逛",pgGo:"先看口味",pgHow:"怎麼查證的",pendT:"資料整理中",pendTxt:"營業時間、地址和價位還在查證，出發前先按上面的「地圖」看一眼，知道的話也歡迎回報",toTop:"回到頂端",holidayDef:"年節休息",holidayOff:(n,t)=>`${n}，到 ${t}`,holidaySoon:(r,n)=>`${r} ${n}`,holTitle:"休息公告",holSrc:"來源：",holChecked:"查證於",holLink:"查看公告",holBanner:n=>`近期有 ${n} 間店公告休息，已標在店家上，出發前可以再確認`,helperT:"小幫手",helperSub:"想做什麼？點一下，我帶你去",hp_open:"現在有哪些店開著",hps_open:"直接看現在營業中的店",hp_pick:"不知道吃什麼",hps_pick:"幫你隨機選一間現在有開的",hp_near:"找離我最近的",hps_near:"需要你同意定位，位置不會被儲存",hp_veg:"只看素食",hps_veg:"素食標籤來自收藏清單，請再向店家確認",hp_big:"字太小、看不清楚",hps_big:"打開或關閉長輩模式",hp_hours:"營業時間是怎麼來的",hps_hours:"看資料來源和查證方式",hp_holiday:"過年有開嗎",hps_holiday:"年節休息怎麼標示",hp_share:"推薦新店、回報營業時間",hps_share:"知道好店或正確時間，告訴我們",hp_tour:"重看新手導覽",hps_tour:"四個步驟，一分鐘看完",hpa_hours:(n,t)=>`目前 ${t} 間店中有 ${n} 間有營業時間，都是從店家自己的公告查到的，例如店家的 Facebook、Instagram、官網或外送平台頁面，每間店都會寫來源和查證日期，查不到的會寫「尚未確認」，出發前建議再看一下店家公告`,hpa_holiday:n=>`年節或臨時休息會另外查證店家公開的公告，並在店家上寫出休息日期、在哪裡查到、什麼時候查的，目前有 ${n} 間店有休息公告，沒有標示不代表一定有開，過年期間出發前請再確認`,onbSkip:"略過",onbBack:"上一步",onbNext:"下一步",onbGo:"開始使用",onbElder:"字和按鈕更大，之後也可以在「我的」裡切換",tourBtn:"重看新手導覽",noPos:"店家位置還在整理中，先用清單找",reportHours:"回報營業時間",reportNote:"知道這間店的營業時間嗎？告訴我們，確認後就會放上來",siteLink:"在蘆洲食光看這間店",installT:"加到手機桌面",installBtn:"加到主畫面",installIos:"iPhone：用 Safari 打開，按下方的分享按鈕，選「加入主畫面」",installAndroid:"Android：用 Chrome 打開，按右上角選單，選「加到主畫面」或「安裝應用程式」",installDone:"已經在主畫面上了",noCoords:n=>`${n} 間店還沒有位置資料，只會出現在清單裡`,
 savedTitle:"口袋名單",savedSub:"收藏只存在這個瀏覽器裡，換手機或清除瀏覽資料會不見，可以到「我的」匯出備份",savedEmpty:"口袋還空空的",savedEmptySub:"看到喜歡的店按愛心，就會收進這裡，下次不用再想",goMap:"去地圖看看",
 addTitle:"推薦一間蘆洲的店",addLead:"在 Google 地圖找到喜歡的店，按分享、複製後貼到這裡，系統會幫你整理店名和地址",step1:"貼上 Google 地圖的分享內容或連結",step2:"確認資料，選一個口味",step3:"存到你的地圖，或推薦給大家",
 mineTitle:"我新增的店",mineEmpty:"還沒有新增的店，推薦第一間吧",pasteLabel:"Google 地圖連結或分享內容",pastePh:"例如\n大象切仔麵\nhttps://maps.app.goo.gl/...",parseBtn:"幫我整理",
@@ -1135,7 +1215,7 @@ picking:"Flipping the menu",picked:n=>`${n} it is`,noPick:"Even fate cannot pick
 perPerson:"per person",iPrice:"Price",iType:"Type",iStatus:"Status",iSource:"Source",iDist:"Distance",permClosed:"Permanently closed",tempClosed:"Temporarily closed",vegNote:"The vegetarian tag comes from a saved list, dietary rules and allergens are not verified, please check with the shop",latenightNote:"Recommended for late night in the saved list",
 staleNote:d=>`Data gathered on ${d}, things may have changed`,partialNote:n=>`${n} places have unconfirmed hours and are left out when Open is on`,liveNote:"Hours for this place come live from Google Maps",
 locOk:"Got your location, the list now starts with the nearest places",locDenied:"No location, no problem, the map still works",locUnavail:"This browser cannot share a location, you can still browse the map",locOutside:"You seem to be away from Luzhou, distances are only a guide",
-tilesFail:"Map tiles could not load, the list still works",dnShort:n=>`${n} places have unconfirmed hours`,dnSeen:"About opening hours",qaMap:"Map",qaShare:"Share",qaCard:"Card",qaFav:"Save",qaFavOn:"Saved",nowOpenT:"Open now",seeAll:"See all",nowNone:"Nothing confirmed open right now, hours are going in one place at a time",elderT:"Senior mode",elderSub:"Bigger text and buttons, a simpler screen, open places only",goThere:"Take me there",detailBtn:"Details",call:"Call",untilT:t=>`Open until ${t}`,srcLink:"View the source for these hours",subPick:"Narrow down (pick any)",modeQ:"Can you find this place on Google Maps",modeGmap:"Yes, I have a link",modeStall:"No, it is a stall or a new place",fLoc:"Where exactly",req:"required",optional:"optional",reqSend:"required to recommend",locPh:"e.g. corner of Desheng St and Sanmin Rd, the red cart by the temple side gate",pinBtn:"Standing next to it? Save this spot",pinWait:"Finding you…",pinOk:n=>`Saved, about ${n} m accuracy, only the stall location is kept`,pinOut:"That spot is outside Luzhou, not saved",mHours2:"Opening hours",fHNote:"Notes on hours",hNotePh:"e.g. until sold out, closed when it rains",whoQ:"You are",whoRes:"A local who ate or walked by",whoOwner:"The shop, owner or staff",whoResShort:"Local",whoOwnerShort:"Shop",confirmTxt:"I recently checked the location and hours myself, this is not a guess",luzTxt:"This stall is in Luzhou",cDate:"Date last checked",needLoc:"Please describe where it is, which street and what it is near",needLuz:"Please confirm it is in Luzhou, or name the street",needHours:"Opening hours are needed to recommend",needWho:"Please choose local or shop",needConfirm:"Please confirm you checked the location and hours yourself",needCDate:"Please add the date you checked, not a future date",oldCDate:"That was over two months ago, please check again",sendFormCopied:"Copied, open the form and paste it into the notes, it goes up once checked",sendFormManual:"Copy the text below and paste it into the form",sendNoForm:"Copied, the form is not ready yet, send it to the organiser",sendNoFormManual:"The form is not ready yet, copy the text below and send it to the organiser",openForm:"Open the form",byResident:d=>`Submitted by a local who checked it on ${d}, reviewed before going up`,byOwner:d=>`Provided by the shop (checked ${d}), reviewed before going up`,notOfficial:"These hours come from public media or platform listings, not the place itself, please check before you go",chatSub:"Answers come from this site's data, it will not make things up",chatLabel:"Ask the helper",chatPh:"e.g. breakfast open now",chatSend:"Ask",saysT:"Locals say",cardKicker:"LUZHOU EATS · A POCKET MENU",cardToday:"Today",cardNoHours:"Hours still being checked, confirm before you go",cardSrc:"Hours source",cardChecked:"checked",cardSee:"See it on Luzhou Eats",cardEnd:"Full yet?",photoBy:"Photo: ",vert:"Luzhou · Eats · A pocket menu",footSub:"Still hungry? Scroll up and go again",footTop:"Back to the top",egg1:"Okay, okay, we get it, you are hungry",eggLate:"Still up? The late-night snack gods are with you",eggWhat:"Locals have argued about this for thirty years, over to fate",nShops:n=>`${n} places`,sumSparse:n=>`Browse by cuisine and name · ${n} places with checked hours`,pgKicker:"Hours, in progress",pgLabel:"places have checked opening hours",pgText:"Every place is checked against its own posts and shows up once done, browse by cuisine in the meantime",pgGo:"Browse by cuisine",pgHow:"How we check",pendT:"Still gathering details",pendTxt:"Hours, address and price are still being checked, peek at Maps above before you go, and tell us if you know",toTop:"Back to top",holidayDef:"Holiday closure",holidayOff:(n,t)=>`${n}, until ${t}`,holidaySoon:(r,n)=>`${r} ${n}`,holTitle:"Closure notices",holSrc:"Source: ",holChecked:"checked",holLink:"View notice",holBanner:n=>`${n} places have announced upcoming closures, marked on each place, check before you go`,helperT:"Helper",helperSub:"What do you need? Tap and I will take you there",hp_open:"What is open now",hps_open:"Jump to places open right now",hp_pick:"Cannot decide",hps_pick:"Let fate pick something that is open",hp_near:"Find the nearest",hps_near:"Needs location permission, never stored",hp_veg:"Vegetarian only",hps_veg:"Tags come from the saved lists, please confirm with the place",hp_big:"Text too small",hps_big:"Turn senior mode on or off",hp_hours:"Where do the hours come from",hps_hours:"Sources and how they are checked",hp_holiday:"Open during the holidays",hps_holiday:"How holiday closures are marked",hp_share:"Recommend or report hours",hps_share:"Know a good place or the right hours, tell us",hp_tour:"Replay the tour",hps_tour:"Four steps, one minute",hpa_hours:(n,t)=>`${n} of ${t} places have opening hours, all taken from the places' own announcements such as their Facebook, Instagram, website or delivery app page, each shows its source and check date, the rest say unconfirmed`,hpa_holiday:n=>`Holiday or temporary closures are checked against the places' public notices, and each shows the dates, where it was found and when, ${n} places have a notice now, no notice does not mean open, please check before you go`,onbSkip:"Skip",onbBack:"Back",onbNext:"Next",onbGo:"Get started",onbElder:"Bigger text and buttons, you can change this later in Me",tourBtn:"Replay the tour",noPos:"Locations are still being added, use the list for now",reportHours:"Report opening hours",reportNote:"Know this place's hours? Tell us and they will go up once checked",siteLink:"See it on Luzhou Eats",installT:"Add to your home screen",installBtn:"Add to home screen",installIos:"iPhone: open in Safari, tap Share at the bottom, then Add to Home Screen",installAndroid:"Android: open in Chrome, tap the menu at the top right, then Add to Home screen or Install app",installDone:"Already on your home screen",noCoords:n=>`${n} places have no location yet and only appear in the list`,
+tilesFail:"Map tiles could not load, the list still works",dnShort:n=>`${n} places have unconfirmed hours`,dnSeen:"About opening hours",qaMap:"Map",qaShare:"Share",qaCard:"Card",qaFav:"Save",qaFavOn:"Saved",nowOpenT:"Open now",seeAll:"See all",nowNone:"Nothing confirmed open right now, hours are going in one place at a time",elderT:"Senior mode",elderSub:"Bigger text and buttons, a simpler screen, open places only",goThere:"Take me there",detailBtn:"Details",call:"Call",untilT:t=>`Open until ${t}`,srcLink:"View the source for these hours",fMrt:"Near an MRT station",nearSt:n=>`Near ${n}`,mrtNote:(n,t)=>`Within 800 m straight-line of the station, walking time is estimated, ${n} of ${t} places have a location`,walkSt:m=>`about ${m} min walk`,savedNow:"Now",svOpen:n=>`${n} open`,svOff:n=>`${n} closed`,svHol:n=>`${n} on announced break`,svUnk:n=>`${n} unconfirmed`,ate:"Ate here",ateOn:"Been here",ateToast:p=>p ? `Stamped, ${subName(p.sub)} ${p.n} / ${p.t}` : "Stamped",stampT:"My stamp book",stampSum:(n,t)=>`${n} places tried, ${t - n} to go`,stampEmpty:"Tap Ate here on a place to stamp it, it stays on this phone only",stampDone:"Complete",pickIn:n=>`Add to a family poll (${n} / 4)`,pickOut:"Remove from the poll",pickFull:"Up to 4 places per poll",pickMin:"Pick at least 2 places",pickTray:n=>`Poll: ${n} places`,pickShare:"Send to family",pickView:"Preview",pickClear:"Clear",pickMsg:t=>`Where tonight? ${t}, have a look and tell me`,voteKicker:"A family poll",voteT:"Where should we eat tonight?",voteSub:"Have a look, then reply to whoever sent it",voteMe:"I pick this",voteReply:n=>`I pick ${n}`,voteCopied:"Copied, paste it back to them",voteNone:"These places could not be found",phone:"Phone",cnyT:"Lunar New Year list",cnySub:(a,b)=>`New Year Eve to day five (${a}–${b}), places with announced breaks, with dates and sources`,cnyOff:"Announced breaks",cnyNone:"No notice yet",cnyNoOff:"No closure notices found yet",cnyNoneTxt:n=>`${n} other places have no notice yet, that does not mean they are open, check before you go`,cnyShare:"Send this list to family",cnyMsg:"Who is closed over New Year? Luzhou Eats has the list",routeT:"Luzhou walking routes",routeSub:"Follow along and eat your way through",routeChip:t=>`Route: ${t}`,posterT:"Print a poster",posterSub:"A4 portrait for a notice board, scan the QR code to open",posterBtn:"Make a poster",posterPrint:"Print or save as PDF",posterLead:"A Luzhou food map saved together by locals, scan to open",pf1:"Slide the time, see who is open",pf2:"Text too small? Senior mode",pf3:"Send a place to family in one tap",posterFoot:"Hours follow public sources, please check before you go",qrFail:"Could not make the QR code, write the address instead",subPick:"Narrow down (pick any)",modeQ:"Can you find this place on Google Maps",modeGmap:"Yes, I have a link",modeStall:"No, it is a stall or a new place",fLoc:"Where exactly",req:"required",optional:"optional",reqSend:"required to recommend",locPh:"e.g. corner of Desheng St and Sanmin Rd, the red cart by the temple side gate",pinBtn:"Standing next to it? Save this spot",pinWait:"Finding you…",pinOk:n=>`Saved, about ${n} m accuracy, only the stall location is kept`,pinOut:"That spot is outside Luzhou, not saved",mHours2:"Opening hours",fHNote:"Notes on hours",hNotePh:"e.g. until sold out, closed when it rains",whoQ:"You are",whoRes:"A local who ate or walked by",whoOwner:"The shop, owner or staff",whoResShort:"Local",whoOwnerShort:"Shop",confirmTxt:"I recently checked the location and hours myself, this is not a guess",luzTxt:"This stall is in Luzhou",cDate:"Date last checked",needLoc:"Please describe where it is, which street and what it is near",needLuz:"Please confirm it is in Luzhou, or name the street",needHours:"Opening hours are needed to recommend",needWho:"Please choose local or shop",needConfirm:"Please confirm you checked the location and hours yourself",needCDate:"Please add the date you checked, not a future date",oldCDate:"That was over two months ago, please check again",sendFormCopied:"Copied, open the form and paste it into the notes, it goes up once checked",sendFormManual:"Copy the text below and paste it into the form",sendNoForm:"Copied, the form is not ready yet, send it to the organiser",sendNoFormManual:"The form is not ready yet, copy the text below and send it to the organiser",openForm:"Open the form",byResident:d=>`Submitted by a local who checked it on ${d}, reviewed before going up`,byOwner:d=>`Provided by the shop (checked ${d}), reviewed before going up`,notOfficial:"These hours come from public media or platform listings, not the place itself, please check before you go",chatSub:"Answers come from this site's data, it will not make things up",chatLabel:"Ask the helper",chatPh:"e.g. breakfast open now",chatSend:"Ask",saysT:"Locals say",cardKicker:"LUZHOU EATS · A POCKET MENU",cardToday:"Today",cardNoHours:"Hours still being checked, confirm before you go",cardSrc:"Hours source",cardChecked:"checked",cardSee:"See it on Luzhou Eats",cardEnd:"Full yet?",photoBy:"Photo: ",vert:"Luzhou · Eats · A pocket menu",footSub:"Still hungry? Scroll up and go again",footTop:"Back to the top",egg1:"Okay, okay, we get it, you are hungry",eggLate:"Still up? The late-night snack gods are with you",eggWhat:"Locals have argued about this for thirty years, over to fate",nShops:n=>`${n} places`,sumSparse:n=>`Browse by cuisine and name · ${n} places with checked hours`,pgKicker:"Hours, in progress",pgLabel:"places have checked opening hours",pgText:"Every place is checked against its own posts and shows up once done, browse by cuisine in the meantime",pgGo:"Browse by cuisine",pgHow:"How we check",pendT:"Still gathering details",pendTxt:"Hours, address and price are still being checked, peek at Maps above before you go, and tell us if you know",toTop:"Back to top",holidayDef:"Holiday closure",holidayOff:(n,t)=>`${n}, until ${t}`,holidaySoon:(r,n)=>`${r} ${n}`,holTitle:"Closure notices",holSrc:"Source: ",holChecked:"checked",holLink:"View notice",holBanner:n=>`${n} places have announced upcoming closures, marked on each place, check before you go`,helperT:"Helper",helperSub:"What do you need? Tap and I will take you there",hp_open:"What is open now",hps_open:"Jump to places open right now",hp_pick:"Cannot decide",hps_pick:"Let fate pick something that is open",hp_near:"Find the nearest",hps_near:"Needs location permission, never stored",hp_veg:"Vegetarian only",hps_veg:"Tags come from the saved lists, please confirm with the place",hp_big:"Text too small",hps_big:"Turn senior mode on or off",hp_hours:"Where do the hours come from",hps_hours:"Sources and how they are checked",hp_holiday:"Open during the holidays",hps_holiday:"How holiday closures are marked",hp_share:"Recommend or report hours",hps_share:"Know a good place or the right hours, tell us",hp_tour:"Replay the tour",hps_tour:"Four steps, one minute",hpa_hours:(n,t)=>`${n} of ${t} places have opening hours, all taken from the places' own announcements such as their Facebook, Instagram, website or delivery app page, each shows its source and check date, the rest say unconfirmed`,hpa_holiday:n=>`Holiday or temporary closures are checked against the places' public notices, and each shows the dates, where it was found and when, ${n} places have a notice now, no notice does not mean open, please check before you go`,onbSkip:"Skip",onbBack:"Back",onbNext:"Next",onbGo:"Get started",onbElder:"Bigger text and buttons, you can change this later in Me",tourBtn:"Replay the tour",noPos:"Locations are still being added, use the list for now",reportHours:"Report opening hours",reportNote:"Know this place's hours? Tell us and they will go up once checked",siteLink:"See it on Luzhou Eats",installT:"Add to your home screen",installBtn:"Add to home screen",installIos:"iPhone: open in Safari, tap Share at the bottom, then Add to Home Screen",installAndroid:"Android: open in Chrome, tap the menu at the top right, then Add to Home screen or Install app",installDone:"Already on your home screen",noCoords:n=>`${n} places have no location yet and only appear in the list`,
 savedTitle:"Your pocket list",savedSub:"Saved places live in this browser only, back them up from Me before switching phones",savedEmpty:"Your pocket is empty",savedEmptySub:"Tap the heart on any place to keep it here, no more deciding twice",goMap:"Go to the map",
 addTitle:"Recommend a Luzhou place",addLead:"Find a place in Google Maps, tap Share, copy and paste it here, we sort out the name and address",step1:"Paste the Google Maps share text or link",step2:"Check the details and pick a cuisine",step3:"Save it to your map or recommend it",
 mineTitle:"Places I added",mineEmpty:"Nothing yet, recommend your first place",pasteLabel:"Google Maps link or share text",pastePh:"For example\nRestaurant name\nhttps://maps.app.goo.gl/...",parseBtn:"Sort it out",
@@ -1158,9 +1238,17 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store = {get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}},del(k){try{localStorage.removeItem(k)}catch{}}};
 const icon = n => `<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
-const S = Object.assign({lang:"zh", fsz:100, look:"auto", cuisine:[], sub:[], meals:[], diet:[], budget:"", day:"today", time:"now", at:"12:00", openOnly:false, favOnly:false, sort:"open", elder:false, prevFsz:100}, store.get("lz.ui.v3", {}));
+const S = Object.assign({lang:"zh", fsz:100, look:"auto", cuisine:[], sub:[], mrt:"", route:"", meals:[], diet:[], budget:"", day:"today", time:"now", at:"12:00", openOnly:false, favOnly:false, sort:"open", elder:false, prevFsz:100}, store.get("lz.ui.v3", {}));
 S.q = ""; S.area = null; S.me = null; S.view = "explore";
 let BASE = [], MINE = store.get("lz.mine.v1", []), FAV = new Set(store.get("lz.fav.v1", []));
+let ATE = store.get("lz.ate.v1", {}); if (!ATE || typeof ATE !== "object" || Array.isArray(ATE)) ATE = {};
+let PICK = store.get("lz.pick.v1", []); if (!Array.isArray(PICK)) PICK = [];
+let ROUTES = [];
+const STATIONS = [{id:"luzhou", zh:"蘆洲站", en:"Luzhou", lat:25.091528, lng:121.464452},{id:"sanmin", zh:"三民高中站", en:"Sanmin Senior High", lat:25.085385, lng:121.473427},{id:"xuhui", zh:"徐匯中學站", en:"St. Ignatius High", lat:25.080463, lng:121.4801}];
+const hav = (a, b, c, d) => { const R = 6371000, t = x => x * Math.PI / 180, dl = t(c - a), dg = t(d - b); const q = Math.sin(dl/2)**2 + Math.cos(t(a)) * Math.cos(t(c)) * Math.sin(dg/2)**2; return 2 * R * Math.asin(Math.sqrt(q)); };
+const walkMin = m => Math.max(1, Math.round(m * 1.3 / 75));
+const stOf = id => STATIONS.find(x => x.id === id);
+const stDist = (s, st) => typeof s.lat === "number" && st ? hav(s.lat, s.lng, st.lat, st.lng) : null;
 let SNAP = {checkedAt:null, loaded:false}, loadState = "loading", rows = [], lastFocus = null;
 let map = null, cluster = null, markers = new Map(), meMarker = null, programmatic = false;
 const L_ = k => T[S.lang][k];
@@ -1241,6 +1329,8 @@ function base(skipCuisine){
     if (S.favOnly && !FAV.has(s.id)) return false;
     if (!skipCuisine && S.cuisine.length && !cuOf(s).some(c => S.cuisine.includes(c))) return false;
     if (!skipCuisine && S.sub.length && !subOf(s).some(c => S.sub.includes(c))) return false;
+    if (S.mrt){ const dd = stDist(s, stOf(S.mrt)); if (dd === null || dd > 800) return false; }
+    if (S.route){ const rt = ROUTES.find(r => r.id === S.route); if (rt && !rt.stops.some(x => x.id === s.id)) return false; }
     if (S.meals.length && !S.meals.some(m => mealMatch(s, m, d))) return false;
     if (S.diet.length && !S.diet.every(x => (s.diet || []).includes(x))) return false;
     if (S.budget){ const mx = priceMax(s.price); if (mx === null || mx > Number(S.budget)) return false; }
@@ -1253,6 +1343,8 @@ function filtered(){
   const out = base(false).filter(s => !S.openOnly || isSparse() || statusFor(s).ok).map(s => ({s, st:statusFor(s), d:dist(s)}));
   const byName = (a,b) => a.s.name.localeCompare(b.s.name, "zh-Hant");
   const closedLast = (a,b) => (closedStatus(a.s)?1:0) - (closedStatus(b.s)?1:0);
+  if (S.sort === "route" && S.route){ const rt = ROUTES.find(r => r.id === S.route); if (rt){ const ord = rt.stops.map(x => x.id); out.sort((a, b) => ord.indexOf(a.s.id) - ord.indexOf(b.s.id)); return out; } }
+  if (S.sort === "mrt" && S.mrt){ const st = stOf(S.mrt); out.sort((a, b) => (stDist(a.s, st) ?? 1e9) - (stDist(b.s, st) ?? 1e9)); return out; }
   if (S.sort === "dist" && S.me) out.sort((a,b) => closedLast(a,b) || (a.d ?? 1e9) - (b.d ?? 1e9));
   else if (S.sort === "name") out.sort((a,b) => closedLast(a,b) || byName(a,b));
   else out.sort((a,b) => closedLast(a,b) || (b.st.on?1:0) - (a.st.on?1:0) || (a.st.unk?1:0) - (b.st.unk?1:0) || byName(a,b));
@@ -1287,7 +1379,7 @@ function applyLook(){
   document.querySelectorAll("[data-look]").forEach(b => b.setAttribute("aria-pressed", b.dataset.look === S.look));
   if (map) setTiles();
 }
-function save(){ store.set("lz.ui.v3", {lang:S.lang, fsz:S.fsz, look:S.look, cuisine:S.cuisine, sub:S.sub, meals:S.meals, diet:S.diet, budget:S.budget, day:S.day, time:S.time, at:S.at, openOnly:S.openOnly, favOnly:S.favOnly, sort:S.sort, elder:S.elder, prevFsz:S.prevFsz}); }
+function save(){ store.set("lz.ui.v3", {lang:S.lang, fsz:S.fsz, look:S.look, cuisine:S.cuisine, sub:S.sub, mrt:S.mrt, meals:S.meals, diet:S.diet, budget:S.budget, day:S.day, time:S.time, at:S.at, openOnly:S.openOnly, favOnly:S.favOnly, sort:S.sort, elder:S.elder, prevFsz:S.prevFsz}); }
 
 /* 時間尺（取代圓形轉盤：左右拖動選時間，上下滑動照常捲動頁面） */
 function drawDial(){
@@ -1341,12 +1433,15 @@ function renderFilters(){
   const list = base(true), counts = {}; list.forEach(s => cuOf(s).forEach(c => counts[c] = (counts[c]||0) + 1));
   $("cuisineChips").innerHTML = `<button type="button" class="chip" data-cu="" aria-pressed="${!S.cuisine.length}">${esc(L_("all"))}</button>` + CUISINES.map((c, i) => `<button type="button" class="chip" data-cu="${c.id}" aria-pressed="${S.cuisine.includes(c.id)}"><span class="sw" style="background:${SW[i]}" aria-hidden="true"></span>${esc(c[S.lang])}<span class="n">${counts[c.id]||0}</span></button>`).join("");
   drawDonut(list, counts);
+  const withPos = all().filter(s => typeof s.lat === "number").length;
+  $("mrtChips").innerHTML = `<button type="button" class="chip" data-mrt="" aria-pressed="${!S.mrt}">${esc(L_("all"))}</button>` + STATIONS.map(x => `<button type="button" class="chip" data-mrt="${x.id}" aria-pressed="${S.mrt === x.id}">${esc(x[S.lang === "zh" ? "zh" : "en"])}</button>`).join("");
+  $("mrtNote").textContent = L_("mrtNote")(withPos, all().length);
   const subsel = SUBS.filter(x => S.cuisine.includes(x.main)), scount = {}; list.forEach(s => subOf(s).forEach(x => scount[x] = (scount[x]||0) + 1));
   $("subChips").innerHTML = subsel.length ? `<p class="lbl" style="margin:8px 0 6px">${esc(L_("subPick"))}</p><div class="chips">${subsel.filter(x => scount[x.id]).map(x => `<button type="button" class="chip sm" data-sub="${x.id}" aria-pressed="${S.sub.includes(x.id)}">${esc(subName(x.id))}<span class="n">${scount[x.id]}</span></button>`).join("")}</div>` : "";
   $("mealChips").innerHTML = MEALS.map(M => `<button type="button" class="chip" data-meal="${M.id}" aria-pressed="${S.meals.includes(M.id)}">${esc(M[S.lang])}</button>`).join("");
   $("budgetChips").innerHTML = BUDGETS.map(b => `<button type="button" class="chip" data-budget="${b.id}" aria-pressed="${S.budget===b.id}">${esc(b.v ? L_("bUnder")(b.v) : L_("bAny"))}</button>`).join("");
   $("dietChips").innerHTML = `<button type="button" class="chip" data-diet="veg" aria-pressed="${S.diet.includes("veg")}">${esc(L_("dVeg"))}</button>`;
-  const n = S.cuisine.length + S.sub.length + S.meals.length + S.diet.length + (S.budget ? 1 : 0) + (S.day !== "today") + (S.time !== "now");
+  const n = S.cuisine.length + S.sub.length + (S.mrt ? 1 : 0) + S.meals.length + S.diet.length + (S.budget ? 1 : 0) + (S.day !== "today") + (S.time !== "now");
   $("fCount").hidden = !n; $("fCount").textContent = n;
   const m = selMin(); $("fTimeTxt").textContent = (S.day === "today" ? L_("today") : dayName(d)) + " " + (m === null ? L_("tAny") : fmt(m));
   $("fOpen").setAttribute("aria-pressed", S.openOnly); $("fVeg").setAttribute("aria-pressed", S.diet.includes("veg")); $("fFav").setAttribute("aria-pressed", S.favOnly);
@@ -1362,6 +1457,8 @@ function renderActives(){
   const a = [];
   S.cuisine.forEach(c => a.push(["cu:" + c, cuName(c)]));
   S.sub.forEach(c => a.push(["sub:" + c, subName(c)]));
+  if (S.mrt) a.push(["mrt", L_("nearSt")(stOf(S.mrt)[S.lang === "zh" ? "zh" : "en"])]);
+  if (S.route){ const rt = ROUTES.find(r => r.id === S.route); if (rt) a.push(["route", L_("routeChip")(rt.title)]); }
   S.meals.forEach(m => a.push(["meal:" + m, MEALS.find(x => x.id === m)[S.lang]]));
   if (S.budget) a.push(["budget", L_("bUnder")(Number(S.budget))]);
   if (S.diet.includes("veg")) a.push(["diet", L_("dVeg")]);
@@ -1380,7 +1477,8 @@ function mapsLink(s){ return (s.url && /^https:\/\//.test(s.url)) ? s.url : "htt
 function tlHTML(s, d, mark){ const g = segs(s, d); if (!g) return ""; return `<div class="tl" aria-hidden="true">${g.map(([o,c]) => `<span style="left:${(o/14.4).toFixed(2)}%;width:${((c-o)/14.4).toFixed(2)}%"></span>`).join("")}${mark !== null ? `<i style="left:${(mark/14.4).toFixed(2)}%"></i>` : ""}</div>`; }
 function cardHTML({s, st, d}, i){
   const dd = selDay(), pp = closedStatus(s) ? null : periods(s, dd), hrs = selMin() === null ? "" : pp && pp.length && !st.on ? (S.day === "today" ? L_("today") : dayName(dd)) + " " + dayText(s, dd) : (pp && pp.length && st.on && pp.length > 1 ? dayText(s, dd) : "");
-  const f = FAV.has(s.id), m = selMin(), meta = [s.price ? s.price.replace("-", "–") : "", d !== null && d !== undefined ? L_("km")(d) : ""].filter(Boolean);
+  const stM = S.mrt ? stDist(s, stOf(S.mrt)) : null;
+  const f = FAV.has(s.id), m = selMin(), meta = [stM !== null ? L_("walkSt")(walkMin(stM)) : null, s.price ? s.price.replace("-", "–") : "", d !== null && d !== undefined ? L_("km")(d) : ""].filter(Boolean);
   return `<li class="card ${st.on || m === null ? "" : "closed"}" data-id="${esc(s.id)}">
     ${photoOk(s) ? `<img class="thumb" src="${esc(s.photo.src)}" alt="" loading="lazy" decoding="async" width="72" height="72">` : ""}
     <div class="top"><div><h3><button type="button" data-open="${esc(s.id)}">${esc(nameOf(s))}</button></h3><div class="cat">${esc(cuNames(s))}${s.mine ? " · " + esc(L_("mine")) : ""}</div>${saysOf(s).length ? `<p class="say1">「${esc(saysOf(s)[0].text)}」</p>` : ""}</div></div>
@@ -1408,15 +1506,18 @@ function render(){
   renderActives();
   if (map) drawMarkers();
 }
+function nowStatus(s){ const keep = [S.time, S.day]; S.time = "now"; S.day = "today"; const st = statusFor(s); [S.time, S.day] = keep; return st; }
 function renderSaved(){
-  const fav = all().filter(s => FAV.has(s.id)).map(s => ({s, st:statusFor(s), d:dist(s)}));
+  const fav = all().filter(s => FAV.has(s.id)).map(s => ({s, st:nowStatus(s), d:dist(s)}));
+  const k = dkey(new Date()), on = fav.filter(x => x.st.on).length, hol = fav.filter(x => closureOn(x.s, k)).length, off = fav.filter(x => !x.st.on && !x.st.unk && !closureOn(x.s, k) && !closedStatus(x.s)).length, unk = fav.filter(x => x.st.unk).length;
+  $("savedSum").hidden = !fav.length; $("savedSum").innerHTML = fav.length ? `<b>${esc(L_("savedNow"))}</b>${[[on, "on", L_("svOpen")], [off, "off", L_("svOff")], [hol, "hol", L_("svHol")], [unk, "unk", L_("svUnk")]].filter(x => x[0]).map(([n, c, t]) => `<span class="${c}">${esc(t(n))}</span>`).join("")}` : "";
   $("savedList").innerHTML = fav.length ? fav.map(cardHTML).join("") : `<li class="empty" style="grid-column:1/-1"><b>${esc(L_("savedEmpty"))}</b><span>${esc(L_("savedEmptySub"))}</span><a class="btn pri" href="#map">${esc(L_("goMap"))}</a></li>`;
 }
 function renderMine(){
   $("mineList").innerHTML = MINE.length ? MINE.map(m => `<li><span>${esc(m.name)}<span style="color:var(--mute);font-size:.85rem"> ・ ${esc(cuName(m.cat))}</span></span><button type="button" data-del="${esc(m.id)}">${esc(L_("del"))}<span class="sr"> ${esc(m.name)}</span></button></li>`).join("") : `<li><span style="color:var(--mute);font-size:.92rem">${esc(L_("mineEmpty"))}</span></li>`;
   $("dataStat").textContent = L_("dataStat")(FAV.size, MINE.length);
 }
-function refresh(){ renderFilters(); render(); drawDial(); renderExplore(); renderSaved(); renderMine(); save(); }
+function refresh(){ renderFilters(); render(); drawDial(); renderExplore(); renderSaved(); renderMine(); renderStamps(); renderPickTray(); renderCny(); renderRoutes(); save(); }
 
 /* 收藏（樂觀更新、可復原、儲存失敗會回復） */
 function setFav(id, on){
@@ -1448,6 +1549,7 @@ function infoHTML(s, notesOnly){
   if (s.locText) rows2.push([L_("fLoc"), s.locText]);
   if (s.address || !s.locText) rows2.push([L_("fAddr"), s.address || L_("unknown")]);
   if (s.hoursNote) rows2.push([L_("fHNote"), s.hoursNote]);
+  if (s.phone) rows2.push([L_("phone"), s.phone]);
   if (s.checkedAt) rows2.push([L_("iSource"), (s.source || "") + " · " + s.checkedAt]);
   let h = notesOnly ? "" : `<dl class="info">${rows2.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
   if (s.sourceType === "resident") h += `<p class="msg info">${esc(L_("byResident")(s.checkedAt || ""))}</p>`;
@@ -1483,6 +1585,7 @@ function openDetail(id, fromMap){
     <div class="qacts">
       <a class="qa pri" href="${esc(mapsLink(s))}" target="_blank" rel="noopener">${icon("pin")}<span>${esc(L_("qaMap"))}</span></a>
       <button class="qa" type="button" id="dFav" data-id="${esc(s.id)}" aria-pressed="${f}">${icon("heart")}<span>${esc(f ? L_("qaFavOn") : L_("qaFav"))}</span></button>
+      <button class="qa" type="button" id="dAte" aria-pressed="${!!ATE[s.id]}"><span class="qstamp" aria-hidden="true">食</span><span>${esc(ATE[s.id] ? L_("ateOn") : L_("ate"))}</span></button>
       <button class="qa" type="button" id="dShare">${icon("share")}<span>${esc(L_("qaShare"))}</span></button>
       <button class="qa" type="button" id="dCard">${icon("card")}<span>${esc(L_("qaCard"))}</span></button>
     </div>
@@ -1491,6 +1594,7 @@ function openDetail(id, fromMap){
     ${emptyD ? `<div class="pending"><b>${esc(L_("pendT"))}</b><p>${esc(L_("pendTxt"))}</p></div>${infoHTML(s, true)}` : infoHTML(s)}
     ${emptyD ? "" : `<div><p class="lbl" style="margin:0 0 12px">${esc(L_("hoursTitle"))}</p>
     ${s.hours ? `<div class="wk"><div class="r scale" aria-hidden="true"><span></span><div class="tsc"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div><span></span></div>${WEEK.map(i => `<div class="r ${i===d?"today":""}"><span>${esc(dayName(i))}</span>${tlHTML(s, i, i===d ? m : null)}<span class="h">${esc(dayText(s, i))}</span></div>`).join("")}</div>` : `<p class="msg info">${esc(L_("noHours"))}</p>`}</div>`}
+    <div class="pickrow"><button type="button" class="linkbtn" id="dPick" aria-pressed="${PICK.includes(s.id)}">${esc(PICK.includes(s.id) ? L_("pickOut") : L_("pickIn")(PICK.length))}</button>${s.phone ? `<a class="linkbtn" href="tel:${esc(String(s.phone).replace(/[^\d+]/g, ""))}">${esc(L_("call"))} ${esc(s.phone)}</a>` : ""}</div>
     ${closuresHTML(s)}
     ${reportHTML(s)}
     <div class="dacts">
@@ -1501,6 +1605,8 @@ function openDetail(id, fromMap){
   $("dShare").onclick = () => shareText(s);
   $("dCard").onclick = () => makeCard(s);
   $("dFav").onclick = () => toggleFav(s.id);
+  $("dAte").onclick = () => { const was = !!ATE[s.id]; if (was) delete ATE[s.id]; else ATE[s.id] = dkey(new Date()); store.set("lz.ate.v1", ATE); const b = $("dAte"); b.setAttribute("aria-pressed", !was); b.querySelector("span:last-child").textContent = !was ? L_("ateOn") : L_("ate"); if (!was){ b.classList.remove("stamped"); void b.offsetWidth; b.classList.add("stamped"); toast(L_("ateToast")(stampProgress(s))); } renderStamps(); };
+  $("dPick").onclick = () => { const i = PICK.indexOf(s.id); if (i >= 0) PICK.splice(i, 1); else { if (PICK.length >= 4){ toast(L_("pickFull")); return; } PICK.push(s.id); } store.set("lz.pick.v1", PICK); $("dPick").setAttribute("aria-pressed", PICK.includes(s.id)); $("dPick").textContent = PICK.includes(s.id) ? L_("pickOut") : L_("pickIn")(PICK.length); renderPickTray(); };
   $("dCopy").onclick = async () => { try { await navigator.clipboard.writeText(s.address); toast(L_("copied")); } catch { toast(s.address); } };
   if (s.mine) $("dDel").onclick = () => askConfirm(L_("del"), s.name, L_("del"), () => { removeMine(s.id); dl.close(); });
   if (!dl.open) dl.showModal(); dl.scrollTop = 0;
@@ -1508,7 +1614,7 @@ function openDetail(id, fromMap){
   highlight(s.id);
   liveFill(s);
 }
-["dlg","fsheet","disp","confirm","helper","onb"].forEach(id => { const d = $(id); d.addEventListener("click", e => { if (e.target === d) d.close(); }); d.addEventListener("close", () => { if (id === "dlg") highlight(null); if (lastFocus && lastFocus.isConnected) lastFocus.focus({preventScroll:true}); }); });
+["dlg","fsheet","disp","confirm","helper","onb","voteDlg","posterDlg"].forEach(id => { const d = $(id); d.addEventListener("click", e => { if (e.target === d) d.close(); }); d.addEventListener("close", () => { if (id === "dlg") highlight(null); if (lastFocus && lastFocus.isConnected) lastFocus.focus({preventScroll:true}); }); });
 function askConfirm(title, text, go, fn){ $("cfTitle").textContent = title; $("cfText").textContent = text; $("cfGo").textContent = go; $("cfGo").onclick = () => { $("confirm").close(); fn(); }; lastFocus = document.activeElement; $("confirm").showModal(); }
 
 /* 分享與小卡 */
@@ -1646,10 +1752,12 @@ function locate(){
 }
 
 /* 頁面切換（#explore #map #saved #add #me） */
-let pendingShop = null;
-function openPending(){ if (!pendingShop || loadState !== "ok") return; const id = pendingShop; pendingShop = null; if (all().some(s => s.id === id)) setTimeout(() => openDetail(id), 120); else toast(S.lang === "zh" ? "找不到這間店，可能已經移除" : "This place could not be found"); }
+let pendingShop = null, pendingVote = null;
+function openPending(){ if (pendingVote && loadState === "ok"){ const ids = pendingVote; pendingVote = null; setTimeout(() => openVote(ids), 200); } if (!pendingShop || loadState !== "ok") return; const id = pendingShop; pendingShop = null; if (all().some(s => s.id === id)) setTimeout(() => openDetail(id), 120); else toast(S.lang === "zh" ? "找不到這間店，可能已經移除" : "This place could not be found"); }
 function route(){
   let v = (location.hash || "#explore").slice(1);
+  if (v.startsWith("vote/")){ const ids = v.slice(5).split(",").map(x => { try { return decodeURIComponent(x); } catch { return ""; } }).filter(Boolean).slice(0, 4); pendingVote = ids; v = "explore"; history.replaceState(null, "", "#explore"); }
+  if (v === "cny"){ v = "explore"; history.replaceState(null, "", "#explore"); setTimeout(() => { renderCny(true); $("cnySect").scrollIntoView({behavior:"smooth"}); }, 400); }
   if (v.startsWith("shop/")){ try { pendingShop = decodeURIComponent(v.slice(5)); } catch { pendingShop = null; } v = "map"; history.replaceState(null, "", "#map"); }
   const ok = ["explore","map","saved","add","me"].includes(v) ? v : "explore";
   S.view = ok;
@@ -1747,6 +1855,7 @@ function applyLive(s, d){ s.live = {hours:!!d.hours, address:!!d.address}; if (!
 document.addEventListener("click", e => {
   const b = e.target.closest("button,path[data-cu]"); if (!b) return; const D = b.dataset;
   if (D.cu !== undefined){ S.cuisine = D.cu === "" ? [] : (S.cuisine.includes(D.cu) ? S.cuisine.filter(x => x !== D.cu) : S.cuisine.concat(D.cu)); S.sub = S.sub.filter(x => S.cuisine.includes(SUB[x].main)); refresh(); return; }
+  if (D.mrt !== undefined){ S.mrt = D.mrt; if (S.mrt) S.sort = "mrt"; else if (S.sort === "mrt") S.sort = "open"; refresh(); return; }
   if (D.sub){ S.sub = S.sub.includes(D.sub) ? S.sub.filter(x => x !== D.sub) : S.sub.concat(D.sub); refresh(); return; }
   if (D.gosub){ S.cuisine = [SUB[D.gosub].main]; S.sub = [D.gosub]; refresh(); goMap(); return; }
   if (D.meal){ S.meals = S.meals.includes(D.meal) ? S.meals.filter(x => x !== D.meal) : S.meals.concat(D.meal); refresh(); return; }
@@ -1756,8 +1865,8 @@ document.addEventListener("click", e => {
   if (D.time){ S.time = D.time; refresh(); if (S.time === "at") $("atIn")?.focus(); return; }
   if (D.gomeal){ S.meals = [D.gomeal]; S.time = "any"; refresh(); goMap(); return; }
   if (D.gocu){ S.cuisine = [D.gocu]; S.sub = []; refresh(); goMap(); return; }
-  if (D.reset !== undefined){ Object.assign(S, {cuisine:[], sub:[], meals:[], diet:[], budget:"", day:"today", time:"now", openOnly:false, favOnly:false, q:"", area:null}); document.querySelectorAll("[data-search] input").forEach(i => i.value = ""); refresh(); return; }
-  if (D.rm){ const k = D.rm; if (k.startsWith("sub:")) S.sub = S.sub.filter(c => c !== k.slice(4)); else if (k.startsWith("cu:")){ S.cuisine = S.cuisine.filter(c => c !== k.slice(3)); S.sub = S.sub.filter(x => S.cuisine.includes(SUB[x].main)); } else if (k.startsWith("meal:")) S.meals = S.meals.filter(c => c !== k.slice(5)); else if (k === "budget") S.budget = ""; else if (k === "diet") S.diet = []; else if (k === "area"){ S.area = null; } else if (k === "q"){ S.q = ""; document.querySelectorAll("[data-search] input").forEach(i => i.value = ""); } else S[k] = false; refresh(); return; }
+  if (D.reset !== undefined){ Object.assign(S, {cuisine:[], sub:[], mrt:"", route:"", meals:[], diet:[], budget:"", day:"today", time:"now", openOnly:false, favOnly:false, q:"", area:null}); document.querySelectorAll("[data-search] input").forEach(i => i.value = ""); refresh(); return; }
+  if (D.rm){ const k = D.rm; if (k.startsWith("sub:")) S.sub = S.sub.filter(c => c !== k.slice(4)); else if (k.startsWith("cu:")){ S.cuisine = S.cuisine.filter(c => c !== k.slice(3)); S.sub = S.sub.filter(x => S.cuisine.includes(SUB[x].main)); } else if (k.startsWith("meal:")) S.meals = S.meals.filter(c => c !== k.slice(5)); else if (k === "budget") S.budget = ""; else if (k === "mrt") S.mrt = ""; else if (k === "route") S.route = ""; else if (k === "diet") S.diet = []; else if (k === "area"){ S.area = null; } else if (k === "q"){ S.q = ""; document.querySelectorAll("[data-search] input").forEach(i => i.value = ""); } else S[k] = false; refresh(); return; }
   if (D.look){ S.look = D.look; applyLook(); save(); return; }
   if (D.close !== undefined){ b.closest("dialog").close(); return; }
   if (D.open){ openDetail(D.open); return; }
@@ -1843,6 +1952,7 @@ async function load(){
   try {
     const r = await fetch("data/restaurants.json", {cache:"no-cache"}); if (!r.ok) throw 0;
     const pub = await r.json(); if (!Array.isArray(pub)) throw 0;
+    try { const r3 = await fetch("data/routes.json", {cache:"no-cache"}); if (r3.ok){ const j = await r3.json(); if (Array.isArray(j)) ROUTES = j; } } catch {}
     let snap = null; try { const r2 = await fetch("data/snapshot.local.json", {cache:"no-cache"}); if (r2.ok) snap = await r2.json(); } catch {}
     BASE = pub.filter(x => x && typeof x.name === "string" && x.id).map(x => Object.assign({}, x, snap && snap.shops && snap.shops[x.id] ? snap.shops[x.id] : {}, x.sourceType ? x : {}));
     SNAP = {checkedAt:snap ? snap.checkedAt : null, loaded:!!snap};
@@ -1979,6 +2089,59 @@ $("helpFab").onclick = openHelper;
   $("topBtn").onclick = () => { scrollTo({top:0, behavior:reduce() ? "auto" : "smooth"}); document.querySelector("main h1, [data-view]:not([hidden]) h2")?.focus?.({preventScroll:true}); };
   $("listTop").onclick = () => { listScroller().scrollTo({top:0, behavior:reduce() ? "auto" : "smooth"}); };
 }
+
+/* 吃過集章 */
+function stampProgress(s){ const sub = subOf(s)[0]; if (!sub) return null; const ids = all().filter(x => subOf(x).includes(sub)).map(x => x.id); return {sub, n:ids.filter(id => ATE[id]).length, t:ids.length}; }
+function renderStamps(){
+  const ids = Object.keys(ATE).filter(id => all().some(s => s.id === id)), n = ids.length;
+  $("stampSum").textContent = n ? L_("stampSum")(n, all().length) : L_("stampEmpty");
+  $("stampGrid").innerHTML = ids.sort((a, b) => (ATE[b] || "").localeCompare(ATE[a] || "")).slice(0, 24).map((id, i) => { const s = all().find(x => x.id === id); return `<button type="button" class="stamp1" data-open="${esc(id)}" style="--r:${((i * 37) % 17) - 8}deg"><b>${esc(nameOf(s).slice(0, 6))}</b><small>${esc(ATE[id].slice(5).replace("-", "/"))}</small></button>`; }).join("");
+  $("stampCats").innerHTML = SUBS.map(x => { const t = all().filter(s => subOf(s).includes(x.id)), c = t.filter(s => ATE[s.id]).length; return {x, t:t.length, c}; }).filter(o => o.c).sort((a, b) => b.c / b.t - a.c / a.t).map(o => `<div class="scat${o.c === o.t ? " done" : ""}"><span>${esc(subName(o.x.id))}</span><i style="--p:${(o.c / o.t * 100).toFixed(0)}%"></i><b>${o.c} / ${o.t}</b>${o.c === o.t ? `<em>${esc(L_("stampDone"))}</em>` : ""}</div>`).join("");
+}
+/* 幫家人出選擇題 */
+function renderPickTray(){ const n = PICK.filter(id => all().some(s => s.id === id)).length; $("pickTray").hidden = !n; $("pickTxt").textContent = L_("pickTray")(n); }
+function pickLink(ids){ const b = /^https:\/\//.test(CFG.siteUrl || "") ? CFG.siteUrl.replace(/\/?$/, "/") : location.origin + location.pathname; return b + "#vote/" + ids.map(encodeURIComponent).join(","); }
+function openVote(ids){
+  const list = ids.map(id => all().find(s => s.id === id)).filter(Boolean); if (!list.length){ toast(L_("voteNone")); return; }
+  const d = new Date().getDay();
+  $("voteList").innerHTML = list.map((s, i) => { const st = nowStatus(s); return `<li><span class="vn">${i + 1}</span><div><b>${esc(nameOf(s))}</b><small>${esc(cuNames(s))}${st.unk ? "" : " · " + esc(st.txt)}</small>${s.hours ? `<small>${esc(L_("todayH"))} ${esc(dayText(s, d))}</small>` : ""}<div class="vacts"><button type="button" class="btn pri" data-vote="${esc(nameOf(s))}">${esc(L_("voteMe"))}</button><button type="button" class="linkbtn" data-open="${esc(s.id)}">${esc(L_("detailBtn"))}</button></div></div></li>`; }).join("");
+  lastFocus = document.activeElement; if (!$("voteDlg").open) $("voteDlg").showModal();
+}
+async function shareOut(text, url){ const full = text + "\n" + url; try { if (navigator.share){ await navigator.share({text, url}); return; } } catch (e){ if (e && e.name === "AbortError") return; } try { await navigator.clipboard.writeText(full); toast(L_("shareDone")); } catch { prompt("", full); } }
+$("pickShare").onclick = () => { const ids = PICK.filter(id => all().some(s => s.id === id)); if (ids.length < 2){ toast(L_("pickMin")); return; } shareOut(L_("pickMsg")(ids.map(id => nameOf(all().find(s => s.id === id))).join("、")), pickLink(ids)); };
+$("pickView").onclick = () => openVote(PICK);
+$("pickClear").onclick = () => { PICK = []; store.set("lz.pick.v1", PICK); renderPickTray(); };
+$("voteList").addEventListener("click", e => { const v = e.target.closest("[data-vote]"); if (v){ e.stopPropagation(); const t = L_("voteReply")(v.dataset.vote); try { if (navigator.share){ navigator.share({text:t}).catch(() => {}); return; } } catch {} navigator.clipboard.writeText(t).then(() => toast(L_("voteCopied")), () => prompt("", t)); return; } const o = e.target.closest("[data-open]"); if (o){ e.stopPropagation(); $("voteDlg").close(); setTimeout(() => openDetail(o.dataset.open), 120); } });
+/* 過年營業清單 */
+function cnyWin(){ const c = CFG.cny || {}; return /^\d{4}-\d{2}-\d{2}$/.test(c.from || "") && /^\d{4}-\d{2}-\d{2}$/.test(c.to || "") ? c : null; }
+function renderCny(force){
+  const c = cnyWin(), today = dkey(new Date()); if (!c){ $("cnySect").hidden = true; return; }
+  const show = force || (today >= (c.showFrom || c.from) && today <= (c.showTo || c.to)); $("cnySect").hidden = !show; if (!show) return;
+  const offs = all().filter(s => (s.closures || []).some(x => validC(x) && x.from <= c.to && x.to >= c.from));
+  $("cnySub").textContent = L_("cnySub")(md(c.from), md(c.to));
+  $("cnyOffList").innerHTML = offs.length ? offs.map(s => { const x = s.closures.find(x => validC(x) && x.from <= c.to && x.to >= c.from); return `<li><button type="button" data-open="${esc(s.id)}"><b>${esc(nameOf(s))}</b><span>${esc(cRange(x))} ${esc(x.note || L_("holidayDef"))}</span><small>${esc(L_("holSrc"))}${esc(x.source || L_("unknown"))}</small></button></li>`; }).join("") : `<li class="none">${esc(L_("cnyNoOff"))}</li>`;
+  $("cnyNoneTxt").textContent = L_("cnyNoneTxt")(all().length - offs.length);
+}
+$("cnyShare").onclick = () => { const b = /^https:\/\//.test(CFG.siteUrl || "") ? CFG.siteUrl.replace(/\/?$/, "/") : location.origin + location.pathname; shareOut(L_("cnyMsg"), b + "#cny"); };
+/* 散步路線（data/routes.json，由網站擁有者策劃） */
+function renderRoutes(){
+  const ok = ROUTES.filter(r => r && r.id && r.title && Array.isArray(r.stops) && r.stops.length); $("routeSect").hidden = !ok.length;
+  $("routeList").innerHTML = ok.map(r => `<button type="button" class="route" data-route="${esc(r.id)}"><b>${esc(r.title)}</b>${r.sub ? `<span>${esc(r.sub)}</span>` : ""}<ol>${r.stops.map(x => { const s = all().find(y => y.id === x.id); return s ? `<li>${esc(nameOf(s))}${x.note ? `<small>${esc(x.note)}</small>` : ""}</li>` : ""; }).join("")}</ol></button>`).join("");
+}
+$("routeList").addEventListener("click", e => { const b = e.target.closest("[data-route]"); if (!b) return; S.route = b.dataset.route; S.sort = "route"; refresh(); goMap(); });
+/* 列印海報 */
+let qrLib = null;
+function loadQR(){ if (window.qrcode) return Promise.resolve(window.qrcode); if (qrLib) return qrLib; qrLib = new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"; sc.onload = () => res(window.qrcode); sc.onerror = rej; document.head.appendChild(sc); }); return qrLib; }
+async function openPoster(){
+  const url = /^https:\/\//.test(CFG.siteUrl || "") ? CFG.siteUrl : location.href.split("#")[0];
+  let qr = `<p class="note">${esc(L_("qrFail"))}</p>`;
+  try { const q = await loadQR(); const g = q(0, "M"); g.addData(url); g.make(); qr = g.createSvgTag({cellSize:6, margin:2, scalable:true}); } catch {}
+  $("posterSheet").innerHTML = `<p class="pk">${esc(L_("cardKicker"))}</p><span class="pstamp">食</span><h1>${esc(L_("heroT1"))}<br><span>${esc(L_("heroT2"))}</span></h1><p class="pl">${esc(L_("posterLead"))}</p><div class="pqr">${qr}</div><p class="purl">${esc(url.replace(/^https?:\/\//, ""))}</p><ul class="pfeat"><li>${esc(L_("pf1"))}</li><li>${esc(L_("pf2"))}</li><li>${esc(L_("pf3"))}</li></ul><p class="pfoot">${esc(L_("posterFoot"))}</p>`;
+  lastFocus = document.activeElement; if (!$("posterDlg").open) $("posterDlg").showModal();
+}
+$("posterBtn").onclick = openPoster;
+$("posterPrint").onclick = () => { document.body.classList.add("printing"); window.print(); setTimeout(() => document.body.classList.remove("printing"), 500); };
+addEventListener("afterprint", () => document.body.classList.remove("printing"));
 
 /* 加到主畫面（PWA） */
 let installEvt = null;
