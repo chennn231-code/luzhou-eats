@@ -1,6 +1,6 @@
 // 蘆洲食光 service worker：讓網站可以加到主畫面，網路不穩時也能看上次的清單
 // 店家資料與頁面先用網路，失敗才用快取；私人快照永遠不快取
-const CACHE = "lz-v1.15.0";
+const CACHE = "lz-v1.16.0";
 const CORE = ["./", "index.html", "config.js", "manifest.webmanifest", "data/restaurants.json", "icons/icon-192.png", "icons/icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
