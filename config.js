@@ -28,6 +28,12 @@ window.LUZHOU_CONFIG = {
   // 沒填時，照片選項顯示「準備中」，文字心得仍可使用；內容規格見 docs/11-photo-consent.md
   photoFormUrl: "",
 
+  // 「找店」頁的地圖底圖（Leaflet 圖磚網址），留空就不顯示地圖，清單會排滿整頁
+  // 原本用的 CARTO 改成需要金鑰，已停用，換新的底圖前先確認使用條款
+  tileUrl: "",
+  tileUrlDark: "",
+  tileCredit: "",
+
   // 正式網址，用來產生「分享這間店」的連結
   siteUrl: "https://chennn231-code.github.io/luzhou-eats/"
 };
