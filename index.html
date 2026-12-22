@@ -1860,7 +1860,7 @@ function applyLang(){
   document.querySelectorAll("[data-ia]").forEach(el => { el.setAttribute("aria-label", L_(el.dataset.ia)); });
   $("langBtn").textContent = S.lang === "zh" ? "EN" : "中";
   $("langBtn").setAttribute("aria-label", S.lang === "zh" ? "Switch to English" : "切換成中文");
-  document.title = L_("brand");
+  document.title = S.lang === "zh" ? "蘆洲食光｜蘆洲美食地圖，在地人的口袋名單" : "Luzhou Eats | A food map by Luzhou locals";
   $("sortSel").innerHTML = [["open","sOpen"],...(hasPos() ? [["dist","sDist"]] : []),["name","sName"]].map(([v,k]) => `<option value="${v}"${S.sort===v?" selected":""}>${esc(L_(k))}</option>`).join("");
   $("ver").textContent = VERSION;
 }
