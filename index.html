@@ -509,7 +509,7 @@ details.help p{padding-bottom:10px}
         <button class="btn" type="button" id="tourBtn" data-i="tourBtn" style="justify-self:start;margin-bottom:8px">重看新手導覽</button>
         <details class="help"><summary data-i="h1q">怎麼找現在有開的店</summary><p data-i="h1a">打開找店頁，按上方的「營業中」，清單只會留下這個時間有開的店，營業時間尚未確認的店不會被算進去</p></details>
         <details class="help"><summary data-i="h2q">時間轉盤怎麼用</summary><p data-i="h2a">在探索頁拖動轉盤上的圓點，或用方向鍵每次調整 15 分鐘，下方可以換星期，「現在」會回到目前時間</p></details>
-        <details class="help"><summary data-i="h3q">距離怎麼算</summary><p data-i="h3a">按「我的位置」並同意定位後，會顯示你和店家的直線距離，不是步行或開車距離，位置只用在這個畫面，不會儲存或上傳</p></details>
+        <details class="help"><summary data-i="h3q">距離怎麼算</summary><p data-i="h3a">按「我的位置」並同意定位後，會顯示你和店家的直線距離，不是步行或開車距離，距離只在你的裝置上算，位置不會儲存</p></details>
         <details class="help"><summary data-i="h4q">為什麼有些店沒有營業時間</summary><p data-i="h4a">店家資料還在確認中，沒有把握的資訊會標示「尚未確認」，出發前可以按 Google 地圖看看最新狀況</p></details>
         <details class="help"><summary data-i="h5q">素食標籤可以信嗎</summary><p data-i="h5a">素食標籤來自收藏清單，飲食戒律與過敏原都沒有查證，請直接向店家確認</p></details>
       </div>
@@ -517,7 +517,7 @@ details.help p{padding-bottom:10px}
         <h3 data-i="fbTitle">一起讓這裡變得更好</h3>
         <p data-i="fbSub">有哪裡用起來不太順手，或發現店家資料有誤，歡迎告訴我</p>
         <div id="fbArea"></div>
-        <p style="font-size:.84rem" data-i="privacy">隱私：這個網站沒有帳號，也不追蹤你，收藏、位置和筆記都只在你的裝置上</p>
+        <p style="font-size:.84rem" data-i="privacy">隱私：這個網站沒有帳號，也不追蹤你，收藏和筆記都只在你的裝置上，位置要你同意才會用，查天氣時只給天氣服務約 1 公里範圍的大概位置，不會儲存</p>
         <p style="font-size:.84rem"><span data-i="version">版本</span> <span id="ver"></span></p>
       </div>
 
@@ -1477,40 +1477,52 @@ input::placeholder{text-overflow:ellipsis}
 .touch .tile.play:not(.live) .food,.touch .tile.play:not(.live) .food b{will-change:auto}
 .touch .tile .food{transition:opacity .2s ease,clip-path .75s cubic-bezier(.25,.6,.3,1)!important}
 /* ===== 點餐單 ===== */
-.slipbar{display:flex;gap:8px;align-items:center;justify-content:flex-end;max-width:440px;margin:0 auto 10px}
+/* 標楷體：數位發展部全字庫正楷體，OFL 1.1，只留網站用到的字，見 fonts/LICENSE-OFL.txt */
+@font-face{font-family:"TW-Kai Slip";src:url(fonts/kai-slip.woff2) format("woff2");font-display:swap;unicode-range:U+3000,U+3001,U+30FB,U+4E00,U+4E09,U+4E0B,U+4E0D,U+4E2D,U+4E86,U+4EE5,U+4F60,U+4F86,U+5065,U+5148,U+5149,U+5168,U+516C,U+518D,U+51FA,U+5206,U+5230,U+524D,U+52FE,U+5348,U+53BB,U+53E3,U+53EA,U+53EF,U+53F0,U+5403,U+540D,U+544A,U+5473,U+54C1,U+54EA,U+554F,U+55AE,U+56DE,U+570B,U+591C,U+5927,U+5BB5,U+5C0F,U+5C11,U+5C1A,U+5C31,U+5E97,U+5EB7,U+5F0F,U+5F35,U+60F3,U+62BD,U+6392,U+63A5,U+6536,U+6539,U+653E,U+6578,U+6599,U+65E5,U+65E9,U+662F,U+6642,U+665A,U+6709,U+671F,U+672A,U+696D,U+6C92,U+6D32,U+71D2,U+71DF,U+725B,U+7269,U+7406,U+751C,U+7570,U+767C,U+7684,U+76F4,U+78BA,U+7E2E,U+7FFB,U+8089,U+85CF,U+8606,U+8A66,U+8A8D,U+8F15,U+9001,U+9019,U+901B,U+904E,U+90E8,U+90FD,U+91CD,U+934B,U+958B,U+9593,U+9762,U+985E,U+98DF,U+98EF,U+98F2,U+9910,U+9EB5,U+9EDE,U+FF08,U+FF09,U+FF0C,U+FF10,U+FF11,U+FF12,U+FF13,U+FF14,U+FF15,U+FF16,U+FF17,U+FF18,U+FF19}
+@font-face{font-family:"TW-Kai Slip";src:url(fonts/kai-shops.woff2) format("woff2");font-display:swap;unicode-range:U+3010,U+3011,U+304D,U+3059,U+306E,U+3112,U+3124,U+3127,U+4E01,U+4E03,U+4E04,U+4E0A,U+4E28,U+4E32,U+4E38,U+4E43,U+4E4B,U+4E5D,U+4E8C,U+4E94,U+4E95,U+4EAB,U+4EBA,U+4ECA,U+4ED4,U+4ED6,U+4ED9,U+4F11,U+4F2F,U+4F4D,U+4F4E,U+4F5C,U+4F70,U+4F73,U+4F9B,U+4FBF,U+4FE1,U+5009,U+5047,U+505C,U+5085,U+50B3,U+50F9,U+5104,U+512A,U+5143,U+5144,U+5165,U+5167,U+516B,U+516D,U+5176,U+51B0,U+5207,U+521D,U+5228,U+5229,U+5249,U+529B,U+52A9,U+52AA,U+52D9,U+5305,U+5317,U+5320,U+532F,U+5341,U+5357,U+5361,U+539A,U+539F,U+53C4,U+53C9,U+53CB,U+53D7,U+53E4,U+53F3,U+53F8,U+5409,U+540E,U+5410,U+5427,U+5442,U+5468,U+5477,U+547C,U+548C,U+5496,U+54E9,U+552E,U+5537,U+5561,U+5575,U+55E8,U+5609,U+56DB,U+56FA,U+570D,U+5712,U+5713,U+5718,U+571F,U+5728,U+5730,U+5742,U+574A,U+5802,U+5834,U+584A,U+58FD,U+590F,U+591A,U+5929,U+592A,U+5947,U+597D,U+5982,U+5999,U+59CA,U+59D0,U+5A01,U+5A25,U+5A46,U+5ABD,U+5B50,U+5B63,U+5B89,U+5B8C,U+5B97,U+5B98,U+5B9A,U+5B9C,U+5BA2,U+5BA4,U+5BB4,U+5BB6,U+5BCC,U+5BD3,U+5BF6,U+5C08,U+5C45,U+5C4B,U+5C71,U+5CA9,U+5D50,U+5DDD,U+5DE5,U+5DF7,U+5E02,U+5E2B,U+5E38,U+5E73,U+5E74,U+5E78,U+5E7D,U+5E84,U+5EAB,U+5EDA,U+5EE3,U+5EF3,U+5F04,U+5F18,U+5F1F,U+5F90,U+5FA9,U+5FC3,U+606F,U+6085,U+610F,U+6176,U+623F,U+6247,U+624B,U+627E,U+6284,U+62AB,U+62C9,U+62FE,U+63A8,U+63AC,U+63D0,U+6416,U+6524,U+652A,U+6587,U+65B0,U+65B9,U+65C1,U+65CF,U+660E,U+6625,U+6674,U+66AB,U+66AE,U+6703,U+6708,U+670D,U+671B,U+672C,U+674E,U+6750,U+6770,U+677E,U+677F,U+6797,U+679C,U+67D2,U+67F3,U+6876,U+68EE,U+6912,U+695A,U+6975,U+69AE,U+6A02,U+6B50,U+6B63,U+6B78,U+6BCD,U+6C11,U+6C23,U+6C34,U+6C38,U+6C41,U+6C46,U+6C60,U+6C7D,U+6C99,U+6CB3,U+6CB9,U+6CBB,U+6CF0,U+6D17,U+6D3B,U+6D69,U+6D6E,U+6D77,U+6DAE,U+6DBC,U+6DE1,U+6DF1,U+6DFB,U+6E05,U+6E2F,U+6E58,U+6E6F,U+6E90,U+6EAB,U+6ECB,U+6EF4,U+6EF7,U+6EFE,U+6EFF,U+6F3F,U+6F6E,U+7058,U+7063,U+706B,U+7092,U+70AD,U+70B8,U+70CF,U+70D8,U+70E4,U+70FD,U+7117,U+7119,U+7121,U+7136,U+714E,U+716E,U+718A,U+71B1,U+71C9,U+71D5,U+71F4,U+7206,U+7210,U+7238,U+723A,U+7247,U+724C,U+7375,U+7389,U+738B,U+7396,U+7403,U+7426,U+746A,U+74DC,U+751F,U+7530,U+753A,U+7576,U+7599,U+760B,U+7629,U+767D,U+767E,U+76AE,U+76D2,U+76DB,U+770B,U+77F3,U+7802,U+7897,U+78B3,U+798F,U+79E7,U+7A0B,U+7AA9,U+7AD9,U+7BC9,U+7C60,U+7C73,U+7C89,U+7CA5,U+7CBE,U+7D05,U+7D14,U+7D19,U+7D20,U+7D71,U+7D72,U+7DA0,U+7DDA,U+7DE3,U+7DFB,U+7E3D,U+7F85,U+7F8E,U+7FA9,U+7FB9,U+8001,U+8056,U+808C,U+809A,U+80D6,U+80E1,U+8106,U+8150,U+8173,U+8178,U+81EA,U+81ED,U+8205,U+8208,U+8272,U+82B1,U+82F1,U+8336,U+8349,U+838A,U+83AB,U+83DC,U+83EF,U+840A,U+842C,U+8449,U+849C,U+8525,U+852C,U+856F,U+85A6,U+85A9,U+85B0,U+865F,U+86B5,U+86CB,U+8700,U+871C,U+8766,U+87A2,U+8857,U+8944,U+898B,U+89C0,U+8A00,U+8A02,U+8A18,U+8A31,U+8A73,U+8A79,U+8ACB,U+8B9A,U+8C46,U+8C50,U+8C5A,U+8C61,U+8C6A,U+8C6C,U+8C9D,U+8CBC,U+8CC0,U+8CE2,U+8CE3,U+8CEA,U+8D77,U+8D8A,U+8DB3,U+8DE1,U+8DEF,U+8ECA,U+8FA3,U+8FB0,U+901A,U+9031,U+9032,U+9038,U+9053,U+9054,U+908A,U+90A3,U+912D,U+9130,U+9165,U+9175,U+9178,U+9189,U+91D1,U+91DC,U+91E3,U+9285,U+9322,U+9435,U+9577,U+9580,U+9592,U+963F,U+9673,U+967D,U+96C0,U+96C6,U+96DE,U+96EA,U+96F7,U+96FB,U+971E,U+9738,U+9752,U+978D,U+97D3,U+97F3,U+982D,U+98A8,U+98FD,U+9903,U+9905,U+9928,U+9957,U+9999,U+99B3,U+9AA8,U+9AD4,U+9AD8,U+9B3C,U+9B54,U+9B5A,U+9BAE,U+9D1B,U+9D26,U+9D28,U+9E79,U+9E7D,U+9EA5,U+9EBB,U+9EC3,U+9ED8,U+9F0E,U+9F3B,U+9F8D,U+FF0E,U+FF1A,U+FF5C}
+
+.slipbar{display:flex;gap:8px;align-items:center;justify-content:flex-end;max-width:460px;margin:0 auto 10px}
 .slipbar button{min-width:44px;min-height:44px;background:none;border:1px solid var(--line);border-radius:4px;color:var(--ink);font:inherit;cursor:pointer}
 .slipbar output{min-width:3.4em;text-align:center;color:var(--mute);font-size:.85rem}
 #slipTurn{margin-inline-start:auto;order:-1;margin-inline:0 auto;padding:0 16px}
-.slipview{max-width:440px;margin:0 auto;overflow:auto;perspective:1400px;touch-action:pan-x pan-y;padding:4px 2px 14px}
+.slipview{max-width:460px;margin:0 auto;overflow:auto;perspective:1400px;touch-action:pan-x pan-y;padding:4px 2px 14px}
 .slip{display:grid;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.1,.2,1)}
 .slip.turned{transform:rotateY(180deg)}
-.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#efe0a6;color:#221c12;padding:18px 18px 20px;box-shadow:0 1px 2px rgba(0,0,0,.18),0 8px 18px -12px rgba(0,0,0,.35);font-family:"DFKai-SB","BiauKai","Kaiti TC","Noto Serif TC",serif}
+.face{--kai:"TW-Kai Slip","DFKai-SB","BiauKaiTC","BiauKai","Kaiti TC",serif;--hei:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#ecdc9c;color:#1f1b14;padding:20px 16px 22px;box-shadow:0 1px 2px rgba(0,0,0,.18),0 8px 18px -12px rgba(0,0,0,.35);font-family:var(--kai);font-size:1.3rem;-webkit-text-stroke:.35px currentColor}
 .face.back{transform:rotateY(180deg)}
-.face h3{margin:4px 0 10px;font:inherit;font-size:1.45rem;font-weight:700;text-align:center;color:inherit;letter-spacing:.08em}
-.shead{text-align:right;font-size:.95rem}.shead u{padding:0 10px;text-underline-offset:4px}
-.face table{width:100%;border-collapse:collapse;border:1.5px solid #221c12}
-.face th,.face td{border:1px solid #221c12;height:44px;padding:0 10px;font-weight:400;font-size:1.08rem}
-.face thead th{height:32px;font-size:.9rem;text-align:center}
-.face tbody th{text-align:left;letter-spacing:.12em}
-.face td{width:52px;text-align:center;padding:0}
+.face h3{margin:6px 0 10px;font:700 clamp(1.8rem,9.2vw,2.3rem)/1.25 var(--hei);color:inherit;letter-spacing:.02em;text-align:start}
+.shead{display:flex;align-items:flex-end;gap:6px;font-family:var(--hei);font-size:1.15rem;-webkit-text-stroke:0}.shead u{flex:0 1 150px;text-decoration:none;border-bottom:1px solid #1f1b14;text-align:center;color:#27408b;font:italic 1.35rem/1.2 "Bradley Hand","Segoe Print","Noteworthy",cursive;transform:rotate(-2deg);transform-origin:left bottom}
+.face table{width:100%;border-collapse:collapse;border:2px solid #1f1b14}
+.face th,.face td{border:1.3px solid #1f1b14;height:54px;padding:0 6px;font-weight:400}
+.face thead th{height:42px;white-space:nowrap;font:400 1.2rem/1 var(--hei);text-align:center;-webkit-text-stroke:0}
+.face tbody th{font-size:1.8rem;line-height:1.15;text-align:center;-webkit-text-stroke:.6px currentColor}
+.inm{display:block;width:min(5.2em,100%);margin:0 auto;text-align:justify;text-align-last:justify}
+html[lang=en] .inm{text-align:center;text-align-last:center}
+.face td{width:62px;text-align:center;padding:0}
+.face td.num{font:400 1.5rem/1 "Noto Serif TC","PMingLiU",serif;letter-spacing:.1em;-webkit-text-stroke:0}
 .face [data-row]{cursor:pointer}
-.tick{display:block;width:100%;height:44px;background:none;border:0;cursor:pointer;color:#b0231c;font:700 1.9rem/1 inherit}
+.tick{display:block;width:100%;height:52px;background:none;border:0;cursor:pointer;color:#27408b;font:700 2.3rem/1 var(--kai)}
 .tick[aria-checked=true]::after{content:"✓";display:inline-block;transform:rotate(-8deg) scale(1.15)}
-.slab{margin:12px 0 6px;font-size:.95rem}
-.smeals{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.smeals button{flex:1;min-width:58px;min-height:44px;background:none;border:1px solid #221c12;color:inherit;font:inherit;cursor:pointer}
-.smeals button[aria-pressed=true]{background:#221c12;color:#efe0a6}
-.ssend{display:block;width:100%;min-height:50px;margin-top:14px;background:#b0231c;border:0;color:#fff8e6;font:inherit;font-size:1.15rem;letter-spacing:.2em;cursor:pointer}
-.sback{display:block;width:100%;min-height:44px;margin-top:8px;background:none;border:1px solid #221c12;color:inherit;font:inherit;cursor:pointer}
-.snote{text-align:center;font-size:.9rem;margin:8px 0 0}
-.face ol{list-style:none;margin:0;padding:0;border-top:1.5px solid #221c12}
-.face ol li{border-bottom:1px solid #221c12}
-.face ol button{display:block;width:100%;text-align:left;background:none;border:0;padding:14px 4px;color:inherit;font:inherit;cursor:pointer}
-.face ol b{display:block;font-size:1.2rem}.face ol span,.face ol small{display:block;font-size:.9rem;margin-top:2px}
+.slab{margin:16px 0 8px;font-size:1.35rem}
+.smeals{display:flex;border:2px solid #1f1b14;margin-bottom:16px}
+.smeals button{flex:1;min-width:0;min-height:52px;padding:0 2px;background:none;border:0;border-inline-start:1.3px solid #1f1b14;color:inherit;font:inherit;font-size:1.3rem;-webkit-text-stroke:inherit;cursor:pointer}.smeals button:first-child{border:0}
+.smeals button[aria-pressed=true]{background:#1f1b14;color:#ecdc9c}
+.slip .ssend{display:block;width:100%;min-height:58px;margin-top:16px;background:#b0231c;border:0;color:#fff8e6;font:700 1.4rem/1 var(--hei);letter-spacing:.2em;-webkit-text-stroke:0;cursor:pointer}
+.slip .sback{display:block;width:100%;min-height:50px;margin-top:10px;background:none;border:1.3px solid #1f1b14;color:inherit;font:400 1.2rem/1 var(--hei);-webkit-text-stroke:0;cursor:pointer}
+.snote{text-align:center;font-size:1.15rem;margin:10px 0 0;color:inherit}
+.face ol{list-style:none;margin:0;padding:0;border:2px solid #1f1b14}
+.face ol li + li{border-top:1.3px solid #1f1b14}
+.face ol button{display:block;width:100%;text-align:start;background:none;border:0;padding:14px 12px;color:inherit;font:inherit;-webkit-text-stroke:inherit;cursor:pointer}
+.face ol b{display:block;font-size:1.75rem;-webkit-text-stroke:.6px currentColor;font-weight:400;line-height:1.3}.face ol span,.face ol small{display:block;font-size:1.15rem;line-height:1.5;margin-top:2px}
+.face ol small{font-family:var(--hei);font-size:1rem;-webkit-text-stroke:0}
 .face :focus-visible{outline:2px solid #b0231c;outline-offset:-2px}
+@media(max-width:359px){.face{padding-inline:12px}.face tbody th{font-size:1.45rem}.face td{width:54px}.face thead th{font-size:1.05rem;padding:0 2px}.smeals button{font-size:1.1rem}}
 .allcu{margin-top:18px;border-top:1px solid var(--line)}.allcu summary{min-height:48px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--mute)}
 @media(prefers-reduced-motion:reduce){.slip{transition:none}}
 /* ===== 現在出門 ===== */
+.geoask{border:1px solid var(--ink);padding:18px;margin:0 0 18px}#outBox .geoask h3{margin:0 0 6px;font-size:1.15rem}.geoask p{margin:0;font-size:.95rem}.geoask ul{margin:6px 0 10px;padding-inline-start:1.2em;font-size:.95rem;line-height:1.8}
+.geobtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.geobtns .btn{flex:1 1 200px;justify-content:center}
+.geook{margin:0 0 16px}.geomsg{margin:0}.geomsg:focus{outline:none}.geomsg:empty{display:none}
 .outsect .wrap{max-width:760px}
 .warm{margin:0 0 14px;font-size:1.05rem}
 .wx{display:flex;align-items:center;gap:14px;margin:0 0 18px}.wx b{font-size:2.3rem;font-weight:400;line-height:1}.wx small{display:block;color:var(--mute);font-size:.82rem;margin-top:2px}.wx a{color:inherit}
@@ -1680,7 +1692,7 @@ a,button,summary,label,select{-webkit-tap-highlight-color:transparent;touch-acti
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
 <script>
 {
-const VERSION = "1.19.0";
+const VERSION = "1.20.0";
 const CFG = Object.assign({googleMapsApiKey:"", livePlaces:false, githubRepo:"", feedbackFormUrl:"", reportFormUrl:"", reportFormNameField:"", photoFormUrl:"", tileUrl:"", tileUrlDark:"", tileCredit:"", siteUrl:"", cny:{from:"2027-02-05", to:"2027-02-10", showFrom:"2027-01-10", showTo:"2027-02-14"}}, window.LUZHOU_CONFIG || {});
 const CENTER = [25.0866, 121.4737];
 const BOX = {s:25.064, n:25.108, w:121.443, e:121.494};
@@ -1755,8 +1767,8 @@ saved:n=>`已存到你的地圖，放在「${n}」`,sendRepo:"開啟 GitHub 送�
 meTitle:"我的",meSub:"顯示設定、資料備份、使用說明與回饋都在這裡",dataTitle:"我的資料",dataSub:"收藏和你新增的店只存在這個瀏覽器，不會上傳，換裝置前可以先匯出",dataStat:(f,m)=>`收藏 ${f} 間 · 我新增的 ${m} 間`,
 export:"複製備份資料",import:"貼上備份還原",clear:"清除我的資料",importLabel:"把備份資料貼在這裡",importGo:"還原",expDone:"備份資料已複製，可以貼到記事本保存",impDone:"已還原",impBad:"這段文字看起來不是蘆洲食光的備份資料",
 clrTitle:"清除我的資料",clrText:"收藏、你新增的店和顯示設定都會從這個瀏覽器刪除，刪除後無法復原",clrGo:"清除收藏與新增的店",clrDone:"已清除",
-helpTitle:"使用說明",h1q:"怎麼找現在有開的店",h1a:"打開找店頁，按上方的「營業中」，清單只會留下這個時間有開的店，營業時間尚未確認的店不會被算進去",h2q:"時間轉盤怎麼用",h2a:"在探索頁拖動時間尺上的圓點，或用方向鍵每次調整 15 分鐘，下方可以換星期，「現在」會回到目前時間；營業時間資料還不多的時候，時間尺會先收起來",h3q:"距離怎麼算",h3a:"按「我的位置」並同意定位後，會顯示你和店家的直線距離，不是步行或開車距離，位置只用在這個畫面，不會儲存或上傳",h4q:"為什麼有些店沒有營業時間",h4a:"店家資料還在確認中，沒有把握的資訊會標示「尚未確認」，出發前可以按 Google 地圖看看最新狀況",h5q:"素食標籤可以信嗎",h5a:"素食標籤來自收藏清單，飲食戒律與過敏原都沒有查證，請直接向店家確認",
-fbTitle:"一起讓這裡變得更好",fbSub:"有哪裡用起來不太順手，或發現店家資料有誤，歡迎告訴我",fbGo:"開啟回饋表單",fbSoon:"回饋表單準備中，上線後會出現在這裡",privacy:"隱私：這個網站沒有帳號，也不追蹤你，收藏、位置和筆記都只在你的裝置上",version:"版本",
+helpTitle:"使用說明",h1q:"怎麼找現在有開的店",h1a:"打開找店頁，按上方的「營業中」，清單只會留下這個時間有開的店，營業時間尚未確認的店不會被算進去",h2q:"時間轉盤怎麼用",h2a:"在探索頁拖動時間尺上的圓點，或用方向鍵每次調整 15 分鐘，下方可以換星期，「現在」會回到目前時間；營業時間資料還不多的時候，時間尺會先收起來",h3q:"距離怎麼算",h3a:"按「我的位置」並同意定位後，會顯示你和店家的直線距離，不是步行或開車距離，距離只在你的裝置上算，位置不會儲存",h4q:"為什麼有些店沒有營業時間",h4a:"店家資料還在確認中，沒有把握的資訊會標示「尚未確認」，出發前可以按 Google 地圖看看最新狀況",h5q:"素食標籤可以信嗎",h5a:"素食標籤來自收藏清單，飲食戒律與過敏原都沒有查證，請直接向店家確認",
+fbTitle:"一起讓這裡變得更好",fbSub:"有哪裡用起來不太順手，或發現店家資料有誤，歡迎告訴我",fbGo:"開啟回饋表單",fbSoon:"回饋表單準備中，上線後會出現在這裡",privacy:"隱私：這個網站沒有帳號，也不追蹤你，收藏和筆記都只在你的裝置上，位置要你同意才會用，查天氣時只給天氣服務約 1 公里範圍的大概位置，不會儲存",version:"版本",
 fsLabel:"文字大小",fsPreview:"今天想吃一碗熱呼呼的麵",lookLabel:"顏色模式",looks:{auto:"自動",light:"淺色",dark:"深色",warm:"暖色"},
 footBig:"吃飽了嗎",aboutText:"目前的店家，都是大家之前在 Google 地圖上一起收藏的蘆洲清單，慢慢整理成這張地圖，營業時間以公開資料為準，出發前記得再確認一下",
 days:["週日","週一","週二","週三","週四","週五","週六"]},
@@ -1791,8 +1803,8 @@ saved:n=>`Saved to your map under ${n}`,sendRepo:"Open GitHub to recommend",send
 meTitle:"Me",meSub:"Display, backups, help and feedback",dataTitle:"My data",dataSub:"Saved places and places you added stay in this browser and are never uploaded, export them before switching devices",dataStat:(f,m)=>`${f} saved · ${m} added`,
 export:"Copy backup",import:"Restore from backup",clear:"Clear my data",importLabel:"Paste your backup here",importGo:"Restore",expDone:"Backup copied, paste it somewhere safe",impDone:"Restored",impBad:"That does not look like a Luzhou Eats backup",
 clrTitle:"Clear my data",clrText:"Saved places, places you added and display settings will be removed from this browser, this cannot be undone",clrGo:"Clear saved and added places",clrDone:"Cleared",
-helpTitle:"Help",h1q:"How do I find places open now",h1a:"On the map, tap Open, only places open at that time stay, places with unconfirmed hours are left out",h2q:"How does the time dial work",h2a:"On Explore, drag the dot or use the arrow keys in 15-minute steps, change the day below, Now goes back to the current time, the ruler stays hidden while few places have hours",h3q:"How is distance worked out",h3a:"Tap My location and allow it, we show straight-line distance, not walking or driving, your location stays on this screen only",h4q:"Why do some places have no hours",h4a:"Details are still being checked, anything uncertain says Not confirmed yet, check Google Maps before you go",h5q:"Can I trust the vegetarian tag",h5a:"It comes from a saved list, dietary rules and allergens are not verified, please ask the shop",
-fbTitle:"Help make this better",fbSub:"If something feels awkward or a place's details are wrong, let me know",fbGo:"Open the feedback form",fbSoon:"The feedback form is on its way and will appear here",privacy:"Privacy: no accounts and no tracking, saved places, location and notes stay on your device",version:"Version",
+helpTitle:"Help",h1q:"How do I find places open now",h1a:"On the map, tap Open, only places open at that time stay, places with unconfirmed hours are left out",h2q:"How does the time dial work",h2a:"On Explore, drag the dot or use the arrow keys in 15-minute steps, change the day below, Now goes back to the current time, the ruler stays hidden while few places have hours",h3q:"How is distance worked out",h3a:"Tap My location and allow it, we show straight-line distance, not walking or driving, it is worked out on your device and never saved",h4q:"Why do some places have no hours",h4a:"Details are still being checked, anything uncertain says Not confirmed yet, check Google Maps before you go",h5q:"Can I trust the vegetarian tag",h5a:"It comes from a saved list, dietary rules and allergens are not verified, please ask the shop",
+fbTitle:"Help make this better",fbSub:"If something feels awkward or a place's details are wrong, let me know",fbGo:"Open the feedback form",fbSoon:"The feedback form is on its way and will appear here",privacy:"Privacy: no accounts and no tracking, your saved places and notes stay on this device, your location is used only if you agree, only a rough position (about 1 km) goes to the weather service, and it is never saved",version:"Version",
 fsLabel:"Text size",fsPreview:"A warm bowl of noodles sounds good today",lookLabel:"Colour mode",looks:{auto:"Auto",light:"Light",dark:"Dark",warm:"Warm"},
 footBig:"Full yet?",aboutText:"Every place here comes from Luzhou lists people saved together on Google Maps, slowly turned into this map, hours follow public sources, so check before you go",
 days:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]}
@@ -2325,8 +2337,9 @@ async function makeCard(s){
 /* 幫我選一間：只從營業中且未歇業的店挑，避開最近選過的 */
 let recent = [];
 /* 現在出門：天氣、附近、怎麼去
-   天氣只用蘆洲站的固定座標查，不會送出使用者的位置；定位只在這台裝置上計算，不儲存 */
-const OUT = {wx:null, me:null, locMsg:"", mode:store.get("lz.go.v1", "walking")};
+   位置一定先問過才用：沒同意就用蘆洲的固定座標查天氣
+   同意後只把四捨五入到約 1 公里的位置給 Open-Meteo 查天氣，距離只在裝置上算；座標不儲存，只記住選擇 */
+const OUT = {wx:null, me:null, busy:false, locMsg:"", geo:store.get("lz.geo.v1", ""), mode:store.get("lz.go.v1", "walking")};
 const GOM = [["walking","走路","Walk"],["bicycling","單車","Bike"],["transit","大眾運輸","Transit"],["driving","開車","Drive"]];
 if (!GOM.some(g => g[0] === OUT.mode)) OUT.mode = "walking";
 const zhUI = () => S.lang === "zh";
@@ -2357,42 +2370,80 @@ function warmLine(){
 function renderOut(){
   const z = zhUI(), w = OUT.wx, now = new Date(), d = now.getDay(), m = now.getHours() * 60 + now.getMinutes(), k = dkey(now);
   const op = all().filter(s => !offOn(s, k)).map(s => ({s, st:status(s, d, m)})).filter(x => x.st.k === "open");
-  const wx = w ? `<p class="wx"><b>${w.t}°</b><span>${z ? "蘆洲" : "Luzhou"} ${esc(wxName(w.code))}${w.soon >= 30 && !wxWet(w) ? (z ? `，三小時內降雨機率 ${w.soon}%` : `, ${w.soon}% chance of rain within 3 hours`) : ""}<small>${z ? "體感" : "Feels like"} ${w.feel}°・<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> ${esc(w.at)}</small></span></p>` : "";
+  const wx = w ? `<p class="wx"><b>${w.t}°</b><span>${w.here ? (z ? "你附近" : "Near you") : (z ? "蘆洲" : "Luzhou")} ${esc(wxName(w.code))}${w.soon >= 30 && !wxWet(w) ? (z ? `，三小時內降雨機率 ${w.soon}%` : `, ${w.soon}% chance of rain within 3 hours`) : ""}<small>${z ? "體感" : "Feels like"} ${w.feel}°・<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> ${esc(w.at)}</small></span></p>` : "";
   $("outBox").innerHTML = `<h2>${z ? "現在出門吃" : "Heading out now"}</h2><p class="warm">${esc(warmLine())}</p>${wx}
-    <div class="outacts"><a class="btn" href="${NEARBY}" target="_blank" rel="noopener">${z ? "看我附近有開的店" : "Open places near me"}</a><button type="button" class="btn ghost" id="outLoc">${z ? "我離蘆洲多遠" : "How far am I"}</button></div>
-    <p class="outnote" id="outMsg" aria-live="polite">${esc(OUT.locMsg || (z ? "附近的店由 Google 地圖用你手機的定位去找，本站不會拿到你的位置" : "Google Maps finds nearby places with your phone location, this site never receives it"))}</p>
+    ${geoCard()}
+    <div class="outacts"><a class="btn" href="${NEARBY}" target="_blank" rel="noopener">${z ? "看我附近有開的店" : "Open places near me"}</a></div>
+    <p class="outnote">${z ? "這顆按鈕會打開 Google 地圖，由它用你手機的定位找店" : "This opens Google Maps, which uses your phone location to search"}</p>
     <h3>${z ? "這份名單裡，現在確認有開的" : "On our list and confirmed open"} <small>${op.length}</small></h3>
-    ${op.length ? gomBtns() + `<ul class="outlist">${op.slice(0, 8).map(({s, st}) => `<li><button type="button" data-open="${esc(s.id)}"><b>${esc(nameOf(s))}</b><span>${esc(cuNames(s))}・${esc(L_("untilT")(fmt(st.until)))}</span></button><a href="${esc(goBy(s))}" target="_blank" rel="noopener" data-going>${z ? "怎麼去" : "Go"}</a></li>`).join("")}</ul>` : `<p class="outnote">${z ? "名單裡目前沒有確認營業中的店，其他店的時間還在查，可以先看附近的" : "Nothing on our list is confirmed open now, try the nearby search"}</p>`}`;
+    ${op.length ? gomBtns() + `<ul class="outlist">${op.slice(0, 8).map(({s, st}) => `<li><button type="button" data-open="${esc(s.id)}"><b>${esc(nameOf(s))}</b><span>${esc(cuNames(s))}・${esc(L_("untilT")(fmt(st.until)))}${kmTo(s) === null ? "" : "・" + esc(farTxt(kmTo(s)))}</span></button><a href="${esc(goBy(s))}" target="_blank" rel="noopener" data-going>${z ? "怎麼去" : "Go"}</a></li>`).join("")}</ul>` : `<p class="outnote">${z ? "名單裡目前沒有確認營業中的店，其他店的時間還在查，可以先看附近的" : "Nothing on our list is confirmed open now, try the nearby search"}</p>`}`;
 }
 $("outBox").addEventListener("click", e => {
   const g = e.target.closest("[data-gom]");
   if (g){ OUT.mode = g.dataset.gom; store.set("lz.go.v1", OUT.mode); renderOut(); $("outBox").querySelector(`[data-gom="${OUT.mode}"]`)?.focus({preventScroll:true}); return; }
-  if (e.target.closest("#outLoc")) outLocate();
+  const c = e.target.closest("[data-geo]"); if (c) geoAct(c.dataset.geo);
 });
-function outLocate(){
-  const say = t => { OUT.locMsg = t; $("outMsg").textContent = t; }, z = zhUI();
-  if (!navigator.geolocation) return say(L_("locUnavail"));
-  say(z ? "定位中" : "Locating");
-  navigator.geolocation.getCurrentPosition(p => {
-    const r = x => x * Math.PI / 180, la = p.coords.latitude, ln = p.coords.longitude;
-    const near = STATIONS.map(s => { const h = Math.sin(r(s.lat - la) / 2) ** 2 + Math.cos(r(la)) * Math.cos(r(s.lat)) * Math.sin(r(s.lng - ln) / 2) ** 2; return {s, km:12742 * Math.asin(Math.sqrt(h))}; }).sort((a, b) => a.km - b.km)[0];
-    const far = near.km < 1 ? Math.max(50, Math.round(near.km * 20) * 50) + (z ? " 公尺" : " m") : near.km.toFixed(1) + (z ? " 公里" : " km");
-    say(near.km <= 3 ? (z ? `離你最近的是捷運${near.s.zh}，直線約 ${far}` : `Nearest MRT is ${near.s.en}, about ${far} in a straight line`) : (z ? `你離蘆洲有一段路，到捷運${near.s.zh}直線約 ${far}` : `You are about ${far} from ${near.s.en} MRT in a straight line`));
-  }, err => say(err && err.code === 1 ? L_("locDenied") : L_("locUnavail")), {enableHighAccuracy:true, timeout:10000, maximumAge:60000});
+/* 位置：同意卡、取得、收回 */
+function kmBetween(a, b){ const r = x => x * Math.PI / 180, q = Math.sin(r(b.lat - a.lat) / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(r(b.lng - a.lng) / 2) ** 2; return 12742 * Math.asin(Math.sqrt(q)); }
+const kmTo = s => OUT.me && typeof s.lat === "number" ? kmBetween(OUT.me, s) : null;
+const farTxt = km => { const z = zhUI(); return (z ? "直線約 " : "about ") + (km < 1 ? Math.max(50, Math.round(km * 20) * 50) + (z ? " 公尺" : " m") : km.toFixed(1) + (z ? " 公里" : " km")) + (z ? "" : " in a straight line"); };
+/* 走路時間是估的：直線距離乘 1.3 當作實際路程，每分鐘走 75 公尺 */
+const footMin = km => Math.max(1, Math.round(km * 1300 / 75));
+function geoMsg(){
+  const z = zhUI(); if (!OUT.me) return "";
+  const near = STATIONS.map(s => ({s, km:kmBetween(OUT.me, s)})).sort((a, b) => a.km - b.km)[0];
+  if (near.km > 3) return z ? `你離蘆洲有一段路，到捷運${near.s.zh}${farTxt(near.km)}` : `Luzhou is a trip away, ${near.s.en} MRT is ${farTxt(near.km)}`;
+  return z ? `離你最近的是捷運${near.s.zh}，${farTxt(near.km)}，走路估計 ${footMin(near.km)} 分鐘` : `Nearest MRT is ${near.s.en}, ${farTxt(near.km)}, roughly ${footMin(near.km)} min on foot`;
 }
+function geoCard(){
+  const z = zhUI(), b = (k, t, c) => `<button type="button" class="${c}" data-geo="${k}">${t}</button>`;
+  const msg = `<p class="geomsg" id="outMsg" role="status" tabindex="-1">${esc(OUT.busy ? (z ? "正在找你的位置" : "Finding your location") : OUT.locMsg || geoMsg())}</p>`;
+  if (OUT.me) return `<div class="geook">${msg}${b("stop", z ? "不用了，收回位置" : "Stop using my location", "linkbtn")}</div>`;
+  if (OUT.busy) return `<div class="geook">${msg}</div>`;
+  if (OUT.geo === "no" || OUT.locMsg) return `<div class="geook">${msg}${b("ask", z ? "使用我的位置" : "Use my location", "linkbtn")}</div>`;
+  return `<section class="geoask" aria-labelledby="geoT"><h3 id="geoT">${z ? "可以借用你的位置嗎" : "May we use your location"}</h3>
+    <p>${z ? "同意的話，會用來做兩件事" : "If you agree, it is used for two things"}</p>
+    <ul><li>${z ? "看你那邊的天氣，只會把大概的位置（約 1 公里範圍）給天氣服務 Open-Meteo" : "Weather where you are, only a rough position (about 1 km) goes to Open-Meteo"}</li><li>${z ? "估算你到蘆洲有多遠，只在你的裝置上算" : "How far you are from Luzhou, worked out on your device only"}</li></ul>
+    <p>${z ? "我們不會存下你的位置，隨時可以收回，不同意也能正常使用" : "Your location is never saved, you can stop any time, and the site works without it"}</p>
+    <div class="geobtns">${b("once", z ? "同意，只有這次" : "Yes, just this time", "btn pri")}${b("always", z ? "同意，下次不用再問" : "Yes, and remember", "btn")}${b("no", z ? "不同意" : "No thanks", "btn")}</div></section>`;
+}
+function geoAct(k){
+  if (k === "ask"){ OUT.geo = ""; OUT.locMsg = ""; store.set("lz.geo.v1", ""); renderOut(); $("outBox").querySelector("[data-geo]")?.focus({preventScroll:true}); return; }
+  if (k === "no" || k === "stop"){
+    const had = !!OUT.me; OUT.me = null; OUT.geo = "no"; store.set("lz.geo.v1", "no"); OUT.locMsg = zhUI() ? (had ? "已收回，不再使用你的位置" : "好，沒關係，天氣就看蘆洲的") : (had ? "Stopped, your location is no longer used" : "No problem, showing Luzhou weather");
+    if (OUT.wx && OUT.wx.here) OUT.wx = null; try { sessionStorage.removeItem("lz.wx.here"); } catch {}
+    renderOut(); loadWx(); $("outMsg")?.focus({preventScroll:true}); return;
+  }
+  OUT.geo = k; store.set("lz.geo.v1", k === "always" ? "always" : ""); geoGet(true);
+}
+let geoRun = 0;
+function geoGet(focus){
+  const run = ++geoRun, fail = t => { if (run !== geoRun) return; OUT.busy = false; OUT.me = null; OUT.locMsg = t; renderOut(); if (focus) $("outMsg")?.focus({preventScroll:true}); };
+  if (!navigator.geolocation) return fail(L_("locUnavail"));
+  OUT.busy = true; OUT.locMsg = ""; renderOut();
+  navigator.geolocation.getCurrentPosition(p => {
+    if (run !== geoRun || OUT.geo === "no") return;
+    OUT.busy = false; OUT.me = {lat:p.coords.latitude, lng:p.coords.longitude}; renderOut(); if (focus) $("outMsg")?.focus({preventScroll:true}); loadWx();
+  }, err => fail(err && err.code === 1 ? (zhUI() ? "瀏覽器目前不允許定位，要用的話，到瀏覽器設定打開這個網站的定位權限" : "Your browser is blocking location, you can allow it in the site settings") : L_("locUnavail")), {enableHighAccuracy:false, timeout:10000, maximumAge:300000});
+}
+/* 之前選過「下次不用再問」，而且瀏覽器權限還在，才自動取得 */
+if (OUT.geo === "always") setTimeout(async () => { try { const q = await navigator.permissions.query({name:"geolocation"}); if (q.state === "granted") geoGet(false); else { OUT.geo = ""; renderOut(); } } catch { OUT.geo = ""; renderOut(); } }, 400);
 async function loadWx(){
   if (CFG.weather === false) return;
+  const here = !!OUT.me, key = here ? "lz.wx.here" : "lz.wx", la = here ? OUT.me.lat.toFixed(2) : "25.09", ln = here ? OUT.me.lng.toFixed(2) : "121.46";
   try {
-    let j = null; try { const c = JSON.parse(sessionStorage.getItem("lz.wx") || "null"); if (c && Date.now() - c.ts < 18e5) j = c; } catch {}
+    let j = null; try { const c = JSON.parse(sessionStorage.getItem(key) || "null"); if (c && Date.now() - c.ts < 18e5) j = c; } catch {}
     if (!j){
       const ac = new AbortController(), t = setTimeout(() => ac.abort(), 8000);
-      const r = await fetch("https://api.open-meteo.com/v1/forecast?latitude=25.09&longitude=121.46&current=temperature_2m,apparent_temperature,weather_code&hourly=precipitation_probability&forecast_hours=3&timezone=Asia%2FTaipei", {signal:ac.signal, credentials:"omit", referrerPolicy:"no-referrer"}); clearTimeout(t);
+      const r = await fetch("https://api.open-meteo.com/v1/forecast?latitude=" + la + "&longitude=" + ln + "&current=temperature_2m,apparent_temperature,weather_code&hourly=precipitation_probability&forecast_hours=3&timezone=Asia%2FTaipei", {signal:ac.signal, credentials:"omit", referrerPolicy:"no-referrer"}); clearTimeout(t);
       if (!r.ok) return; const x = await r.json(), c = x.current;
       if (!c || ![c.temperature_2m, c.apparent_temperature, c.weather_code].every(Number.isFinite)) return;
-      j = {ts:Date.now(), t:Math.round(c.temperature_2m), feel:Math.round(c.apparent_temperature), code:c.weather_code, at:String(c.time || "").slice(11, 16), soon:Math.max(0, ...((x.hourly || {}).precipitation_probability || []).filter(Number.isFinite))};
-      try { sessionStorage.setItem("lz.wx", JSON.stringify(j)); } catch {}
+      j = {ts:Date.now(), here, t:Math.round(c.temperature_2m), feel:Math.round(c.apparent_temperature), code:c.weather_code, at:String(c.time || "").slice(11, 16), soon:Math.max(0, ...((x.hourly || {}).precipitation_probability || []).filter(Number.isFinite))};
+      if (here !== !!OUT.me) return;
+      try { sessionStorage.setItem(key, JSON.stringify(j)); } catch {}
     }
-    OUT.wx = j; renderOut();
+    if (here !== !!OUT.me) return;
+    const f = document.activeElement?.id === "outMsg"; OUT.wx = j; renderOut(); if (f) $("outMsg")?.focus({preventScroll:true});
   } catch {}
 }
 setTimeout(loadWx, 600);
@@ -2422,8 +2473,8 @@ const SL = () => S.lang === "zh"
 function renderSlip(){
   const t = SL(), count = {}; all().forEach(s => { if (!closedStatus(s)) cuOf(s).forEach(c => count[c] = (count[c] || 0) + 1); });
   const now = new Date(), box = (k, v, on, label) => `<button type="button" class="tick" role="checkbox" aria-checked="${on}" data-${k}="${v}" aria-label="${esc(label)}"></button>`;
-  $("slipFront").innerHTML = `<div class="shead"><span>${t.date} <u>${now.getMonth()+1}/${now.getDate()}</u></span></div><h3>${t.name}</h3>
-    <table><thead><tr><th>${t.item}</th><th>${t.n}</th><th>${t.want}</th></tr></thead><tbody>${CUISINES.filter(c => count[c.id]).map(c => `<tr data-row><th scope="row">${esc(c[S.lang])}</th><td>${count[c.id]}</td><td>${box("scu", c.id, SLIP.cu.has(c.id), c[S.lang])}</td></tr>`).join("")}</tbody></table>
+  $("slipFront").innerHTML = `<div class="shead"><span>${t.date}</span><u>${now.getMonth()+1}/${now.getDate()}</u></div><h3>${t.name}</h3>
+    <table><thead><tr><th>${t.item}</th><th>${t.n}</th><th>${t.want}</th></tr></thead><tbody>${CUISINES.filter(c => count[c.id]).map(c => `<tr data-row><th scope="row"><span class="inm">${esc(c[S.lang])}</span></th><td class="num">${count[c.id]}</td><td>${box("scu", c.id, SLIP.cu.has(c.id), c[S.lang])}</td></tr>`).join("")}</tbody></table>
     <p class="slab">${t.meal}</p><div class="smeals">${[null].concat(WMEALS).map(m => `<button type="button" aria-pressed="${SLIP.meal === m}" data-sm="${m || ""}">${m ? esc(L_({breakfast:"wBreakfast", lunch:"wLunch", dinner:"wDinner", latenight:"wLate"}[m])) : t.any}</button>`).join("")}</div>
     <table><tbody><tr data-row><th scope="row">${t.fav}</th><td>${box("sopt", "fav", SLIP.fav, t.fav)}</td></tr><tr data-row><th scope="row">${t.fresh}</th><td>${box("sopt", "fresh", SLIP.fresh, t.fresh)}</td></tr></tbody></table>
     <button type="button" class="ssend" data-send>${t.send}</button><p class="snote">${t.note}</p>`;
@@ -3040,7 +3091,7 @@ $("pinBtn").onclick = () => {
 $("expBtn").onclick = async () => { const data = JSON.stringify({app:"luzhou-eats", v:1, fav:[...FAV], mine:MINE}); try { await navigator.clipboard.writeText(data); msg($("dataMsg"), "ok", L_("expDone")); } catch { $("impBox").hidden = false; $("impTxt").value = data; $("impTxt").select(); } };
 $("impBtn").onclick = () => { $("impBox").hidden = !$("impBox").hidden; if (!$("impBox").hidden) $("impTxt").focus(); };
 $("impGo").onclick = () => { try { const d = JSON.parse($("impTxt").value); if (d.app !== "luzhou-eats" || !Array.isArray(d.fav) || !Array.isArray(d.mine)) throw 0; d.fav.forEach(x => typeof x === "string" && FAV.add(x)); d.mine.forEach(m => { if (m && typeof m.name === "string" && !MINE.some(x => x.id === m.id)) MINE.push({id:String(m.id), name:String(m.name), address:String(m.address||""), cat:CU[m.cat] ? m.cat : "other", lat:typeof m.lat === "number" ? m.lat : null, lng:typeof m.lng === "number" ? m.lng : null, hours:m.hours && typeof m.hours === "object" ? m.hours : null, url:String(m.url||""), note:String(m.note||"")}); }); store.set("lz.fav.v1", [...FAV]); store.set("lz.mine.v1", MINE); refresh(); msg($("dataMsg"), "ok", L_("impDone")); $("impBox").hidden = true; } catch { msg($("dataMsg"), "bad", L_("impBad")); } };
-$("clrBtn").onclick = () => askConfirm(L_("clrTitle"), L_("clrText"), L_("clrGo"), () => { FAV.clear(); MINE = []; ["lz.fav.v1","lz.mine.v1","lz.ui.v3","lz.mapview"].forEach(store.del); refresh(); msg($("dataMsg"), "ok", L_("clrDone")); });
+$("clrBtn").onclick = () => askConfirm(L_("clrTitle"), L_("clrText"), L_("clrGo"), () => { FAV.clear(); MINE = []; ["lz.fav.v1","lz.mine.v1","lz.ui.v3","lz.mapview","lz.geo.v1","lz.go.v1","lz.seen.v1"].forEach(store.del); OUT.geo = ""; OUT.me = null; OUT.locMsg = ""; OUT.wx = null; try { sessionStorage.removeItem("lz.wx.here"); } catch {} loadWx(); refresh(); msg($("dataMsg"), "ok", L_("clrDone")); });
 addEventListener("online", () => $("offline").hidden = true);
 addEventListener("offline", () => $("offline").hidden = false);
 addEventListener("claude:export", e => e.detail.setRows("#list", rows.map(({s, st}) => ({店名:s.name, 口味:cuNames(s), 狀態:st.txt, 地址:s.address || "", 連結:mapsLink(s)}))));
