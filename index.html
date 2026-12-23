@@ -259,7 +259,7 @@ header .wrap{height:100%;display:flex;align-items:center;gap:18px}
       <button type="button" id="slipOut" aria-label="縮小">－</button><output id="slipPct">100%</output><button type="button" id="slipIn" aria-label="放大">＋</button>
       <button type="button" id="slipTurn">翻面</button>
     </div>
-    <div class="slipview" id="slipView"><div class="slip" id="slip">
+    <div class="slipview" id="slipView"><div class="slip flat" id="slip">
       <div class="face front" id="slipFront"></div>
       <div class="face back" id="slipBack" inert></div>
     </div></div>
@@ -1488,6 +1488,8 @@ input::placeholder{text-overflow:ellipsis}
 .slipview{max-width:460px;margin:0 auto;overflow:auto;perspective:1400px;touch-action:pan-x pan-y;padding:4px 2px 14px}
 .slip{display:grid;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.1,.2,1)}
 .slip.turned{transform:rotateY(180deg)}
+.slip.still{transition:none}
+.slip.flat{transform:none;transform-style:flat;transition:none}.slip.flat .face{transform:none;backface-visibility:visible;-webkit-backface-visibility:visible}.slip.flat:not(.turned) .back,.slip.flat.turned .front{visibility:hidden}.slipview:has(.flat){perspective:none}
 .face{--kai:"TW-Kai Slip","DFKai-SB","BiauKaiTC","BiauKai","Kaiti TC",serif;--hei:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#ecdc9c;color:#1f1b14;padding:20px 16px 22px;box-shadow:0 1px 2px rgba(0,0,0,.18),0 8px 18px -12px rgba(0,0,0,.35);font-family:var(--kai);font-size:1.3rem;-webkit-text-stroke:.35px currentColor}
 .face.back{transform:rotateY(180deg)}
 .face h3{margin:6px 0 10px;font:700 clamp(1.8rem,9.2vw,2.3rem)/1.25 var(--hei);color:inherit;letter-spacing:.02em;text-align:start}
@@ -1692,7 +1694,7 @@ a,button,summary,label,select{-webkit-tap-highlight-color:transparent;touch-acti
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
 <script>
 {
-const VERSION = "1.20.0";
+const VERSION = "1.20.1";
 const CFG = Object.assign({googleMapsApiKey:"", livePlaces:false, githubRepo:"", feedbackFormUrl:"", reportFormUrl:"", reportFormNameField:"", photoFormUrl:"", tileUrl:"", tileUrlDark:"", tileCredit:"", siteUrl:"", cny:{from:"2027-02-05", to:"2027-02-10", showFrom:"2027-01-10", showTo:"2027-02-14"}}, window.LUZHOU_CONFIG || {});
 const CENTER = [25.0866, 121.4737];
 const BOX = {s:25.064, n:25.108, w:121.443, e:121.494};
@@ -2487,14 +2489,20 @@ function renderSlipBack(){
     <button type="button" class="ssend" data-send>${t.again}</button><button type="button" class="sback" data-turn>${t.back}</button>`;
 }
 function slipDraw(){
+  SLIP.drawn = true;
   const d = new Date().getDay(), k = dkey(new Date()), m = SLIP.meal;
   let pool = all().filter(s => !closedStatus(s) && !closureOn(s, k) && (!SLIP.fav || FAV.has(s.id)) && (!SLIP.fresh || !ATE[s.id]) && (!SLIP.cu.size || cuOf(s).some(c => SLIP.cu.has(c))));
   if (m) pool = pool.filter(s => s.hours ? mealMatch(s, m, d) : (cuOf(s).some(c => WFIT[m].includes(c)) || (m === "latenight" && (s.meals || []).includes("latenight"))) && !(m !== "breakfast" && cuOf(s).every(c => c === "breakfast" || c === "sweets")));
   const last = SLIP.picks.map(s => s.id), fresh = pool.filter(s => !last.includes(s.id));
   SLIP.picks = wShuffle(fresh).concat(wShuffle(pool.filter(s => last.includes(s.id)))).slice(0, 3);
 }
+/* 翻的時候才用 3D，停下來換回平面，字才不會糊 */
+let slipFlat = 0;
 function slipFlip(back){
-  SLIP.back = back; $("slip").classList.toggle("turned", back); $("slipFront").inert = back; $("slipBack").inert = !back;
+  if (back && !SLIP.drawn && loadState === "ok"){ slipDraw(); renderSlipBack(); }
+  const el = $("slip"), ani = back !== SLIP.back && !calmUI(); SLIP.back = back; clearTimeout(slipFlat);
+  if (ani){ el.classList.add("still"); el.classList.remove("flat"); void el.offsetWidth; el.classList.remove("still"); slipFlat = setTimeout(() => el.classList.add("flat"), 640); }
+  el.classList.toggle("turned", back); $("slipFront").inert = back; $("slipBack").inert = !back;
 }
 function slipZoom(z){
   SLIP.z = Math.min(2.2, Math.max(1, z)); $("slip").style.zoom = SLIP.z; $("slipPct").textContent = Math.round(SLIP.z * 100) + "%";
