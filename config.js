@@ -34,6 +34,10 @@ window.LUZHOU_CONFIG = {
   tileUrlDark: "",
   tileCredit: "",
 
+  // 首頁天氣，資料來自 Open-Meteo（免金鑰，限非商業網站，網站放廣告或收費前要先關掉）
+  // 只查蘆洲的固定位置，不會送出使用者的定位，改成 false 就不顯示
+  weather: true,
+
   // 正式網址，用來產生「分享這間店」的連結
   siteUrl: "https://chennn231-code.github.io/luzhou-eats/"
 };

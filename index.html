@@ -242,6 +242,7 @@ header .wrap{height:100%;display:flex;align-items:center;gap:18px}
     </div>
   </div>
   <button type="button" class="cue" id="cue"><span data-i="cue">往下滑，看看今天有什麼口味</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="sect outsect" id="outSect"><div class="wrap" id="outBox"></div></div>
   <div class="scenes" id="scenes"><button type="button" class="pola" aria-pressed="false" data-pola="1"><span class="pin"><img src="images/scene/scene1.webp" alt="" width="520" height="530" decoding="async"><span class="pback" aria-hidden="true"></span></span></button><button type="button" class="pola" aria-pressed="false" data-pola="2"><span class="pin"><img src="images/scene/scene2.webp" alt="" width="520" height="527" decoding="async"><span class="pback" aria-hidden="true"></span></span></button><button type="button" class="pola" aria-pressed="false" data-pola="3"><span class="pin"><img src="images/scene/scene3.webp" alt="" width="520" height="531" decoding="async"><span class="pback" aria-hidden="true"></span></span></button></div>
   <div class="phinvite wrap" data-phinvite></div>
   <div class="sect rv" id="mealSect"><div class="wrap">
@@ -1509,6 +1510,18 @@ input::placeholder{text-overflow:ellipsis}
 .face :focus-visible{outline:2px solid #b0231c;outline-offset:-2px}
 .allcu{margin-top:18px;border-top:1px solid var(--line)}.allcu summary{min-height:48px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--mute)}
 @media(prefers-reduced-motion:reduce){.slip{transition:none}}
+/* ===== 現在出門 ===== */
+.outsect .wrap{max-width:760px}
+.warm{margin:0 0 14px;font-size:1.05rem}
+.wx{display:flex;align-items:center;gap:14px;margin:0 0 18px}.wx b{font-size:2.3rem;font-weight:400;line-height:1}.wx small{display:block;color:var(--mute);font-size:.82rem;margin-top:2px}.wx a{color:inherit}
+.outacts{display:flex;flex-wrap:wrap;gap:10px}.outacts .btn{flex:1 1 180px;justify-content:center;text-align:center}
+.outnote{color:var(--mute);font-size:.88rem;margin:10px 0 0}
+#outBox h3{margin:28px 0 10px;font-size:1.05rem}#outBox h3 small{color:var(--mute)}
+.gom{display:flex;border:1px solid var(--line)}.gom button{flex:1;min-height:44px;padding:0 4px;border:0;border-inline-start:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:.92rem;cursor:pointer}.gom button:first-child{border:0}@media(max-width:360px){.gom button{font-size:.8rem;white-space:nowrap}}.gom button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.outlist{list-style:none;margin:0;padding:0}.outlist li{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
+.outlist button{flex:1;min-width:0;text-align:start;border:0;background:none;color:var(--ink);font:inherit;padding:14px 0;cursor:pointer}.outlist b,.outlist span{display:block}.outlist span{color:var(--mute);font-size:.88rem}
+.outlist a{min-height:44px;display:flex;align-items:center;padding:0 6px;color:var(--ink);text-underline-offset:4px}
+.gorow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:14px 0 4px;color:var(--mute);font-size:.92rem}.gorow a{min-height:44px;display:inline-flex;align-items:center;color:var(--ink);text-underline-offset:4px}
 /* 對話框關閉 */
 dialog.closing{animation:dlgOut .28s cubic-bezier(.4,0,.7,.2) forwards;pointer-events:none}
 dialog.closing::backdrop{animation:bdOut .28s ease forwards}
@@ -1667,7 +1680,7 @@ a,button,summary,label,select{-webkit-tap-highlight-color:transparent;touch-acti
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
 <script>
 {
-const VERSION = "1.18.0";
+const VERSION = "1.19.0";
 const CFG = Object.assign({googleMapsApiKey:"", livePlaces:false, githubRepo:"", feedbackFormUrl:"", reportFormUrl:"", reportFormNameField:"", photoFormUrl:"", tileUrl:"", tileUrlDark:"", tileCredit:"", siteUrl:"", cny:{from:"2027-02-05", to:"2027-02-10", showFrom:"2027-01-10", showTo:"2027-02-14"}}, window.LUZHOU_CONFIG || {});
 const CENTER = [25.0866, 121.4737];
 const BOX = {s:25.064, n:25.108, w:121.443, e:121.494};
@@ -1988,6 +2001,7 @@ function renderExplore(){
   const counts = {}; all().forEach(s => cuOf(s).forEach(c => counts[c] = (counts[c]||0) + 1));
   const subCount = {}; all().forEach(s => subOf(s).forEach(x => subCount[x] = (subCount[x]||0) + 1));
   setTimeout(watchFood, 0);
+  renderOut();
   renderSlip();
   $("cuisineTiles").innerHTML = CUISINES.map(c => `<div class="mcat"><button type="button" class="tile" data-gocu="${c.id}" aria-label="${esc(c[S.lang] + " " + L_("nShops")(counts[c.id]||0))}"><b>${esc(S.lang === "zh" ? c.zs : c.es)}</b><span class="lead2" aria-hidden="true">${foodHTML(c.id)}</span><small>${esc(L_("nShops")(counts[c.id]||0))}</small><svg class="ar" aria-hidden="true"><use href="#i-arrow"/></svg></button><p class="msubs">${SUBS.filter(x => x.main === c.id && subCount[x.id]).map(x => `<button type="button" data-gosub="${x.id}">${esc(subName(x.id))}</button>`).join("")}</p></div>`).join("");
 }
@@ -2223,6 +2237,7 @@ function openDetail(id, fromMap){
       ${emptyD ? "" : ateBtn(s)}
       <button class="qa" type="button" id="dShare">${icon("share")}<span>${esc(L_("qaShare"))}</span></button>
     </div>
+    ${goRow(s)}
     ${saysHTML(s)}
     ${s.note ? `<p style="margin:0;line-height:1.85">${esc(s.note)}</p>` : ""}
     ${emptyD ? `<div class="pending"><b>${esc(L_("pendT"))}</b><p>${esc(L_("pendTxt"))}</p></div>${infoHTML(s, true)}` : infoHTML(s)}
@@ -2309,8 +2324,98 @@ async function makeCard(s){
 
 /* 幫我選一間：只從營業中且未歇業的店挑，避開最近選過的 */
 let recent = [];
+/* 現在出門：天氣、附近、怎麼去
+   天氣只用蘆洲站的固定座標查，不會送出使用者的位置；定位只在這台裝置上計算，不儲存 */
+const OUT = {wx:null, me:null, locMsg:"", mode:store.get("lz.go.v1", "walking")};
+const GOM = [["walking","走路","Walk"],["bicycling","單車","Bike"],["transit","大眾運輸","Transit"],["driving","開車","Drive"]];
+if (!GOM.some(g => g[0] === OUT.mode)) OUT.mode = "walking";
+const zhUI = () => S.lang === "zh";
+const goBy = (s, m) => goLink(s) + "&travelmode=" + (m || OUT.mode);
+const NEARBY = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("附近營業中的餐廳");
+const gomBtns = () => `<div class="gom" role="group" aria-label="${zhUI() ? "怎麼過去" : "How to get there"}">${GOM.map(g => `<button type="button" data-gom="${g[0]}" aria-pressed="${OUT.mode === g[0]}">${g[zhUI() ? 1 : 2]}</button>`).join("")}</div>`;
+function goRow(s){ return `<div class="gorow"><span>${zhUI() ? "怎麼過去" : "Get there"}</span>${GOM.map(g => `<a href="${esc(goBy(s, g[0]))}" target="_blank" rel="noopener" data-going>${g[zhUI() ? 1 : 2]}</a>`).join("")}</div>`; }
+function wxName(c){
+  const z = zhUI();
+  if (c === 0) return z ? "晴" : "Clear"; if (c <= 2) return z ? "多雲時晴" : "Partly cloudy"; if (c === 3) return z ? "陰" : "Cloudy";
+  if (c === 45 || c === 48) return z ? "有霧" : "Fog"; if (c >= 95) return z ? "雷雨" : "Thunderstorm";
+  if (c >= 51 && c <= 57) return z ? "毛毛雨" : "Drizzle"; if ((c >= 61 && c <= 67) || (c >= 80 && c <= 82)) return z ? "下雨" : "Rain"; return "";
+}
+const wxWet = w => w && w.code >= 51;
+function warmLine(){
+  const z = zhUI(), w = OUT.wx, hr = new Date().getHours();
+  if (wxWet(w)) return z ? "外面在下雨，出門記得帶傘" : "It is raining, take an umbrella";
+  if (w && w.soon >= 60) return z ? "等等可能會下雨，包包放把傘" : "Rain is likely soon, pack an umbrella";
+  if (w && w.feel >= 33) return z ? "外面很熱，記得多喝水" : "It is hot out, drink some water";
+  if (w && w.feel <= 14) return z ? "今天偏冷，多穿一件再出門" : "It is chilly, bring a jacket";
+  if (hr < 5) return z ? "還醒著啊，吃完早點睡" : "Still up, eat and get some sleep";
+  if (hr < 11) return z ? "早，先吃點東西再忙" : "Morning, eat something first";
+  if (hr < 14) return z ? "中午了，先去吃飯吧" : "It is lunchtime, go eat";
+  if (hr < 17) return z ? "下午嘴饞很正常" : "Afternoon cravings are normal";
+  if (hr < 21) return z ? "忙完了吧，去吃頓飯" : "Done for the day, go have dinner";
+  return z ? "這麼晚還沒吃喔，找點熱的" : "Late dinner, find something warm";
+}
+function renderOut(){
+  const z = zhUI(), w = OUT.wx, now = new Date(), d = now.getDay(), m = now.getHours() * 60 + now.getMinutes(), k = dkey(now);
+  const op = all().filter(s => !offOn(s, k)).map(s => ({s, st:status(s, d, m)})).filter(x => x.st.k === "open");
+  const wx = w ? `<p class="wx"><b>${w.t}°</b><span>${z ? "蘆洲" : "Luzhou"} ${esc(wxName(w.code))}${w.soon >= 30 && !wxWet(w) ? (z ? `，三小時內降雨機率 ${w.soon}%` : `, ${w.soon}% chance of rain within 3 hours`) : ""}<small>${z ? "體感" : "Feels like"} ${w.feel}°・<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> ${esc(w.at)}</small></span></p>` : "";
+  $("outBox").innerHTML = `<h2>${z ? "現在出門吃" : "Heading out now"}</h2><p class="warm">${esc(warmLine())}</p>${wx}
+    <div class="outacts"><a class="btn" href="${NEARBY}" target="_blank" rel="noopener">${z ? "看我附近有開的店" : "Open places near me"}</a><button type="button" class="btn ghost" id="outLoc">${z ? "我離蘆洲多遠" : "How far am I"}</button></div>
+    <p class="outnote" id="outMsg" aria-live="polite">${esc(OUT.locMsg || (z ? "附近的店由 Google 地圖用你手機的定位去找，本站不會拿到你的位置" : "Google Maps finds nearby places with your phone location, this site never receives it"))}</p>
+    <h3>${z ? "這份名單裡，現在確認有開的" : "On our list and confirmed open"} <small>${op.length}</small></h3>
+    ${op.length ? gomBtns() + `<ul class="outlist">${op.slice(0, 8).map(({s, st}) => `<li><button type="button" data-open="${esc(s.id)}"><b>${esc(nameOf(s))}</b><span>${esc(cuNames(s))}・${esc(L_("untilT")(fmt(st.until)))}</span></button><a href="${esc(goBy(s))}" target="_blank" rel="noopener" data-going>${z ? "怎麼去" : "Go"}</a></li>`).join("")}</ul>` : `<p class="outnote">${z ? "名單裡目前沒有確認營業中的店，其他店的時間還在查，可以先看附近的" : "Nothing on our list is confirmed open now, try the nearby search"}</p>`}`;
+}
+$("outBox").addEventListener("click", e => {
+  const g = e.target.closest("[data-gom]");
+  if (g){ OUT.mode = g.dataset.gom; store.set("lz.go.v1", OUT.mode); renderOut(); $("outBox").querySelector(`[data-gom="${OUT.mode}"]`)?.focus({preventScroll:true}); return; }
+  if (e.target.closest("#outLoc")) outLocate();
+});
+function outLocate(){
+  const say = t => { OUT.locMsg = t; $("outMsg").textContent = t; }, z = zhUI();
+  if (!navigator.geolocation) return say(L_("locUnavail"));
+  say(z ? "定位中" : "Locating");
+  navigator.geolocation.getCurrentPosition(p => {
+    const r = x => x * Math.PI / 180, la = p.coords.latitude, ln = p.coords.longitude;
+    const near = STATIONS.map(s => { const h = Math.sin(r(s.lat - la) / 2) ** 2 + Math.cos(r(la)) * Math.cos(r(s.lat)) * Math.sin(r(s.lng - ln) / 2) ** 2; return {s, km:12742 * Math.asin(Math.sqrt(h))}; }).sort((a, b) => a.km - b.km)[0];
+    const far = near.km < 1 ? Math.max(50, Math.round(near.km * 20) * 50) + (z ? " 公尺" : " m") : near.km.toFixed(1) + (z ? " 公里" : " km");
+    say(near.km <= 3 ? (z ? `離你最近的是捷運${near.s.zh}，直線約 ${far}` : `Nearest MRT is ${near.s.en}, about ${far} in a straight line`) : (z ? `你離蘆洲有一段路，到捷運${near.s.zh}直線約 ${far}` : `You are about ${far} from ${near.s.en} MRT in a straight line`));
+  }, err => say(err && err.code === 1 ? L_("locDenied") : L_("locUnavail")), {enableHighAccuracy:true, timeout:10000, maximumAge:60000});
+}
+async function loadWx(){
+  if (CFG.weather === false) return;
+  try {
+    let j = null; try { const c = JSON.parse(sessionStorage.getItem("lz.wx") || "null"); if (c && Date.now() - c.ts < 18e5) j = c; } catch {}
+    if (!j){
+      const ac = new AbortController(), t = setTimeout(() => ac.abort(), 8000);
+      const r = await fetch("https://api.open-meteo.com/v1/forecast?latitude=25.09&longitude=121.46&current=temperature_2m,apparent_temperature,weather_code&hourly=precipitation_probability&forecast_hours=3&timezone=Asia%2FTaipei", {signal:ac.signal, credentials:"omit", referrerPolicy:"no-referrer"}); clearTimeout(t);
+      if (!r.ok) return; const x = await r.json(), c = x.current;
+      if (!c || ![c.temperature_2m, c.apparent_temperature, c.weather_code].every(Number.isFinite)) return;
+      j = {ts:Date.now(), t:Math.round(c.temperature_2m), feel:Math.round(c.apparent_temperature), code:c.weather_code, at:String(c.time || "").slice(11, 16), soon:Math.max(0, ...((x.hourly || {}).precipitation_probability || []).filter(Number.isFinite))};
+      try { sessionStorage.setItem("lz.wx", JSON.stringify(j)); } catch {}
+    }
+    OUT.wx = j; renderOut();
+  } catch {}
+}
+setTimeout(loadWx, 600);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) loadWx(); });
+
+/* 暖心短句：每句一次造訪最多出現一次，兩句至少隔 45 秒，有別的提示時不插話 */
+const WARM = {
+  redraw:["不急，慢慢挑", "No rush, take your time"], going:["路上小心，出發前先打電話問有沒有開", "Travel safe, and call ahead to check they are open"],
+  idle:["想不到的話，直接送單也可以", "Not sure? Just send it blank"], long:["看很久囉，眼睛休息一下", "You have been browsing a while, rest your eyes"],
+  back:["好久不見，今天想吃什麼", "Good to see you again, what are you craving"]
+};
+const warmed = new Set(); let warmAt = 0;
+function warm(k){
+  if (warmed.has(k) || Date.now() - warmAt < 45000 || $("toast").classList.contains("on") || document.hidden || $("onb")?.open) return;
+  warmed.add(k); warmAt = Date.now(); toast(WARM[k][zhUI() ? 0 : 1]);
+}
+document.addEventListener("click", e => { if (e.target.closest("[data-going]")) warm("going"); });
+let slipIdle; new IntersectionObserver(es => es.forEach(x => { clearTimeout(slipIdle); if (x.isIntersecting) slipIdle = setTimeout(() => { if (!SLIP.cu.size && !SLIP.picks.length && !document.querySelector("dialog[open]")) warm("idle"); }, 15000); }), {rootMargin:"-35% 0px -35% 0px"}).observe($("slipView"));
+setTimeout(() => warm("long"), 6 * 60000);
+(() => { const last = store.get("lz.seen.v1", 0); store.set("lz.seen.v1", Date.now()); if (last && Date.now() - last > 7 * 864e5) setTimeout(() => warm("back"), 2500); })();
+
 /* 點餐單：只借版型，不放任何店家菜單和價錢 */
-const SLIP = {cu:new Set(), meal:null, fav:false, fresh:false, z:1, back:false, picks:[]};
+const SLIP = {cu:new Set(), meal:null, fav:false, fresh:false, z:1, back:false, picks:[], n:0};
 const SL = () => S.lang === "zh"
   ? {name:"蘆洲食光 點單", date:"日期", item:"品　　名", n:"間數", want:"想吃", meal:"哪一餐", any:"都可以", fav:"只抽收藏的店", fresh:"只抽沒吃過的", send:"送　單", note:"沒勾口味就是全部都抽", got:"你的餐點來了", again:"重抽三間", back:"回去改單", none:"這張單抽不到店，少勾一點再試試", unk:"營業時間尚未確認，出發前先問一下", open:"公告時間有開", turn:"翻面", all:"直接逛全部分類", zin:"放大", zout:"縮小"}
   : {name:"Luzhou order slip", date:"Date", item:"Item", n:"Places", want:"Want", meal:"Which meal", any:"Any", fav:"Saved places only", fresh:"Places I have not tried", send:"Send order", note:"Tick nothing to draw from everything", got:"Your order is ready", again:"Draw again", back:"Edit order", none:"Nothing matches, try fewer filters", unk:"Hours not confirmed, check before you go", open:"Listed as open", turn:"Flip", all:"Browse all categories", zin:"Zoom in", zout:"Zoom out"};
@@ -2353,7 +2458,7 @@ $("slip").addEventListener("click", e => {
   if (D.scu){ SLIP.cu.has(D.scu) ? SLIP.cu.delete(D.scu) : SLIP.cu.add(D.scu); b.setAttribute("aria-checked", SLIP.cu.has(D.scu)); }
   else if (D.sopt){ SLIP[D.sopt] = !SLIP[D.sopt]; b.setAttribute("aria-checked", SLIP[D.sopt]); }
   else if (D.sm !== undefined){ SLIP.meal = D.sm || null; b.parentElement.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); }
-  else if (D.send !== undefined){ slipDraw(); renderSlipBack(); slipFlip(true); $("slipView").scrollTop = 0; if ($("slipView").getBoundingClientRect().top < 0) $("slipView").scrollIntoView({block:"start", behavior:"smooth"}); }
+  else if (D.send !== undefined){ const again = SLIP.back; slipDraw(); renderSlipBack(); slipFlip(true); if (again && ++SLIP.n >= 3) warm("redraw"); $("slipView").scrollTop = 0; if ($("slipView").getBoundingClientRect().top < 0) $("slipView").scrollIntoView({block:"start", behavior:"smooth"}); }
   else if (D.turn !== undefined) slipFlip(false);
 });
 /* 兩指縮放、點兩下還原、左右滑翻面；電腦按住 Ctrl 或 ⌘ 滾輪縮放 */
