@@ -252,9 +252,17 @@ header .wrap{height:100%;display:flex;align-items:center;gap:18px}
   <div class="sect" id="cnySect" hidden><div class="wrap"><h2 data-no="春" data-i="cnyT">過年營業清單</h2><p class="sub" id="cnySub"></p><div class="cnygrid"><div><h3 data-i="cnyOff">公告休息</h3><ul class="cnylist" id="cnyOffList"></ul></div><div><h3 data-i="cnyNone">還沒看到休息公告</h3><p class="note" id="cnyNoneTxt"></p></div></div><button type="button" class="btn" id="cnyShare" data-i="cnyShare">把這份清單傳給家人</button></div></div>
   <div class="sect rv" id="routeSect" hidden><div class="wrap"><h2 data-no="03" data-i="routeT">蘆洲散步路線</h2><p class="sub" data-i="routeSub">照著走，一路吃下去</p><div class="routes" id="routeList"></div></div></div>
   <div class="sect rv" id="cuisineSect" style="padding-top:0"><div class="wrap">
-    <h2 data-no="02" data-i="byCuisine">依口味找</h2>
-    <p class="sub" data-i="byCuisineSub">可以多選，之後也能在地圖頁調整</p>
-    <div class="tiles" id="cuisineTiles"></div>
+    <h2 data-no="02" data-i="byCuisine">今天吃什麼點單</h2>
+    <p class="sub" data-i="byCuisineSub">打勾送單，幫你挑三間</p>
+    <div class="slipbar">
+      <button type="button" id="slipOut" aria-label="縮小">－</button><output id="slipPct">100%</output><button type="button" id="slipIn" aria-label="放大">＋</button>
+      <button type="button" id="slipTurn">翻面</button>
+    </div>
+    <div class="slipview" id="slipView"><div class="slip" id="slip">
+      <div class="face front" id="slipFront"></div>
+      <div class="face back" id="slipBack" inert></div>
+    </div></div>
+    <details class="allcu"><summary id="allCu">直接逛全部分類</summary><div class="tiles" id="cuisineTiles"></div></details>
   </div></div>
 </section>
 
@@ -1467,6 +1475,40 @@ input::placeholder{text-overflow:ellipsis}
 .touch .tile.play:not(.live) .food :is(*,b){animation-play-state:paused!important}
 .touch .tile.play:not(.live) .food,.touch .tile.play:not(.live) .food b{will-change:auto}
 .touch .tile .food{transition:opacity .2s ease,clip-path .75s cubic-bezier(.25,.6,.3,1)!important}
+/* ===== 點餐單 ===== */
+.slipbar{display:flex;gap:8px;align-items:center;justify-content:flex-end;max-width:440px;margin:0 auto 10px}
+.slipbar button{min-width:44px;min-height:44px;background:none;border:1px solid var(--line);border-radius:4px;color:var(--ink);font:inherit;cursor:pointer}
+.slipbar output{min-width:3.4em;text-align:center;color:var(--mute);font-size:.85rem}
+#slipTurn{margin-inline-start:auto;order:-1;margin-inline:0 auto;padding:0 16px}
+.slipview{max-width:440px;margin:0 auto;overflow:auto;perspective:1400px;touch-action:pan-x pan-y;padding:4px 2px 14px}
+.slip{display:grid;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.1,.2,1)}
+.slip.turned{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#efe0a6;color:#221c12;padding:18px 18px 20px;box-shadow:0 1px 2px rgba(0,0,0,.18),0 8px 18px -12px rgba(0,0,0,.35);font-family:"DFKai-SB","BiauKai","Kaiti TC","Noto Serif TC",serif}
+.face.back{transform:rotateY(180deg)}
+.face h3{margin:4px 0 10px;font:inherit;font-size:1.45rem;font-weight:700;text-align:center;color:inherit;letter-spacing:.08em}
+.shead{text-align:right;font-size:.95rem}.shead u{padding:0 10px;text-underline-offset:4px}
+.face table{width:100%;border-collapse:collapse;border:1.5px solid #221c12}
+.face th,.face td{border:1px solid #221c12;height:44px;padding:0 10px;font-weight:400;font-size:1.08rem}
+.face thead th{height:32px;font-size:.9rem;text-align:center}
+.face tbody th{text-align:left;letter-spacing:.12em}
+.face td{width:52px;text-align:center;padding:0}
+.face [data-row]{cursor:pointer}
+.tick{display:block;width:100%;height:44px;background:none;border:0;cursor:pointer;color:#b0231c;font:700 1.9rem/1 inherit}
+.tick[aria-checked=true]::after{content:"✓";display:inline-block;transform:rotate(-8deg) scale(1.15)}
+.slab{margin:12px 0 6px;font-size:.95rem}
+.smeals{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.smeals button{flex:1;min-width:58px;min-height:44px;background:none;border:1px solid #221c12;color:inherit;font:inherit;cursor:pointer}
+.smeals button[aria-pressed=true]{background:#221c12;color:#efe0a6}
+.ssend{display:block;width:100%;min-height:50px;margin-top:14px;background:#b0231c;border:0;color:#fff8e6;font:inherit;font-size:1.15rem;letter-spacing:.2em;cursor:pointer}
+.sback{display:block;width:100%;min-height:44px;margin-top:8px;background:none;border:1px solid #221c12;color:inherit;font:inherit;cursor:pointer}
+.snote{text-align:center;font-size:.9rem;margin:8px 0 0}
+.face ol{list-style:none;margin:0;padding:0;border-top:1.5px solid #221c12}
+.face ol li{border-bottom:1px solid #221c12}
+.face ol button{display:block;width:100%;text-align:left;background:none;border:0;padding:14px 4px;color:inherit;font:inherit;cursor:pointer}
+.face ol b{display:block;font-size:1.2rem}.face ol span,.face ol small{display:block;font-size:.9rem;margin-top:2px}
+.face :focus-visible{outline:2px solid #b0231c;outline-offset:-2px}
+.allcu{margin-top:18px;border-top:1px solid var(--line)}.allcu summary{min-height:48px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){.slip{transition:none}}
 /* 對話框關閉 */
 dialog.closing{animation:dlgOut .28s cubic-bezier(.4,0,.7,.2) forwards;pointer-events:none}
 dialog.closing::backdrop{animation:bdOut .28s ease forwards}
@@ -1625,7 +1667,7 @@ a,button,summary,label,select{-webkit-tap-highlight-color:transparent;touch-acti
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
 <script>
 {
-const VERSION = "1.17.6";
+const VERSION = "1.18.0";
 const CFG = Object.assign({googleMapsApiKey:"", livePlaces:false, githubRepo:"", feedbackFormUrl:"", reportFormUrl:"", reportFormNameField:"", photoFormUrl:"", tileUrl:"", tileUrlDark:"", tileCredit:"", siteUrl:"", cny:{from:"2027-02-05", to:"2027-02-10", showFrom:"2027-01-10", showTo:"2027-02-14"}}, window.LUZHOU_CONFIG || {});
 const CENTER = [25.0866, 121.4737];
 const BOX = {s:25.064, n:25.108, w:121.443, e:121.494};
@@ -1673,7 +1715,7 @@ zh:{skip:"跳到主要內容",brand:"蘆洲食光",brandSub:"Luzhou Eats",navLab
 searchLabel:"搜尋店名、路名或口味",searchPh:"搜尋店名、路名、口味",searchBtn:"搜尋",dispLabel:"顯示設定",offline:"目前沒有網路，已載入的店家還可以瀏覽，地圖與 Google 連結暫時打不開",
 eyebrow:"蘆洲人的口袋名單",heroT1:"今天",heroT2:"吃什麼",heroLead:"這些店都是大家之前一間一間存下來的口袋名單，巷口那攤、老家附近那間，全部攤開在這裡，挑好了順手傳給家人",pick:"交給命運",goOpen:"現在誰還開著",
 dialHint:"左右拖一下，挑個肚子會餓的時間",dialLabel:"用餐時間",fDay:"哪一天",tNow:"現在",tAny:"不限時間",tAt:"指定時間",today:"今天",hourBars:"每小時營業店數",openN:n=>`${n} 間營業中`,
-byMeal:"看時段",byMealSub:"從早餐到宵夜，選個時間直接帶你去找店",byCuisine:"看口味",byCuisineSub:"大家一起收藏的店，可以多選，反正胃是自己的",
+byMeal:"看時段",byMealSub:"從早餐到宵夜，選個時間直接帶你去找店",byCuisine:"今天吃什麼點單",byCuisineSub:"打勾送單，幫你挑三間",
 filterTitle:"篩選",filterBtn:"篩選",fOpenShort:"營業中",fFavShort:"只看收藏",sortLabel:"排序",sOpen:"營業中優先",sDist:"離我最近",sName:"依店名",handleLabel:"展開或收合清單",listTitle:"蘆洲美食",activeLabel:"目前的篩選",mapLabel:"店家地圖，所有店家也列在清單中",
 searchArea:"搜尋這個區域",locate:"我的位置",area:"這個區域",
 fWhen:"什麼時候",fCuisine:"口味（可多選）",fMeal:"時段",fBudget:"每人預算",fDiet:"飲食需求",dVeg:"素食",budgetNote:"依 Google 地圖的價位區間，沒有價位資料的店在設定預算時不會顯示",bAny:"不限",bUnder:v=>`$${v} 以內`,reset:"清除所有篩選",showN:n=>`顯示 ${n} 間`,all:"全部",allLbl:"全部口味",selected:n=>`已選 ${n} 種`,
@@ -1709,7 +1751,7 @@ en:{skip:"Skip to main content",brand:"Luzhou Eats",brandSub:"蘆洲食光",navL
 searchLabel:"Search by name, street or cuisine",searchPh:"Search places",searchBtn:"Search",dispLabel:"Display settings",offline:"You are offline, loaded places still work, the map and Google links will not open",
 eyebrow:"Luzhou locals' pocket list",heroT1:"What to eat",heroT2:"today",heroLead:"Every place here was saved one by one by people who love Luzhou, the corner stall, the spot near home, all laid out so you can pick one and send it to the family",pick:"Let fate decide",goOpen:"Who is open now",
 dialHint:"Slide to the hour your stomach starts talking",dialLabel:"Meal time",fDay:"Day",tNow:"Now",tAny:"Any time",tAt:"At a time",today:"Today",hourBars:"Places open each hour",openN:n=>`${n} open`,
-byMeal:"By time",byMealSub:"Breakfast to late night, pick a time and we will take you to the map",byCuisine:"By cuisine",byCuisineSub:"Pick as many as you like, it is your stomach",
+byMeal:"By time",byMealSub:"Breakfast to late night, pick a time and we will take you to the map",byCuisine:"Order slip",byCuisineSub:"Tick what you fancy and get three places",
 filterTitle:"Filters",filterBtn:"Filters",fOpenShort:"Open",fFavShort:"Saved only",sortLabel:"Sort",sOpen:"Open first",sDist:"Nearest",sName:"By name",handleLabel:"Expand or collapse the list",listTitle:"Places in Luzhou",activeLabel:"Active filters",mapLabel:"Map of places, every place is also in the list",
 searchArea:"Search this area",locate:"My location",area:"This area",
 fWhen:"When",fCuisine:"Cuisine (pick any)",fMeal:"Meal time",fBudget:"Budget per person",fDiet:"Dietary needs",dVeg:"Vegetarian",budgetNote:"Based on Google Maps price ranges, places without a price are hidden when a budget is set",bAny:"Any",bUnder:v=>`Up to $${v}`,reset:"Clear all filters",showN:n=>`Show ${n} places`,all:"All",allLbl:"All cuisines",selected:n=>`${n} picked`,
@@ -1946,6 +1988,7 @@ function renderExplore(){
   const counts = {}; all().forEach(s => cuOf(s).forEach(c => counts[c] = (counts[c]||0) + 1));
   const subCount = {}; all().forEach(s => subOf(s).forEach(x => subCount[x] = (subCount[x]||0) + 1));
   setTimeout(watchFood, 0);
+  renderSlip();
   $("cuisineTiles").innerHTML = CUISINES.map(c => `<div class="mcat"><button type="button" class="tile" data-gocu="${c.id}" aria-label="${esc(c[S.lang] + " " + L_("nShops")(counts[c.id]||0))}"><b>${esc(S.lang === "zh" ? c.zs : c.es)}</b><span class="lead2" aria-hidden="true">${foodHTML(c.id)}</span><small>${esc(L_("nShops")(counts[c.id]||0))}</small><svg class="ar" aria-hidden="true"><use href="#i-arrow"/></svg></button><p class="msubs">${SUBS.filter(x => x.main === c.id && subCount[x.id]).map(x => `<button type="button" data-gosub="${x.id}">${esc(subName(x.id))}</button>`).join("")}</p></div>`).join("");
 }
 
@@ -2266,6 +2309,73 @@ async function makeCard(s){
 
 /* 幫我選一間：只從營業中且未歇業的店挑，避開最近選過的 */
 let recent = [];
+/* 點餐單：只借版型，不放任何店家菜單和價錢 */
+const SLIP = {cu:new Set(), meal:null, fav:false, fresh:false, z:1, back:false, picks:[]};
+const SL = () => S.lang === "zh"
+  ? {name:"蘆洲食光 點單", date:"日期", item:"品　　名", n:"間數", want:"想吃", meal:"哪一餐", any:"都可以", fav:"只抽收藏的店", fresh:"只抽沒吃過的", send:"送　單", note:"沒勾口味就是全部都抽", got:"你的餐點來了", again:"重抽三間", back:"回去改單", none:"這張單抽不到店，少勾一點再試試", unk:"營業時間尚未確認，出發前先問一下", open:"公告時間有開", turn:"翻面", all:"直接逛全部分類", zin:"放大", zout:"縮小"}
+  : {name:"Luzhou order slip", date:"Date", item:"Item", n:"Places", want:"Want", meal:"Which meal", any:"Any", fav:"Saved places only", fresh:"Places I have not tried", send:"Send order", note:"Tick nothing to draw from everything", got:"Your order is ready", again:"Draw again", back:"Edit order", none:"Nothing matches, try fewer filters", unk:"Hours not confirmed, check before you go", open:"Listed as open", turn:"Flip", all:"Browse all categories", zin:"Zoom in", zout:"Zoom out"};
+function renderSlip(){
+  const t = SL(), count = {}; all().forEach(s => { if (!closedStatus(s)) cuOf(s).forEach(c => count[c] = (count[c] || 0) + 1); });
+  const now = new Date(), box = (k, v, on, label) => `<button type="button" class="tick" role="checkbox" aria-checked="${on}" data-${k}="${v}" aria-label="${esc(label)}"></button>`;
+  $("slipFront").innerHTML = `<div class="shead"><span>${t.date} <u>${now.getMonth()+1}/${now.getDate()}</u></span></div><h3>${t.name}</h3>
+    <table><thead><tr><th>${t.item}</th><th>${t.n}</th><th>${t.want}</th></tr></thead><tbody>${CUISINES.filter(c => count[c.id]).map(c => `<tr data-row><th scope="row">${esc(c[S.lang])}</th><td>${count[c.id]}</td><td>${box("scu", c.id, SLIP.cu.has(c.id), c[S.lang])}</td></tr>`).join("")}</tbody></table>
+    <p class="slab">${t.meal}</p><div class="smeals">${[null].concat(WMEALS).map(m => `<button type="button" aria-pressed="${SLIP.meal === m}" data-sm="${m || ""}">${m ? esc(L_({breakfast:"wBreakfast", lunch:"wLunch", dinner:"wDinner", latenight:"wLate"}[m])) : t.any}</button>`).join("")}</div>
+    <table><tbody><tr data-row><th scope="row">${t.fav}</th><td>${box("sopt", "fav", SLIP.fav, t.fav)}</td></tr><tr data-row><th scope="row">${t.fresh}</th><td>${box("sopt", "fresh", SLIP.fresh, t.fresh)}</td></tr></tbody></table>
+    <button type="button" class="ssend" data-send>${t.send}</button><p class="snote">${t.note}</p>`;
+  $("slipTurn").textContent = t.turn; $("allCu").textContent = t.all; $("slipIn").setAttribute("aria-label", t.zin); $("slipOut").setAttribute("aria-label", t.zout);
+  renderSlipBack();
+}
+function renderSlipBack(){
+  const t = SL(), d = new Date().getDay();
+  $("slipBack").innerHTML = `<h3>${t.got}</h3>${SLIP.picks.length ? `<ol>${SLIP.picks.map(s => `<li><button type="button" data-open="${esc(s.id)}"><b>${esc(nameOf(s))}</b><span>${esc(cuNames(s))}</span><small>${s.hours && SLIP.meal && mealMatch(s, SLIP.meal, d) ? t.open : s.hours ? esc(dayText(s, d)) : t.unk}</small></button></li>`).join("")}</ol>` : `<p class="snote">${t.none}</p>`}
+    <button type="button" class="ssend" data-send>${t.again}</button><button type="button" class="sback" data-turn>${t.back}</button>`;
+}
+function slipDraw(){
+  const d = new Date().getDay(), k = dkey(new Date()), m = SLIP.meal;
+  let pool = all().filter(s => !closedStatus(s) && !closureOn(s, k) && (!SLIP.fav || FAV.has(s.id)) && (!SLIP.fresh || !ATE[s.id]) && (!SLIP.cu.size || cuOf(s).some(c => SLIP.cu.has(c))));
+  if (m) pool = pool.filter(s => s.hours ? mealMatch(s, m, d) : (cuOf(s).some(c => WFIT[m].includes(c)) || (m === "latenight" && (s.meals || []).includes("latenight"))) && !(m !== "breakfast" && cuOf(s).every(c => c === "breakfast" || c === "sweets")));
+  const last = SLIP.picks.map(s => s.id), fresh = pool.filter(s => !last.includes(s.id));
+  SLIP.picks = wShuffle(fresh).concat(wShuffle(pool.filter(s => last.includes(s.id)))).slice(0, 3);
+}
+function slipFlip(back){
+  SLIP.back = back; $("slip").classList.toggle("turned", back); $("slipFront").inert = back; $("slipBack").inert = !back;
+}
+function slipZoom(z){
+  SLIP.z = Math.min(2.2, Math.max(1, z)); $("slip").style.zoom = SLIP.z; $("slipPct").textContent = Math.round(SLIP.z * 100) + "%";
+  if (SLIP.z === 1) $("slipView").scrollLeft = 0;
+}
+$("slipIn").onclick = () => slipZoom(SLIP.z + .2);
+$("slipOut").onclick = () => slipZoom(SLIP.z - .2);
+$("slipTurn").onclick = () => slipFlip(!SLIP.back);
+$("slip").addEventListener("click", e => {
+  const b = e.target.closest("button") || e.target.closest("[data-row]")?.querySelector(".tick"); if (!b) return;
+  const D = b.dataset;
+  if (D.scu){ SLIP.cu.has(D.scu) ? SLIP.cu.delete(D.scu) : SLIP.cu.add(D.scu); b.setAttribute("aria-checked", SLIP.cu.has(D.scu)); }
+  else if (D.sopt){ SLIP[D.sopt] = !SLIP[D.sopt]; b.setAttribute("aria-checked", SLIP[D.sopt]); }
+  else if (D.sm !== undefined){ SLIP.meal = D.sm || null; b.parentElement.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); }
+  else if (D.send !== undefined){ slipDraw(); renderSlipBack(); slipFlip(true); $("slipView").scrollTop = 0; if ($("slipView").getBoundingClientRect().top < 0) $("slipView").scrollIntoView({block:"start", behavior:"smooth"}); }
+  else if (D.turn !== undefined) slipFlip(false);
+});
+/* 兩指縮放、點兩下還原、左右滑翻面；電腦按住 Ctrl 或 ⌘ 滾輪縮放 */
+(() => {
+  const v = $("slipView"), gap = e => Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+  let start = null, pinch = null, lastTap = 0;
+  v.addEventListener("touchstart", e => {
+    if (e.touches.length === 2){ pinch = {g:gap(e), z:SLIP.z}; start = null; }
+    else start = {x:e.touches[0].clientX, y:e.touches[0].clientY};
+  }, {passive:true});
+  v.addEventListener("touchmove", e => { if (pinch && e.touches.length === 2){ e.preventDefault(); slipZoom(pinch.z * gap(e) / pinch.g); } }, {passive:false});
+  v.addEventListener("touchend", e => {
+    if (pinch){ if (!e.touches.length) pinch = null; return; }
+    if (!start) return;
+    const dx = e.changedTouches[0].clientX - start.x, dy = e.changedTouches[0].clientY - start.y; start = null;
+    if (SLIP.z === 1 && Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6) return slipFlip(!SLIP.back);
+    if (Math.abs(dx) < 8 && Math.abs(dy) < 8 && !e.target.closest("button,[data-row]")){ const n = Date.now(); if (n - lastTap < 320) slipZoom(SLIP.z > 1 ? 1 : 1.6); lastTap = n; }
+  });
+  v.addEventListener("dblclick", e => { if (isMouse() && !e.target.closest("button,[data-row]")) slipZoom(SLIP.z > 1 ? 1 : 1.6); });
+  v.addEventListener("wheel", e => { if (e.ctrlKey || e.metaKey){ e.preventDefault(); slipZoom(SLIP.z - e.deltaY * .01); } }, {passive:false});
+})();
+
 /* 交給命運：轉盤 */
 const WMEALS = ["breakfast","lunch","dinner","latenight"];
 const WFIT = {breakfast:["breakfast"], lunch:["noodles","rice","snack","taiwanese","intl","healthy","hotpot","grill"], dinner:["noodles","rice","hotpot","grill","taiwanese","intl","snack","healthy"], latenight:["snack","noodles","grill","hotpot"]};
