@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="theme-color" content="#3d5468">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="蘆洲食光">
 <meta name="description" content="蘆洲人一間一間存下來的口袋名單，挑口味、交給命運轉一下，順手傳給家人">
@@ -170,7 +170,7 @@ header .wrap{height:100%;display:flex;align-items:center;gap:18px}
 .dialmid .c::before{content:"";width:8px;height:8px;border-radius:50%;background:#9fd8b6}
 .dialhint{font-size:.86rem;color:rgba(255,255,255,.78);margin:0;display:flex;align-items:center;gap:8px}
 .week7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;width:100%}
-.week7 button{display:grid;justify-items:center;gap:2px;padding:9px 0;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;cursor:pointer;font-size:.86rem;min-height:48px}
+.week7 button{display:grid;justify-items:center;gap:2px;padding:9px 0;border-radius:2px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;cursor:pointer;font-size:.86rem;min-height:48px}
 .week7 button small{font:600 .66rem var(--num);opacity:.7}
 .week7 button[aria-pressed=true]{background:#fff;color:var(--hero);border-color:#fff}
 .dialtools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
@@ -181,13 +181,13 @@ header .wrap{height:100%;display:flex;align-items:center;gap:18px}
 .sect h2{font-size:clamp(1.6rem,3.4vw,2.4rem);margin-bottom:8px}
 .sect .sub{color:var(--mute);margin:0 0 22px}
 .meals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.meal{display:grid;gap:4px;padding:16px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);cursor:pointer;text-align:start;transition:border-color .2s,transform .25s var(--ease)}
+.meal{display:grid;gap:4px;padding:16px;border-radius:2px;border:1px solid var(--line);background:var(--card);cursor:pointer;text-align:start;transition:border-color .2s,transform .25s var(--ease)}
 @media(hover:hover){.meal:hover{border-color:var(--ink);transform:translateY(-2px)}}
 .meal b{font:600 1.15rem var(--serif);letter-spacing:.08em}
 .meal span{font:500 .8rem var(--num);color:var(--mute)}
 .meal em{font-style:normal;font-size:.84rem;color:var(--ok)}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:10px}
-.tile{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--card);cursor:pointer;text-align:start;min-height:64px;transition:border-color .2s}
+.tile{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:2px;border:1px solid var(--line);background:var(--card);cursor:pointer;text-align:start;min-height:64px;transition:border-color .2s}
 @media(hover:hover){.tile:hover{border-color:var(--ink)}}
 .tile .gl{width:40px;height:40px;font-size:1rem}
 .tile b{display:block;font-weight:500;font-size:.95rem;line-height:1.3}
@@ -196,13 +196,14 @@ header .wrap{height:100%;display:flex;align-items:center;gap:18px}
 .gl{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--blue);color:var(--on);font:600 1.25rem/1 var(--serif);flex:none}
 </style>
 <section data-view="explore" aria-labelledby="heroTitle">
+  <div class="home">
   <div class="hero">
     <div class="wrap">
       <p class="vert" aria-hidden="true" data-i="vert">蘆洲・食光・巷口菜單</p>
       <div>
         <p class="kicker" data-i="eyebrow">蘆洲人的美食分享地圖</p>
         <h1 id="heroTitle" tabindex="-1"><span data-i="heroT1">今天</span><span class="mark" data-i="heroT2">想吃什麼</span><span class="stamp" aria-hidden="true">食</span></h1>
-        <p class="lead" data-i="heroLead">這些店都是大家之前一間一間存下來的口袋名單，巷口那攤、老家附近那間，全部攤開在這裡，挑好了順手傳給家人</p>
+        <p class="lead" data-i="heroLead">大家自己存的蘆洲店家，不知道吃什麼就轉一下</p>
         <form class="msearch" role="search" data-search>
           <svg aria-hidden="true"><use href="#i-search"/></svg>
           <label class="sr" for="qm" data-i="searchLabel">搜尋店名、路名或口味</label>
@@ -214,18 +215,6 @@ header .wrap{height:100%;display:flex;align-items:center;gap:18px}
           <button class="btn ghost" type="button" id="goOpen" data-i="goOpen">看現在有開的店</button>
         </div>
         <p class="holnote" id="holNote" hidden></p><section class="nowstrip" aria-labelledby="nsT"><div class="nshead"><h2 id="nsT" data-i="nowOpenT">現在開著</h2><button type="button" id="nsAll" data-i="seeAll">看全部</button></div><ul class="nsrow" id="nowStrip"></ul></section>
-      </div>
-      <div class="progcard fatecard" id="progCard" hidden>
-        <p class="pgk" data-i="fateK">選不出來的時候</p>
-        <p class="fth" data-i="fateH">交給命運轉一下</p>
-        <p class="pgt" data-i="fateT">先選要吃哪一餐，轉盤會從大家的口袋名單裡挑一間</p>
-        <div class="fatemeals" role="group" aria-label="選擇餐別" data-ia="wMealsL">
-          <button type="button" data-fm="breakfast"><b data-i="wBreakfast">早餐</b><small>06–10</small></button>
-          <button type="button" data-fm="lunch"><b data-i="wLunch">午餐</b><small>11–14</small></button>
-          <button type="button" data-fm="dinner"><b data-i="wDinner">晚餐</b><small>17–20</small></button>
-          <button type="button" data-fm="latenight"><b data-i="wLate">宵夜</b><small>21–02</small></button>
-        </div>
-        <p class="pgfoot"><span id="pgFoot"></span> <button type="button" class="linkbtn" id="pgHow" data-i="pgHow">怎麼查證的</button></p>
       </div>
       <div class="dialcard">
         <div class="ruler" id="ruler">
@@ -241,8 +230,27 @@ header .wrap{height:100%;display:flex;align-items:center;gap:18px}
       </div>
     </div>
   </div>
-  <button type="button" class="cue" id="cue"><span data-i="cue">往下滑，看看今天有什麼口味</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="homefate">
+      <div class="progcard fatecard" id="progCard" hidden>
+        <p class="pgk" data-i="fateK">選不出來的時候</p>
+        <p class="fth" data-i="fateH">交給命運轉一下</p>
+        <p class="pgt" data-i="fateT">先選要吃哪一餐，轉盤會從大家的口袋名單裡挑一間</p>
+        <div class="fatemeals" role="group" aria-label="選擇餐別" data-ia="wMealsL">
+          <button type="button" data-fm="breakfast"><b data-i="wBreakfast">早餐</b><small>06–10</small></button>
+          <button type="button" data-fm="lunch"><b data-i="wLunch">午餐</b><small>11–14</small></button>
+          <button type="button" data-fm="dinner"><b data-i="wDinner">晚餐</b><small>17–20</small></button>
+          <button type="button" data-fm="latenight"><b data-i="wLate">宵夜</b><small>21–02</small></button>
+        </div>
+        <p class="pgfoot"><span id="pgFoot"></span> <button type="button" class="linkbtn" id="pgHow" data-i="pgHow">怎麼查證的</button></p>
+      </div>
+  </div>
   <div class="sect outsect" id="outSect"><div class="wrap" id="outBox"></div></div>
+  </div>
+  <div class="sect" id="cuisineSect"><div class="wrap">
+    <h2 data-i="byCuisine">依口味找</h2>
+    <p class="sub" data-i="byCuisineSub">點一個口味，看有哪些店</p>
+    <div class="tiles" id="cuisineTiles"></div>
+  </div></div>
   <div class="scenes" id="scenes"><button type="button" class="pola" aria-pressed="false" data-pola="1"><span class="pin"><img src="images/scene/scene1.webp" alt="" width="520" height="530" decoding="async"><span class="pback" aria-hidden="true"></span></span></button><button type="button" class="pola" aria-pressed="false" data-pola="2"><span class="pin"><img src="images/scene/scene2.webp" alt="" width="520" height="527" decoding="async"><span class="pback" aria-hidden="true"></span></span></button><button type="button" class="pola" aria-pressed="false" data-pola="3"><span class="pin"><img src="images/scene/scene3.webp" alt="" width="520" height="531" decoding="async"><span class="pback" aria-hidden="true"></span></span></button></div>
   <div class="phinvite wrap" data-phinvite></div>
   <div class="sect rv" id="mealSect"><div class="wrap">
@@ -251,20 +259,7 @@ header .wrap{height:100%;display:flex;align-items:center;gap:18px}
     <div class="meals" id="mealTiles"></div>
   </div></div>
   <div class="sect" id="cnySect" hidden><div class="wrap"><h2 data-no="春" data-i="cnyT">過年營業清單</h2><p class="sub" id="cnySub"></p><div class="cnygrid"><div><h3 data-i="cnyOff">公告休息</h3><ul class="cnylist" id="cnyOffList"></ul></div><div><h3 data-i="cnyNone">還沒看到休息公告</h3><p class="note" id="cnyNoneTxt"></p></div></div><button type="button" class="btn" id="cnyShare" data-i="cnyShare">把這份清單傳給家人</button></div></div>
-  <div class="sect rv" id="routeSect" hidden><div class="wrap"><h2 data-no="03" data-i="routeT">蘆洲散步路線</h2><p class="sub" data-i="routeSub">照著走，一路吃下去</p><div class="routes" id="routeList"></div></div></div>
-  <div class="sect rv" id="cuisineSect" style="padding-top:0"><div class="wrap">
-    <h2 data-no="02" data-i="byCuisine">今天吃什麼點單</h2>
-    <p class="sub" data-i="byCuisineSub">打勾送單，幫你挑三間</p>
-    <div class="slipbar">
-      <button type="button" id="slipOut" aria-label="縮小">－</button><output id="slipPct">100%</output><button type="button" id="slipIn" aria-label="放大">＋</button>
-      <button type="button" id="slipTurn">翻面</button>
-    </div>
-    <div class="slipview" id="slipView"><div class="slip flat" id="slip">
-      <div class="face front" id="slipFront"></div>
-      <div class="face back" id="slipBack" inert></div>
-    </div></div>
-    <details class="allcu"><summary id="allCu">直接逛全部分類</summary><div class="tiles" id="cuisineTiles"></div></details>
-  </div></div>
+  <div class="sect rv" id="routeSect" hidden><div class="wrap"><h2 data-no="03" data-i="routeT">蘆洲散步路線</h2><p class="sub" data-i="routeSub">照順序走就可以</p><div class="routes" id="routeList"></div></div></div>
 </section>
 
 <!-- 地圖 -->
@@ -278,7 +273,7 @@ header .wrap{height:100%;display:flex;align-items:center;gap:18px}
 .chip .dot{min-width:20px;height:20px;border-radius:999px;background:var(--red);color:#fff;font:700 .72rem/20px var(--num);text-align:center;padding:0 5px}
 .chip .n{color:var(--mute);font:600 .74rem var(--num)}
 .chip[aria-pressed=true] .n{color:inherit;opacity:.7}
-.chip .sw{width:10px;height:10px;border-radius:3px;flex:none}
+.chip .sw{width:10px;height:10px;border-radius:2px;flex:none}
 .chip[aria-pressed=true] .sw{background:var(--red)!important}
 .fsel{flex:none;height:40px;border-radius:999px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:.88rem}
 .split{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);height:calc(100dvh - var(--hd) - var(--fb))}
@@ -294,7 +289,7 @@ header .wrap{height:100%;display:flex;align-items:center;gap:18px}
 .list{list-style:none;margin:0;padding:6px 12px 24px;display:grid;gap:10px}
 .mapcol{position:relative;background:var(--paper)}
 #map{position:absolute;inset:0}
-.mapmsg{position:absolute;z-index:500;left:12px;right:12px;bottom:12px;margin:0;background:var(--card);border-radius:14px;padding:10px 14px;font-size:.86rem;box-shadow:var(--sh2)}
+.mapmsg{position:absolute;z-index:500;left:12px;right:12px;bottom:12px;margin:0;background:var(--card);border-radius:2px;padding:10px 14px;font-size:.86rem;box-shadow:var(--sh2)}
 .mapbtns{position:absolute;z-index:500;top:12px;right:12px;display:grid;gap:8px}
 .mapbtns button{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 14px;border-radius:999px;border:0;background:var(--card);color:var(--ink);box-shadow:var(--sh2);cursor:pointer;font-size:.88rem;font-weight:500}
 .mapbtns button svg{width:18px;height:18px}
@@ -304,11 +299,11 @@ header .wrap{height:100%;display:flex;align-items:center;gap:18px}
 @media(max-width:940px){
   .split{display:block;height:auto}
   .mapcol{position:fixed;left:0;right:0;top:calc(var(--hd) + var(--fb));bottom:var(--tb);z-index:1}
-  .lpanel{position:fixed;left:0;right:0;bottom:var(--tb);z-index:40;height:calc(100dvh - var(--hd) - var(--fb) - var(--tb) - 24px);border-right:0;border-radius:24px 24px 0 0;box-shadow:0 -10px 40px -16px rgba(0,0,0,.35);transform:translateY(var(--sy,55%));transition:transform .35s var(--ease);overflow:hidden;display:flex;flex-direction:column}
+  .lpanel{position:fixed;left:0;right:0;bottom:var(--tb);z-index:40;height:calc(100dvh - var(--hd) - var(--fb) - var(--tb) - 24px);border-right:0;border-radius:0;box-shadow:0 -10px 40px -16px rgba(0,0,0,.35);transform:translateY(var(--sy,55%));transition:transform .35s var(--ease);overflow:hidden;display:flex;flex-direction:column}
   .lpanel.drag{transition:none}
   .lpanel .lscroll{overflow:auto;flex:1;overscroll-behavior:contain}
   .handle{display:flex;justify-content:center;align-items:center;width:100%;min-height:30px;border:0;background:none;cursor:grab;touch-action:none;flex:none}
-  .handle::before{content:"";width:44px;height:5px;border-radius:9px;background:var(--line)}
+  .handle::before{content:"";width:44px;height:5px;border-radius:2px;background:var(--line)}
   .mapbtns{top:auto;bottom:calc(var(--peek,150px) + 12px)}
 }
 </style>
@@ -349,7 +344,7 @@ header .wrap{height:100%;display:flex;align-items:center;gap:18px}
 
 <!-- 卡片共用樣式 -->
 <style>
-.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 14px 12px;display:grid;gap:10px;transition:border-color .2s,box-shadow .25s,transform .25s var(--ease)}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:2px;padding:14px 14px 12px;display:grid;gap:10px;transition:border-color .2s,box-shadow .25s,transform .25s var(--ease)}
 .card.hl{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 18%,transparent)}
 @media(hover:hover){.card:hover{border-color:color-mix(in srgb,var(--blue) 45%,var(--line))}}
 .card .top{display:flex;gap:12px;align-items:center;padding-inline-end:40px}
@@ -357,7 +352,7 @@ header .wrap{height:100%;display:flex;align-items:center;gap:18px}
 .card.closed .gl{background:var(--tint);color:var(--blue)}
 .card h3{font-size:1.04rem;font-weight:600;letter-spacing:.03em;line-height:1.4}
 .card h3 button{all:unset;cursor:pointer}
-.card h3 button::after{content:"";position:absolute;inset:0;border-radius:18px}
+.card h3 button::after{content:"";position:absolute;inset:0;border-radius:2px}
 .card h3 button:focus-visible::after{outline:2.5px solid var(--red);outline-offset:2px}
 .card .cat{font-size:.82rem;color:var(--mute)}
 .st{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.86rem}
@@ -374,9 +369,9 @@ header .wrap{height:100%;display:flex;align-items:center;gap:18px}
 .heart svg{width:22px;height:22px}
 .heart[aria-pressed=true]{color:var(--red)}.heart[aria-pressed=true] path{fill:currentColor}
 .heart.pop{animation:pop .4s var(--ease)}@keyframes pop{40%{transform:scale(1.3)}}
-.sk{height:118px;border-radius:18px;background:linear-gradient(90deg,var(--paper),var(--card),var(--paper));background-size:200% 100%;animation:sk 1.4s linear infinite}
+.sk{height:118px;border-radius:2px;background:linear-gradient(90deg,var(--paper),var(--card),var(--paper));background-size:200% 100%;animation:sk 1.4s linear infinite}
 @keyframes sk{to{background-position:-200% 0}}
-.empty{border:1px dashed var(--line);border-radius:18px;padding:36px 20px;text-align:center;color:var(--mute);display:grid;gap:14px;justify-items:center}
+.empty{border:1px dashed var(--line);border-radius:2px;padding:36px 20px;text-align:center;color:var(--mute);display:grid;gap:14px;justify-items:center}
 .empty b{color:var(--ink);font:600 1.05rem var(--serif);letter-spacing:.06em}
 .mk{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;color:#3d5468;border:2px solid #3d5468;font:700 13px/1 "Noto Sans TC",sans-serif;box-shadow:0 4px 12px rgba(61,84,104,.3);transition:transform .2s}
 .mk.on{background:#3d5468;color:#fff}
@@ -384,7 +379,7 @@ header .wrap{height:100%;display:flex;align-items:center;gap:18px}
 .mk.hl{transform:scale(1.35);background:#9a6347;border-color:#9a6347;color:#fff;z-index:1000}
 .me-dot{width:18px;height:18px;border-radius:50%;background:#2f6fd6;border:3px solid #fff;box-shadow:0 0 0 6px rgba(47,111,214,.25)}
 .cl{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#3d5468;color:#fff;font:700 14px var(--num);border:3px solid rgba(255,255,255,.85);box-shadow:0 6px 16px rgba(61,84,104,.35)}
-.leaflet-popup-content-wrapper{border-radius:14px}
+.leaflet-popup-content-wrapper{border-radius:2px}
 .leaflet-popup-content{font:14px/1.6 "Noto Sans TC",sans-serif;margin:12px 14px}
 .leaflet-popup-content button{margin-top:8px;min-height:36px;border-radius:999px;border:0;background:#252a31;color:#fff;font-weight:500;padding:0 14px;cursor:pointer}
 </style>
@@ -401,7 +396,7 @@ header .wrap{height:100%;display:flex;align-items:center;gap:18px}
 
 <!-- 推薦 -->
 <style>
-.form{display:grid;gap:18px;background:var(--card);border-radius:clamp(20px,3vw,28px);padding:clamp(20px,4vw,36px);box-shadow:var(--sh2)}
+.form{display:grid;gap:18px;background:var(--card);border-radius:2px;padding:clamp(20px,4vw,36px);box-shadow:var(--sh2)}
 .addgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:start}
 @media(max-width:860px){.addgrid{grid-template-columns:minmax(0,1fr)}}
 .steps{list-style:none;padding:0;margin:24px 0;border-top:1px solid var(--line)}
@@ -409,21 +404,21 @@ header .wrap{height:100%;display:flex;align-items:center;gap:18px}
 .steps .k{font:600 1.4rem/1 var(--serif);color:var(--red);width:2ch;flex:none}
 .field{display:grid;gap:8px}
 .field>label,.lbl{font-size:.86rem;font-weight:700;color:var(--mute)}
-.inp,select.inp{height:48px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:0 14px;font-size:1rem;width:100%}
+.inp,select.inp{height:48px;border:1px solid var(--line);background:var(--card);border-radius:2px;padding:0 14px;font-size:1rem;width:100%}
 .inp:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 16%,transparent)}
 textarea.inp{height:auto;min-height:116px;padding:12px 14px;resize:vertical;line-height:1.6}
 .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.msg{border-radius:14px;padding:12px 16px;font-size:.93rem;margin:0;line-height:1.65}
+.msg{border-radius:2px;padding:12px 16px;font-size:.93rem;margin:0;line-height:1.65}
 .msg.ok{background:var(--oktint);color:var(--ok)}
 .msg.bad{background:var(--redtint);color:var(--red);font-weight:500}
 .msg.info{background:var(--tint);color:var(--blue)}
 .choices{display:grid;gap:8px}
-.choices button{text-align:start;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 16px;cursor:pointer;min-height:44px}
+.choices button{text-align:start;border:1px solid var(--line);background:var(--card);border-radius:2px;padding:12px 16px;cursor:pointer;min-height:44px}
 .choices small{display:block;color:var(--mute)}
 .offs{display:flex;flex-wrap:wrap;gap:6px}
 .linkbtn{border:0;background:none;color:var(--red);font-weight:700;cursor:pointer;padding:8px 0;text-align:start}
 .mine-list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-.mine-list li{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--card);border-radius:14px;padding:8px 8px 8px 16px;border:1px solid var(--line)}
+.mine-list li{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--card);border-radius:2px;padding:8px 8px 8px 16px;border:1px solid var(--line)}
 .mine-list button{min-height:38px;border-radius:999px;border:1px solid var(--line);background:var(--bg);padding:0 14px;cursor:pointer;font-size:.86rem}
 </style>
 <section data-view="add" class="sect" aria-labelledby="addTitle" hidden>
@@ -481,15 +476,15 @@ textarea.inp{height:auto;min-height:116px;padding:12px 14px;resize:vertical;line
 <style>
 .megrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 @media(max-width:800px){.megrid{grid-template-columns:minmax(0,1fr)}}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,3vw,26px);display:grid;gap:14px;align-content:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:clamp(18px,3vw,26px);display:grid;gap:14px;align-content:start}
 .panel h3{font-size:1.1rem}
 .panel p{margin:0;color:var(--mute);font-size:.94rem}
 .range{display:flex;align-items:center;gap:14px;color:var(--mute)}
 .range input{flex:1;height:44px;accent-color:var(--red);cursor:pointer}
 .looks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.looks button{display:grid;justify-items:center;gap:8px;padding:12px 4px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:.84rem;font-weight:600}
+.looks button{display:grid;justify-items:center;gap:8px;padding:12px 4px;border-radius:2px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:.84rem;font-weight:600}
 .looks button[aria-pressed=true]{border-color:var(--red);color:var(--red)}
-.looks i{width:44px;height:30px;border-radius:9px;border:1px solid rgba(0,0,0,.1);display:block}
+.looks i{width:44px;height:30px;border-radius:2px;border:1px solid rgba(0,0,0,.1);display:block}
 details.help{border-top:1px solid var(--line);padding:4px 0}
 details.help summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500}
 details.help p{padding-bottom:10px}
@@ -547,18 +542,18 @@ body.mapmode footer{display:none}
   :root{--tb:calc(64px + env(safe-area-inset-bottom))}
   body{padding-bottom:var(--tb)}
   .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;z-index:70;left:0;right:0;bottom:0;height:var(--tb);padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line)}
-  .tabbar a{display:grid;justify-items:center;align-content:center;gap:2px;text-decoration:none;color:var(--mute);font-size:.7rem;font-weight:600;border-radius:14px}
+  .tabbar a{display:grid;justify-items:center;align-content:center;gap:2px;text-decoration:none;color:var(--mute);font-size:.7rem;font-weight:600;border-radius:2px}
   .tabbar svg{width:23px;height:23px}
   .tabbar a[aria-current=page]{color:var(--ink)}
   .tabbar a[aria-current=page] svg{color:var(--red)}
 }
 dialog{border:0;padding:0;background:var(--card);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.4)}
 dialog::backdrop{background:rgba(20,23,27,.45)}
-.dlg{border-radius:24px;width:min(560px,calc(100vw - 32px));max-height:min(90vh,900px)}
+.dlg{border-radius:2px;width:min(560px,calc(100vw - 32px));max-height:min(90vh,900px)}
 @media(min-width:941px){.dlg.side{margin:calc(var(--hd) + var(--fb) + 12px) 12px 12px auto;height:calc(100dvh - var(--hd) - var(--fb) - 24px);max-height:none;width:min(460px,40vw)}.dlg.side::backdrop{background:transparent}}
-.sheet{border-radius:24px;width:min(460px,calc(100vw - 32px));max-height:90vh}
+.sheet{border-radius:2px;width:min(460px,calc(100vw - 32px));max-height:90vh}
 dialog[open]{animation:fade .3s var(--ease)}@keyframes fade{from{opacity:0;transform:translateY(12px)}}
-@media(max-width:640px){.dlg,.sheet{margin:auto 0 0;width:100vw;max-width:100vw;border-radius:24px 24px 0 0;max-height:92dvh}dialog[open]{animation:up .35s var(--ease)}@keyframes up{from{transform:translateY(100%)}}}
+@media(max-width:640px){.dlg,.sheet{margin:auto 0 0;width:100vw;max-width:100vw;border-radius:0;max-height:92dvh}dialog[open]{animation:up .35s var(--ease)}@keyframes up{from{transform:translateY(100%)}}}
 .dbody{padding:clamp(20px,4vw,30px);padding-bottom:calc(clamp(20px,4vw,30px) + env(safe-area-inset-bottom));display:grid;gap:16px}
 .dhero{background:var(--hero);color:#fff;margin:calc(-1*clamp(20px,4vw,30px));margin-bottom:0;padding:clamp(24px,4vw,32px) clamp(20px,4vw,30px);display:flex;gap:14px;align-items:center}
 .dhero .gl{background:#fff;color:var(--hero);width:58px;height:58px;font-size:1.4rem}
@@ -595,7 +590,7 @@ fieldset.f legend{font-weight:700;font-size:.86rem;color:var(--mute);margin-bott
 </style>
 <footer data-foot>
   <div class="wrap">
-    <div><p class="big" data-i="footBig">好吃的店，要分享給喜歡的人</p><p class="fsub"><span data-i="footSub">沒吃飽的話，往上再滑一次</span> <button type="button" class="fup" id="footTop" data-i="footTop">回到最上面</button></p></div>
+    <div><p class="big" data-i="footBig">好吃的店，要分享給喜歡的人</p><p class="fsub"><span data-i="footSub">還沒選好就回上面再看看</span> <button type="button" class="fup" id="footTop" data-i="footTop">回到最上面</button></p></div>
     <p class="ftaste" data-i="tasteNote">好不好吃是很個人的事，每個人喜歡的味道都不一樣，這裡的店是大家的口袋名單，不是排名，請尊重每個人的美食喜好</p>
     <p class="fabout" data-i="aboutText">從一份 Google 地圖收藏清單開始，慢慢長成蘆洲人互相分享的美食地圖，只收蘆洲區的店，營業時間以店家公告為準，出發前可以再確認一下</p>
   </div>
@@ -610,14 +605,14 @@ fieldset.f legend{font-weight:700;font-size:.86rem;color:var(--mute);margin-bott
 </nav>
 
 <style>
-.report{display:grid;gap:10px;justify-items:start;padding:14px 16px;border-radius:16px;background:var(--paper)}
+.report{display:grid;gap:10px;justify-items:start;padding:14px 16px;border-radius:2px;background:var(--paper)}
 .report p{margin:0;font-size:.88rem;color:var(--mute);line-height:1.7}
-.install{display:grid;gap:10px;justify-items:start;padding:16px 18px;border:1px solid var(--line);border-radius:18px;margin-bottom:20px}
+.install{display:grid;gap:10px;justify-items:start;padding:16px 18px;border:1px solid var(--line);border-radius:2px;margin-bottom:20px}
 .install p{margin:0;color:var(--mute);font-size:.9rem;line-height:1.75}
 .install p:empty{display:none}
 .hol{margin:0;font-size:.82rem;font-weight:600;color:var(--warn)}
-.holnote{margin:18px 0 0;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.12);color:#fff;font-size:.88rem;line-height:1.7}
-.hols{display:grid;gap:10px;padding:14px 16px;border-radius:16px;background:var(--warntint)}
+.holnote{margin:18px 0 0;padding:10px 14px;border-radius:2px;background:rgba(255,255,255,.12);color:#fff;font-size:.88rem;line-height:1.7}
+.hols{display:grid;gap:10px;padding:14px 16px;border-radius:2px;background:var(--warntint)}
 .holi{display:grid;gap:2px;font-size:.88rem}.holi b{color:var(--warn)}.holi span{color:var(--mute);font-size:.8rem}.holi a{font-size:.84rem;justify-self:start}
 .helpfab{position:fixed;z-index:65;right:max(16px,env(safe-area-inset-right));bottom:calc(var(--tb) + 18px + env(safe-area-inset-bottom) * 0);display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 18px 0 8px;border-radius:999px;border:0;background:var(--hero);color:#fff;font:inherit;font-weight:600;letter-spacing:.06em;box-shadow:0 14px 30px -12px rgba(30,45,60,.55);cursor:pointer;transition:transform .25s var(--ease)}
 .helpfab span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.16);font:700 1.05rem var(--num)}
@@ -625,12 +620,12 @@ fieldset.f legend{font-weight:700;font-size:.86rem;color:var(--mute);margin-bott
 body.mapmode .helpfab{display:none}
 .hpsub{margin:6px 0 0;color:var(--mute);font-size:.92rem}
 .hplist{display:grid;gap:8px}
-.hpi{display:flex;gap:14px;align-items:center;text-align:start;width:100%;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:60px;transition:border-color .2s,transform .2s var(--ease)}
+.hpi{display:flex;gap:14px;align-items:center;text-align:start;width:100%;padding:12px 14px;border-radius:2px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:60px;transition:border-color .2s,transform .2s var(--ease)}
 .hpi svg{flex:none;width:22px;height:22px;color:var(--blue)}
 .hpi span{display:grid;gap:1px}.hpi b{font-weight:600;font-size:.96rem}.hpi small{color:var(--mute);font-size:.8rem;line-height:1.5}
 .hpi:active{transform:scale(.98)}
 @media(hover:hover){.hpi:hover{border-color:var(--ink)}}
-.hpout{padding:14px 16px;border-radius:16px;background:var(--tint);color:var(--ink);font-size:.92rem;line-height:1.8}
+.hpout{padding:14px 16px;border-radius:2px;background:var(--tint);color:var(--ink);font-size:.92rem;line-height:1.8}
 .onb .dbody{text-align:center;justify-items:center;gap:12px;padding-top:34px}
 .onbart{display:grid;place-items:center;width:96px;height:96px;border-radius:50%;background:var(--tint);color:var(--blue)}
 .onbart svg{width:42px;height:42px}
@@ -651,26 +646,25 @@ body.mapmode #topBtn{display:none}
 .helpfab.mini span{background:transparent;font-size:1.25rem}
 .helpfab{transition:transform .25s var(--ease),width .25s var(--ease),padding .25s var(--ease)}
 .sparse .dialcard,.sparse #mealSect,.sparse #goOpen,.sparse .nowstrip,.sparse #fTime,.sparse #fOpen{display:none}
-.progcard{align-self:center;justify-self:center;width:min(100%,420px);display:grid;gap:6px;padding:clamp(24px,4vw,36px);border-radius:28px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#fff}
+.progcard{align-self:center;justify-self:center;width:min(100%,420px);display:grid;gap:6px;padding:clamp(24px,4vw,36px);border-radius:2px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#fff}
 .progcard[hidden]{display:none}
 .pgk{margin:0;font-size:.8rem;letter-spacing:.24em;color:rgba(255,255,255,.72)}
 .pgn{margin:8px 0 0;display:flex;align-items:baseline;gap:10px;font-family:var(--serif)}
 .pgn b{font-size:clamp(3.6rem,10vw,5rem);font-weight:600;line-height:1;letter-spacing:.02em}
 .pgn span{font:500 1.2rem var(--num);color:rgba(255,255,255,.6)}
 .pgl{margin:0;color:rgba(255,255,255,.85);font-size:.95rem}
-.pgbar{height:4px;border-radius:9px;background:rgba(255,255,255,.16);margin:14px 0 6px;overflow:hidden}
-.pgbar i{display:block;height:100%;border-radius:9px;background:#e9c6ae;transition:width 1s var(--ease)}
+.pgbar{height:4px;border-radius:2px;background:rgba(255,255,255,.16);margin:14px 0 6px;overflow:hidden}
+.pgbar i{display:block;height:100%;border-radius:2px;background:#e9c6ae;transition:width 1s var(--ease)}
 .pgt{margin:0;color:rgba(255,255,255,.75);font-size:.9rem;line-height:1.8}
 .pgacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .progcard .btn.ghost{color:#fff;border-color:rgba(255,255,255,.4);background:transparent}
-.sparse #cuisineSect{padding-top:clamp(40px,6vw,72px)!important}
 #cuisineSect{scroll-margin-top:calc(var(--hd) + 8px)}
 .tile{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;column-gap:10px;row-gap:2px;padding:16px 16px 14px 18px;min-height:76px}
 .tile b{font:600 1.02rem/1.35 var(--serif)!important;letter-spacing:.06em}
 .tile small{grid-column:1;font-size:.8rem}
 .tile .ar{grid-column:2;grid-row:1/3;width:18px;height:18px;color:var(--mute);transition:transform .25s var(--ease),color .2s}
 @media(hover:hover){.tile:hover .ar{transform:translateX(3px);color:var(--ink)}}
-.pending{display:grid;gap:6px;padding:18px 18px 16px;border-radius:18px;background:var(--paper)}
+.pending{display:grid;gap:6px;padding:18px 18px 16px;border-radius:2px;background:var(--paper)}
 .pending b{font:600 1.05rem var(--serif);letter-spacing:.06em}
 .pending p{margin:0;color:var(--mute);font-size:.9rem;line-height:1.8}
 /* 0.7 調整：提醒、詳情快捷列、卡片時間、探索頁現在開著、長輩模式 */
@@ -685,7 +679,7 @@ body.mapmode #topBtn{display:none}
 .meta{font-size:.82rem}
 .cacts{display:none}
 .qacts{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 calc(-1*clamp(20px,4vw,30px));padding:12px clamp(20px,4vw,30px);background:var(--card);border-bottom:1px solid var(--line)}
-.qa{display:grid;justify-items:center;text-align:center;line-height:1.3;align-content:center;gap:4px;min-height:64px;padding:8px 4px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:.8rem;font-weight:600;text-decoration:none;cursor:pointer;transition:transform .2s var(--ease),border-color .2s}
+.qa{display:grid;justify-items:center;text-align:center;line-height:1.3;align-content:center;gap:4px;min-height:64px;padding:8px 4px;border-radius:2px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:.8rem;font-weight:600;text-decoration:none;cursor:pointer;transition:transform .2s var(--ease),border-color .2s}
 .qa svg{width:22px;height:22px}
 .qa.pri{background:var(--hero);border-color:var(--hero);color:#fff}
 .qa[aria-pressed=true]{color:var(--red);border-color:var(--red)}.qa[aria-pressed=true] path{fill:currentColor}
@@ -704,14 +698,14 @@ body.mapmode #topBtn{display:none}
 .nsrow::-webkit-scrollbar{display:none}
 .nsrow li{flex:0 0 min(210px,64vw);scroll-snap-align:start}
 .nsrow li.none{flex:1 1 auto;color:rgba(255,255,255,.85);font-size:.9rem;padding:8px 0}
-.nsrow button{width:100%;height:100%;text-align:start;background:#fbfaf8;color:#252a31;border:0;border-radius:16px;padding:12px 14px;display:grid;gap:3px;align-content:start;cursor:pointer;min-height:96px;transition:transform .25s var(--ease)}
+.nsrow button{width:100%;height:100%;text-align:start;background:#fbfaf8;color:#252a31;border:0;border-radius:2px;padding:12px 14px;display:grid;gap:3px;align-content:start;cursor:pointer;min-height:96px;transition:transform .25s var(--ease)}
 .nsrow button:active{transform:scale(.97)}
 .nsrow b{font:600 1rem/1.35 var(--serif);letter-spacing:.04em}
 .nsrow .c{font-size:.78rem;color:#5d636b}
 .nsrow .u{font:600 .8rem var(--num);color:#2f6a4c;margin-top:4px}
 @media(min-width:861px){.nsrow{mask-image:linear-gradient(90deg,#000 86%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent)}}
 @media(max-width:860px){.nsrow{margin-inline:calc(-1*max(5vw,20px));padding-inline:max(5vw,20px);scroll-padding-inline:max(5vw,20px)}}
-.elderSw{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:16px;cursor:pointer}
+.elderSw{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:2px;cursor:pointer}
 .elderSw input{appearance:none;flex:none;width:48px;height:28px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;margin:2px 0 0;transition:background .2s}
 .elderSw input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .25s var(--ease)}
 .elderSw input:checked{background:var(--ok)}.elderSw input:checked::after{transform:translateX(20px)}
@@ -756,7 +750,7 @@ body.mapmode #topBtn{display:none}
   <label class="chk wfav"><input type="checkbox" id="wFav"><span data-i="wFav">只從口袋名單裡選</span></label>
   <div class="wstage"><span class="wptr" aria-hidden="true"></span><svg viewBox="-104 -104 208 208" aria-hidden="true"><g id="wRot"></g></svg><button type="button" class="wbtn" id="wSpin" data-i="wSpin">轉</button></div>
   <p class="wnote" id="wNote"></p><p class="whint" id="wHint"></p>
-  <div class="wres" id="wRes" hidden aria-live="polite"><p data-i="wSays">命運說</p><b id="wName"></b><small id="wMeta"></small><small class="wtip" data-i="tipWheel">命運選好了，出發前記得先打電話確認今天有沒有開</small><div class="wacts"><button type="button" class="btn pri" id="wGo" data-i="wGo">就決定是這間</button><button type="button" class="btn" id="wAgain" data-i="wAgain">再轉一次</button><button type="button" class="linkbtn" id="wShare" data-i="wShare">傳給家人問問看</button></div></div>
+  <div class="wres" id="wRes" hidden aria-live="polite"><p data-i="wSays">命運說</p><b id="wName"></b><small id="wMeta"></small><small class="wtip" data-i="tipWheel">抽好了，出發前先打電話問今天有沒有開</small><div class="wacts"><button type="button" class="btn pri" id="wGo" data-i="wGo">就決定是這間</button><button type="button" class="btn" id="wAgain" data-i="wAgain">再轉一次</button><button type="button" class="linkbtn" id="wShare" data-i="wShare">傳給家人問問看</button></div></div>
   <button type="button" class="linkbtn" id="wShuffle" data-i="wShuffle">換一批店</button>
 </div></dialog>
 <div class="picktray" id="pickTray" hidden><span id="pickTxt"></span><button type="button" class="btn pri" id="pickShare" data-i="pickShare">傳給家人</button><button type="button" class="linkbtn" id="pickView" data-i="pickView">預覽</button><button type="button" class="linkbtn" id="pickClear" data-i="pickClear">清空</button></div>
@@ -794,18 +788,20 @@ body.mapmode #topBtn{display:none}
 --blue:light-dark(#3d5468,#a9bfd3);--hero:light-dark(#2e4253,#1f2c37);--red:light-dark(#a65c3a,#dda587);--redtint:light-dark(#f1e3d9,#33261e);
 --ok:light-dark(#356548,#93cfaa);--tint:light-dark(#e3e6e6,#232a30);--r:14px}
 :root[data-look=warm]{--hero:#4e3b2d}
+/* 點菜單配色：白紙、黑線、紅印、藍筆 */
+:root{--bg:light-dark(#fff,#141414);--paper:light-dark(#f3f3f1,#1e1e1d);--card:light-dark(#fff,#1a1a19);--ink:light-dark(#1f1b14,#efece4);--mute:light-dark(#5b574f,#aba79d);--line:light-dark(#c9c6be,#3d3b37);--blue:light-dark(#27408b,#a9bdf0);--hero:light-dark(#1f1b14,#000);--red:light-dark(#b0231c,#ff9a8c);--redtint:light-dark(#fbe9e7,#3a1f1c);--tint:light-dark(#e8ecf7,#222a3d);--on:light-dark(#fff,#141414);--rule:light-dark(#1f1b14,#8d897f);--r:2px}
 body{letter-spacing:.015em}
 ::selection{background:color-mix(in srgb,var(--red) 30%,transparent)}
 /* 按鈕：少一點膠囊，多一點菜單感 */
-.btn{border-radius:12px;letter-spacing:.06em}
+.btn{border-radius:2px;letter-spacing:.06em}
 .btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .btn.red{background:var(--red);border-color:var(--red)}
-.chip{border-radius:10px}
+.chip{border-radius:2px}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 /* 頁首：紙色、細線 */
 header{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
 .logo{color:var(--ink)}
-.seal{border-color:var(--red);border-radius:9px;transform:rotate(-4deg);color:var(--red);border-width:1.5px}
+.seal{border-color:var(--red);border-radius:2px;transform:rotate(-4deg);color:var(--red);border-width:1.5px}
 .seal.wob{animation:wob .7s var(--ease)}
 @keyframes wob{20%{transform:rotate(-16deg) scale(1.15)}45%{transform:rotate(10deg)}70%{transform:rotate(-8deg)}100%{transform:rotate(-4deg)}}
 .logo small{opacity:.55}
@@ -813,10 +809,10 @@ header{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)
 .topnav a:hover{background:none;color:var(--ink)}
 .topnav a[aria-current=page]{background:none;color:var(--ink)}
 .topnav a[aria-current=page]::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:2px;background:var(--red)}
-.hsearch{background:var(--paper);border-radius:10px}
+.hsearch{background:var(--paper);border-radius:2px}
 .hsearch input{color:var(--ink)}.hsearch input::placeholder{color:var(--mute)}
 .hsearch:focus-within{background:var(--paper);outline:2px solid var(--ink)}
-.tools button{border-color:var(--line);color:var(--ink);border-radius:10px}
+.tools button{border-color:var(--line);color:var(--ink);border-radius:2px}
 /* 首頁開場 */
 .hero{background:var(--bg);color:var(--ink);position:relative;overflow:hidden;padding-block:clamp(36px,6vw,88px) clamp(40px,6vw,96px)}
 .hero .wrap{position:relative}
@@ -831,18 +827,18 @@ header{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)
 @keyframes stampIn{0%{opacity:0;transform:rotate(-18deg) scale(1.8)}60%{opacity:.95;transform:rotate(-7deg) scale(.94)}100%{opacity:.85;transform:rotate(-9deg) scale(1)}}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}}
 .hero .lead{color:var(--mute);max-width:24em;animation:rise .9s .25s var(--ease) both}
-.msearch{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:5px 5px 5px 16px}
+.msearch{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:2px;padding:5px 5px 5px 16px}
 .msearch input{color:var(--ink)}.msearch svg{color:var(--mute)}
-.msearch .btn{background:var(--ink);border-color:var(--ink);color:var(--bg);border-radius:10px}
+.msearch .btn{background:var(--ink);border-color:var(--ink);color:var(--bg);border-radius:2px}
 .quick{animation:rise .9s .35s var(--ease) both}
 .quick .ghost{color:var(--ink);border-color:var(--line)}
 .quick .btn.red{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 /* 轉盤：放在一個盤子上 */
 .dialwrap{background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--hero) 86%,#fff) 0,var(--hero) 64%);border-radius:50%;padding:4.5%;box-shadow:0 40px 70px -36px rgba(25,35,45,.55),inset 0 0 0 10px color-mix(in srgb,var(--hero) 80%,#000)}
 .dialhint{color:var(--mute)}
-.week7 button{border-color:var(--line);color:var(--ink);border-radius:10px}
+.week7 button{border-color:var(--line);color:var(--ink);border-radius:2px}
 .week7 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.dialtools button{border-color:var(--line);color:var(--ink);border-radius:10px}
+.dialtools button{border-color:var(--line);color:var(--ink);border-radius:2px}
 .dialtools button[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
 /* 查證進度 */
 .progcard{background:none;border:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);border-radius:0;color:var(--ink);padding:22px 0 24px;width:min(100%,440px)}
@@ -853,7 +849,7 @@ header{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)
 .holnote{background:var(--warntint);color:var(--warn)}
 /* 現在開著：一排小票 */
 .nshead h2{color:var(--ink)}.nshead button{color:var(--ink)}
-.nsrow button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px}
+.nsrow button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:2px}
 .nsrow .c{color:var(--mute)}.nsrow .u{color:var(--ok)}
 .nsrow li.none{color:var(--mute)}
 /* 區塊標題 */
@@ -899,7 +895,7 @@ header{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)
 .dhero .pill{color:var(--mute)}.dhero .pill.open{color:var(--ok)}
 .x{background:var(--paper);color:var(--ink)}
 .qacts{border-top:1px solid var(--line)}
-.qa{border:0;background:var(--paper);border-radius:12px}
+.qa{border:0;background:var(--paper);border-radius:2px}
 .qa.pri{background:var(--ink);color:var(--bg)}
 .info{border-top:2px solid var(--ink)}
 .pending{background:none;border-top:2px solid var(--ink);border-radius:0;padding-inline:0}
@@ -908,7 +904,7 @@ header{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)
 .tabbar{background:var(--bg);border-top:1px solid var(--line)}
 .helpfab{background:var(--ink);color:var(--bg)}
 .helpfab span{background:color-mix(in srgb,var(--bg) 18%,transparent)}
-.hpi{border-radius:12px}
+.hpi{border-radius:2px}
 /* 結尾 */
 footer{background:var(--hero);padding-block:clamp(48px,8vw,96px)}
 footer .big{font-size:clamp(2.6rem,8vw,5rem);font-weight:700;letter-spacing:.08em}
@@ -918,22 +914,22 @@ footer .big{font-size:clamp(2.6rem,8vw,5rem);font-weight:700;letter-spacing:.08e
 .dialmid .t{font-size:clamp(1.9rem,5.4vw,2.6rem)}
 .dialmid .c{font-size:.8rem;padding:4px 12px}
 /* 地圖標記：墨色印章 */
-.mk{background:#f8f5ef!important;color:#1c2025!important;border:1.5px solid #1c2025!important;box-shadow:0 4px 10px rgba(28,32,37,.25)!important;font-family:"Noto Serif TC",serif!important}
-.mk.on{background:#1c2025!important;color:#f8f5ef!important}
-.mk.fav{border-color:#a65c3a!important;border-width:2.5px!important}
-.mk.hl{background:#a65c3a!important;border-color:#a65c3a!important;color:#fff!important}
-.cl{background:#2e4253!important;border-color:#f3efe7!important;font-family:Manrope,sans-serif!important}
-.leaflet-popup-content-wrapper{border-radius:12px!important;box-shadow:0 14px 30px -12px rgba(28,32,37,.4)!important}
+.mk{background:#fff!important;color:#1f1b14!important;border:1.5px solid #1f1b14!important;box-shadow:0 4px 10px rgba(28,32,37,.25)!important;font-family:"Noto Serif TC",serif!important}
+.mk.on{background:#1f1b14!important;color:#fff!important}
+.mk.fav{border-color:#b0231c!important;border-width:2.5px!important}
+.mk.hl{background:#b0231c!important;border-color:#b0231c!important;color:#fff!important}
+.cl{background:#1f1b14!important;border-color:#fff!important;font-family:Manrope,sans-serif!important}
+.leaflet-popup-content-wrapper{border-radius:2px!important;box-shadow:0 14px 30px -12px rgba(28,32,37,.4)!important}
 .leaflet-popup-content b{font-family:"Noto Serif TC",serif;font-size:1rem}
-.leaflet-popup-content button{background:#1c2025!important;border-radius:10px!important}
-.leaflet-bar a{border-radius:0!important;color:#1c2025!important}
-.leaflet-bar{border:1px solid #d8d1c4!important;border-radius:10px!important;overflow:hidden;box-shadow:none!important}
+.leaflet-popup-content button{background:#1f1b14!important;border-radius:2px!important}
+.leaflet-bar a{border-radius:0!important;color:#1f1b14!important}
+.leaflet-bar{border:1px solid #d8d1c4!important;border-radius:2px!important;overflow:hidden;box-shadow:none!important}
 /* 照片 */
-.card .thumb{position:absolute;right:48px;top:14px;width:64px;height:64px;object-fit:cover;border-radius:8px;background:var(--paper)}
+.card .thumb{position:absolute;right:48px;top:14px;width:64px;height:64px;object-fit:cover;border-radius:2px;background:var(--paper)}
 .card:has(.thumb) .top{padding-inline-end:120px}
 .dphoto{margin:calc(-1*clamp(20px,4vw,30px));margin-bottom:0;position:relative}
 .dphoto img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--paper)}
-.dphoto figcaption{position:absolute;left:12px;bottom:10px;font-size:.72rem;color:#fff;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:6px}
+.dphoto figcaption{position:absolute;left:12px;bottom:10px;font-size:.72rem;color:#fff;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:2px}
 .dlg:has(.dphoto) .dhero{padding-top:20px}
 /* 手機上浮動按鈕不要蓋住最後幾行 */
 @media(max-width:940px){footer{padding-bottom:calc(clamp(48px,8vw,96px) + 72px)}[data-view=saved],[data-view=me],[data-view=add]{padding-bottom:84px}}
@@ -1004,7 +1000,7 @@ html[lang=en] .hero h1 .stamp{top:-.95em;right:0;width:54px;height:54px;font-siz
 .dm-menu>div span{font:600 .8rem var(--num)}
 .dm-menu>div.on b{color:var(--red);animation:pulse 2.4s infinite}
 @keyframes pulse{50%{opacity:.45}}
-.dm-fate{position:absolute;right:0;top:-28px;background:var(--ink);color:var(--bg);font-size:.78rem;padding:6px 12px;border-radius:9px;animation:bob 2.4s ease-in-out infinite}
+.dm-fate{position:absolute;right:0;top:-28px;background:var(--ink);color:var(--bg);font-size:.78rem;padding:6px 12px;border-radius:2px;animation:bob 2.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-4px)}}
 .dm-save{width:80%;display:grid;gap:10px;justify-items:start}
 .dm-row{width:100%;display:grid;grid-template-columns:1fr auto;border-bottom:1px solid var(--line);padding:6px 0 10px}
@@ -1027,7 +1023,7 @@ html[lang=en] .hero h1 .stamp{top:-.95em;right:0;width:54px;height:54px;font-siz
 .fbar .chip svg{width:18px;height:18px}
 .fbar .chip[aria-pressed=true]{background:none;color:var(--ink)}
 .fbar .chip[aria-pressed=true]::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:2px;background:var(--red)}
-.fbar #fAll{background:var(--ink);color:var(--bg);border-radius:10px;min-height:36px;margin-right:8px;padding:0 14px}
+.fbar #fAll{background:var(--ink);color:var(--bg);border-radius:2px;min-height:36px;margin-right:8px;padding:0 14px}
 .fbar #fTime{color:var(--ink)}
 .fbar #fVeg{display:none}
 .fbar #fFav[aria-pressed=true]{color:var(--red)}.fbar #fFav[aria-pressed=true] path{fill:currentColor}
@@ -1054,9 +1050,9 @@ html[lang=en] .hero h1 .stamp{top:-.95em;right:0;width:54px;height:54px;font-siz
 .cm.me p{background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:16px 16px 4px 16px;max-width:80%}
 .cm.bot>div{max-width:86%;display:grid;gap:10px}
 .cm.bot p{background:var(--paper);padding:10px 14px;border-radius:4px 16px 16px 16px}
-.cav{flex:none;display:grid;place-items:center;width:30px;height:30px;border:1.5px solid var(--red);color:var(--red);border-radius:8px;font:700 .85rem var(--serif);transform:rotate(-6deg);margin-top:2px}
+.cav{flex:none;display:grid;place-items:center;width:30px;height:30px;border:1.5px solid var(--red);color:var(--red);border-radius:2px;font:700 .85rem var(--serif);transform:rotate(-6deg);margin-top:2px}
 .cchips{display:flex;flex-wrap:wrap;gap:6px}
-.cchips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 12px;font:inherit;font-size:.84rem;cursor:pointer;min-height:38px}
+.cchips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:2px;padding:7px 12px;font:inherit;font-size:.84rem;cursor:pointer;min-height:38px}
 @media(hover:hover){.cchips button:hover{border-color:var(--ink)}}
 .clist{display:grid;border-top:2px solid var(--ink)}
 .crow{display:grid;gap:2px;text-align:start;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);padding:10px 2px;cursor:pointer;font:inherit}
@@ -1066,11 +1062,11 @@ html[lang=en] .hero h1 .stamp{top:-.95em;right:0;width:54px;height:54px;font-siz
 .dots{display:inline-flex;gap:4px;padding:4px 2px}.dots i{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:dot 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
 @keyframes dot{0%,80%,100%{opacity:.25}40%{opacity:1}}
 .chatin{display:flex;gap:8px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--card)}
-.chatin input{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:0 14px;min-height:46px;font-size:1rem}
+.chatin input{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:2px;padding:0 14px;min-height:46px;font-size:1rem}
 .chatin input:focus{outline:2px solid var(--ink);outline-offset:1px}
 /* 推薦表單：兩種投稿方式 */
 .modesw{border:0;margin:0 0 6px;padding:0;display:grid;gap:8px}
-.modesw label,.who label{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;cursor:pointer;background:var(--card)}
+.modesw label,.who label{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:2px;cursor:pointer;background:var(--card)}
 .modesw label:has(input:checked),.who label:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .modesw input,.who input{accent-color:var(--red);width:18px;height:18px;flex:none}
 .who{border:0;padding:0;margin:0;display:grid;gap:8px}
@@ -1083,7 +1079,7 @@ html[lang=en] .hero h1 .stamp{top:-.95em;right:0;width:54px;height:54px;font-siz
 .chk{display:flex;gap:12px;align-items:flex-start;cursor:pointer;line-height:1.7}
 .chk input{accent-color:var(--red);width:20px;height:20px;flex:none;margin-top:3px}
 .confirm{display:grid;gap:10px;padding:16px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
-.sumbox{white-space:pre-wrap;margin:0;padding:14px 16px;border-radius:12px;background:var(--paper);font:500 .86rem/1.7 var(--num),"Noto Sans TC",sans-serif;max-width:100%;overflow:auto}
+.sumbox{white-space:pre-wrap;margin:0;padding:14px 16px;border-radius:2px;background:var(--paper);font:500 .86rem/1.7 var(--num),"Noto Sans TC",sans-serif;max-width:100%;overflow:auto}
 /* 分類：大類＋細類 */
 .mcat{border-bottom:1px solid var(--line);padding-bottom:12px}
 .mcat .tile{border-bottom:0;padding-bottom:6px;width:100%}
@@ -1102,7 +1098,7 @@ html[lang=en] .hero h1 .stamp{top:-.95em;right:0;width:54px;height:54px;font-siz
 .pickrow{display:flex;flex-wrap:wrap;gap:6px 18px}
 .linkbtn{border:0;background:none;padding:6px 0;font:inherit;font-size:.9rem;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .linkbtn[aria-pressed=true]{color:var(--red)}
-.picktray{position:fixed;z-index:64;left:max(12px,env(safe-area-inset-left));bottom:calc(var(--tb) + 16px);display:flex;align-items:center;gap:12px;padding:8px 10px 8px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:0 16px 34px -18px rgba(25,35,45,.5);max-width:calc(100vw - 24px);animation:fade .3s var(--ease)}
+.picktray{position:fixed;z-index:64;left:max(12px,env(safe-area-inset-left));bottom:calc(var(--tb) + 16px);display:flex;align-items:center;gap:12px;padding:8px 10px 8px 18px;border-radius:2px;background:var(--card);border:1px solid var(--line);box-shadow:0 16px 34px -18px rgba(25,35,45,.5);max-width:calc(100vw - 24px);animation:fade .3s var(--ease)}
 .picktray[hidden]{display:none}
 .picktray span{font-weight:600;font-size:.9rem;white-space:nowrap}
 .picktray .linkbtn{white-space:nowrap;font-size:.84rem}
@@ -1121,7 +1117,7 @@ body.mapmode .picktray{bottom:calc(var(--tb) + 12px)}
 .stamp1 b{font:700 .8rem/1.2 var(--serif)}.stamp1 small{font:600 .66rem var(--num);opacity:.8}
 .stampcats{display:grid;gap:8px}
 .scat{display:grid;grid-template-columns:7.5em 1fr auto;align-items:center;gap:10px;font-size:.86rem}
-.scat i{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--red) var(--p),var(--line) var(--p))}
+.scat i{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--red) var(--p),var(--line) var(--p))}
 .scat b{font:600 .78rem var(--num);color:var(--mute)}
 .scat em{grid-column:1/-1;font-style:normal;font-size:.76rem;color:var(--red);font-weight:700;letter-spacing:.2em;margin-top:-4px}
 .scat.done span{color:var(--red);font-weight:700}
@@ -1140,18 +1136,18 @@ body.mapmode .picktray{bottom:calc(var(--tb) + 12px)}
 .route small{display:block;color:var(--mute);font-size:.78rem}
 @media(hover:hover){.route:hover>b{color:var(--red)}}
 /* 海報 */
-.postwrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:14px}
-.poster{width:100%;max-width:520px;aspect-ratio:210/297;margin:0 auto;background:#f3efe7;color:#1c2025;padding:7% 8%;display:grid;align-content:start;gap:2.2%;position:relative;font-size:clamp(9px,2.2vw,13px)}
+.postwrap{overflow:auto;border:1px solid var(--line);border-radius:2px;background:var(--paper);padding:14px}
+.poster{width:100%;max-width:520px;aspect-ratio:210/297;margin:0 auto;background:#fff;border:1px solid #1f1b14;color:#1f1b14;padding:7% 8%;display:grid;align-content:start;gap:2.2%;position:relative;font-size:clamp(9px,2.2vw,13px)}
 .poster .pk{margin:0;font-size:.9em;letter-spacing:.4em;color:#5c6168}
-.poster .pstamp{position:absolute;right:8%;top:6%;width:3.6em;height:3.6em;display:grid;place-items:center;border:.25em solid #a65c3a;border-radius:.8em;color:#a65c3a;font:700 2em/1 "Noto Serif TC",serif;transform:rotate(-9deg)}
-.poster h1{margin:4% 0 0;font:700 4.4em/1.08 "Noto Serif TC",serif;letter-spacing:.05em}
+.poster .pstamp{position:absolute;right:8%;top:6%;width:3.6em;height:3.6em;display:grid;place-items:center;border:.25em solid #b0231c;border-radius:.8em;color:#b0231c;font:700 2em/1 var(--serif);transform:rotate(-9deg)}
+.poster h1{margin:4% 0 0;font:700 4.4em/1.08 var(--serif);letter-spacing:.05em}
 .poster h1 span{background:linear-gradient(transparent 70%,rgba(166,92,58,.28) 70%,rgba(166,92,58,.28) 94%,transparent 94%)}
-.poster .pl{margin:0;font-size:1.3em;color:#3a3f45;border-top:.18em solid #1c2025;padding-top:3%}
-.poster .pqr{width:38%;justify-self:center;margin-top:3%;background:#fff;padding:2%;border-radius:4px}
+.poster .pl{margin:0;font-size:1.3em;color:#1f1b14;border-top:.18em solid #1f1b14;padding-top:3%}
+.poster .pqr{width:38%;justify-self:center;margin-top:3%;background:#fff;padding:2%;border-radius:2px}
 .poster .pqr svg{display:block;width:100%;height:auto}
 .poster .purl{margin:0;text-align:center;font:600 1.1em Manrope,sans-serif;letter-spacing:.04em}
 .poster .pfeat{margin:2% 0 0;padding:0;list-style:none;display:grid;gap:.4em;font-size:1.15em}
-.poster .pfeat li::before{content:"・";color:#a65c3a}
+.poster .pfeat li::before{content:"・";color:#b0231c}
 .poster .pfoot{position:absolute;left:8%;right:8%;bottom:5%;margin:0;font-size:.85em;color:#5c6168;border-top:1px solid #d8d1c4;padding-top:2%}
 @media print{
   @page{size:A4 portrait;margin:0}
@@ -1170,14 +1166,14 @@ body.mapmode .picktray{bottom:calc(var(--tb) + 12px)}
 .glists[open] summary::after{transform:rotate(-135deg)}
 .glists .note{margin:0 0 10px;border:0;padding:0}
 .glbody{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:12px}
-.glink{display:inline-flex;align-items:center;gap:4px;padding:7px 12px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;font-size:.84rem;background:var(--card)}
+.glink{display:inline-flex;align-items:center;gap:4px;padding:7px 12px;border:1px solid var(--line);border-radius:2px;color:var(--ink);text-decoration:none;font-size:.84rem;background:var(--card)}
 .glink svg{width:13px;height:13px;color:var(--mute)}
 .glink.rel{border-color:var(--ink);font-weight:600}
 @media(hover:hover){.glink:hover{border-color:var(--ink)}}
 .gembed{display:grid;gap:4px}
 .gembed small{color:var(--mute);font-size:.78rem;line-height:1.6}
-.gframe{width:100%;aspect-ratio:4/3;border:0;border-radius:12px;background:var(--paper)}
-.pinbar{display:grid;gap:10px;margin:6px 0 10px;padding:14px;border:2px solid var(--red);border-radius:14px;background:var(--redtint)}
+.gframe{width:100%;aspect-ratio:4/3;border:0;border-radius:2px;background:var(--paper)}
+.pinbar{display:grid;gap:10px;margin:6px 0 10px;padding:14px;border:2px solid var(--red);border-radius:2px;background:var(--redtint)}
 .pinbar p{margin:0;font-weight:600;display:grid;gap:2px}.pinbar small{font-weight:400;color:var(--mute);font-size:.8rem}
 .pinbar>div{display:flex;flex-wrap:wrap;gap:8px}
 .pinst{margin:0 0 0 calc(2.4em + 12px);font-size:.8rem;font-weight:600;color:var(--red)}
@@ -1186,7 +1182,7 @@ body.mapmode .picktray{bottom:calc(var(--tb) + 12px)}
 .wheel .dbody{justify-items:center;text-align:center}
 .wheel .dbody>div:first-child{justify-self:stretch;text-align:start}
 .wmeals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%}
-.wmeals button{min-height:46px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font:inherit;font-weight:600;cursor:pointer}
+.wmeals button{min-height:46px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:2px;font:inherit;font-weight:600;cursor:pointer}
 .wmeals button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .wfav{justify-self:start;font-size:.9rem}
 .wstage{position:relative;width:min(300px,78vw);aspect-ratio:1;margin:6px 0}
@@ -1207,7 +1203,7 @@ body.mapmode .picktray{bottom:calc(var(--tb) + 12px)}
 .ftaste{margin:0;align-self:end;font:600 1rem/1.8 var(--serif);color:#fff;letter-spacing:.04em;max-width:30em}
 .tastebox{margin:0 0 18px;padding:12px 0 12px 16px;border-left:3px solid var(--red);font:500 .95rem/1.85 var(--serif);color:var(--ink)}
 .ntc1{margin:4px 0 0;font:700 .82rem/1.5 var(--sans);color:var(--red);letter-spacing:.03em}
-.ntc{display:grid;gap:8px;padding:14px 16px;border:1px solid var(--line);border-left:3px solid var(--red);border-radius:4px;background:var(--paper,transparent)}
+.ntc{display:grid;gap:8px;padding:14px 16px;border:1px solid var(--line);border-left:3px solid var(--red);border-radius:2px;background:var(--paper,transparent)}
 .ntc .lbl{margin:0}.ntc p{margin:0;line-height:1.8}.ntc small{color:var(--mute);line-height:1.7}
 .ntc ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .ntc li{padding:4px 10px;border:1px solid var(--line);border-radius:999px;font-size:.9rem}
@@ -1224,14 +1220,6 @@ body.mapmode .picktray{bottom:calc(var(--tb) + 12px)}
 :root{--d1:.15s;--d2:.25s;--d3:.4s;--sp1:8px;--sp2:16px;--sp3:24px;--sp4:40px;--sp5:64px}
 /* 首頁命運卡 */
 .sparse .hero .quick{display:none}
-.fatecard .fth{margin:2px 0 4px;font:600 clamp(1.6rem,4vw,2rem)/1.3 var(--serif);letter-spacing:.06em;color:var(--ink)}
-.fatemeals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 4px}
-.fatemeals button{display:grid;gap:2px;justify-items:center;padding:14px 4px 12px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--ink);cursor:pointer;font:inherit;min-height:64px;transition:transform var(--d1) var(--ease),border-color var(--d2),background var(--d2)}
-.fatemeals b{font:600 1.08rem var(--serif);letter-spacing:.08em}
-.fatemeals small{font:500 .72rem var(--num);color:var(--mute);letter-spacing:.04em}
-.fatemeals button.now{border-color:var(--red);box-shadow:inset 0 -3px 0 var(--red)}
-.fatemeals button:active{transform:scale(.96)}
-@media(hover:hover){.fatemeals button:hover{border-color:var(--ink)}}
 .pgfoot{margin:10px 0 0;font-size:.82rem;color:var(--mute);line-height:1.7}
 .pgfoot .linkbtn{font-size:.82rem}
 /* 頁首小幫手 */
@@ -1266,21 +1254,21 @@ body.admin .adminonly{display:grid}
 main{min-height:calc(100svh - 64px)}
 body.mapmode main{min-height:0}
 /* 空白狀態加上印章 */
-.empty::before{content:"食";display:grid;place-items:center;width:52px;height:52px;border:2px solid var(--red);border-radius:12px;color:var(--red);font:700 1.5rem var(--serif);transform:rotate(-8deg);opacity:.85}
+.empty::before{content:"食";display:grid;place-items:center;width:52px;height:52px;border:2px solid var(--red);border-radius:2px;color:var(--red);font:700 1.5rem var(--serif);transform:rotate(-8deg);opacity:.85}
 /* 微互動 */
 .btn,.chip,.qa,.tools button,.linkbtn{transition:transform var(--d1) var(--ease),background var(--d2),border-color var(--d2),color var(--d2)}
 .btn:active,.chip:active,.qa:active,.tools button:active{transform:scale(.97)}
 [data-view]:not([hidden]){animation:viewIn var(--d3) var(--ease)}
 @keyframes viewIn{from{opacity:0;transform:translateY(8px)}}
 body.mapmode [data-view]{animation:none}
-@media(prefers-reduced-motion:reduce){[data-view]:not([hidden]){animation:none}.btn:active,.chip:active,.qa:active,.fatemeals button:active{transform:none}}
+@media(prefers-reduced-motion:reduce){[data-view]:not([hidden]){animation:none}.btn:active,.chip:active,.qa:active{transform:none}}
 /* 鍵盤彈出 */
 body.kb .tabbar,body.kb .totop{display:none}
 /* 導覽示意：轉盤 */
 .dm-wheel{display:grid;justify-items:center;gap:10px}
 .dm-wheel svg{width:118px;height:118px;animation:dmSpin 3.6s var(--ease) infinite}
 @keyframes dmSpin{0%{transform:rotate(0)}60%,100%{transform:rotate(585deg)}}
-.dm-meals{display:flex;gap:6px}.dm-meals span{padding:3px 10px;border:1px solid var(--line);border-radius:4px;font-size:.78rem;color:var(--mute)}
+.dm-meals{display:flex;gap:6px}.dm-meals span{padding:3px 10px;border:1px solid var(--line);border-radius:2px;font-size:.78rem;color:var(--mute)}
 .dm-meals .on{border-color:var(--red);color:var(--red);font-weight:700}
 @media(prefers-reduced-motion:reduce){.dm-wheel svg{animation:none}}
 /* ===== 1.11 第二輪 ===== */
@@ -1339,7 +1327,7 @@ html.loaderr #fTime,html.loaderr #fOpen{display:none}
 .stamp0{width:78px;height:78px;border-radius:14px;border:1.5px dashed var(--line);display:grid;place-items:center;color:var(--line);font:700 1.6rem var(--serif);transform:rotate(var(--r))}
 .field .hint{display:block;margin-top:6px;font-size:.82rem;line-height:1.7;color:var(--mute)}
 /* ===== 1.12 雜誌明體與大幅精簡 ===== */
-:root{--serif:"Noto Serif TC","Songti TC","PMingLiU",serif;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--num:"Noto Sans TC","PingFang TC",system-ui,sans-serif}
+:root{--serif:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--num:"Noto Sans TC","PingFang TC",system-ui,sans-serif}
 body,button,input,select,textarea{font-family:var(--sans)}
 body{line-height:1.85;letter-spacing:.03em}
 h1,h2,h3,.fth,.tile b,.card h3,.grp h3{font-family:var(--serif);font-weight:600;letter-spacing:.08em}
@@ -1350,7 +1338,6 @@ b,strong{font-weight:700}
 .sect h2[data-no]::before,[data-no]::before{display:none!important}
 .hero .kicker,.hero .vert{display:none!important}
 .hero h1 .mark{background:none!important}
-.fatecard,.progcard{border-top:0;border-bottom:0;padding-top:8px}
 .tiles{border-top:1px solid var(--line)}
 .tile{padding:20px 2px}
 .sect{padding-block:clamp(40px,7vw,72px)}
@@ -1366,13 +1353,12 @@ b,strong{font-weight:700}
 /* 店家詳情 */
 .qacts.q4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .qa{background:none;border:0;min-height:62px}
-.qa.pri{background:var(--ink);color:var(--bg);border-radius:12px}
+.qa.pri{background:var(--ink);color:var(--bg);border-radius:2px}
 .qa[aria-pressed=true]{color:var(--red)}
 .dmore summary{font-size:.92rem}
 .dmore .pickrow,.dmore .gembed{border:0;padding:0}
 dl.info,.info{border-top:0}
 .hero{padding-block:clamp(28px,5vw,64px) clamp(16px,3vw,32px)}
-#cuisineSect{padding-top:clamp(24px,4vw,40px)!important}
 /* 推薦頁 */
 [data-view="add"] .steps{display:none}
 #modeNote{display:none}
@@ -1392,17 +1378,13 @@ dl.info,.info{border-top:0}
 h1,h2,h3,.fth,.tile b,.card h3,.grp h3{font-weight:600}
 .hero h1{font-weight:400}
 .pill,.lbl,.chip,.btn,.qa{font-weight:400}
-b,strong,.btn.pri,.fatemeals b{font-weight:700}
+b,strong,.btn.pri{font-weight:700}
 :root[lang=en] h1,:root[lang=en] h2,:root[lang=en] h3,:root[lang=en] .fth,:root[lang=en] .tile b,:root[lang=en] .card h3{letter-spacing:.01em}
 :root[lang=en] .hero h1{letter-spacing:0;line-height:1.05}
-:root[lang=en] .fatemeals b{font-size:.92rem;letter-spacing:0;white-space:nowrap}
 :root[lang=en] .brand b,:root[lang=en] .logo b{letter-spacing:.04em}
 /* 電腦版放大一級 */
 @media(min-width:1180px){
   html{font-size:calc(var(--fs) * 1.1)}
-  .fatecard .fth{font-size:2.2rem}
-  .fatemeals button{min-height:76px}
-  .fatemeals b{font-size:1.2rem}
 }
 .wtip{display:block;margin-top:8px;font-size:.82rem;color:var(--redtx);line-height:1.6}
 /* 效能：畫面外的卡片與區塊先不排版 */
@@ -1410,7 +1392,6 @@ b,strong,.btn.pri,.fatemeals b{font-weight:700}
 .list .grp{content-visibility:auto;contain-intrinsic-size:auto 64px}
 #cuisineSect .tile{content-visibility:auto;contain-intrinsic-size:auto 96px}
 .mapcol{isolation:isolate}
-.cue{transition:opacity .4s ease}.cue.off{opacity:0;pointer-events:none}
 /* 沒有地圖時：清單排滿 */
 .nomap .mapcol{display:none}
 @media(min-width:941px){
@@ -1432,7 +1413,6 @@ b,strong,.btn.pri,.fatemeals b{font-weight:700}
 /* 英文、大字時底部導覽不重疊 */
 .tabbar a{min-width:0}.tabbar span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tabbar a{font-size:min(.7rem,13px)}:root[lang=en] .tabbar a{font-size:min(.66rem,10.5px)}
-@media(max-width:380px){:root[lang=en] .fatemeals{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* 筆電：矮螢幕不裁切 */
 .list .card,#savedList .card{padding-inline:10px;margin-inline:-8px}
 .dlg>.x,.sheet>.x{position:sticky;top:12px;float:right;margin:12px 12px -56px auto;right:auto;z-index:6}
@@ -1459,68 +1439,18 @@ b,strong,.btn.pri,.fatemeals b{font-weight:700}
   #dispBody>h3,#dispBody>.btn{grid-column:1/-1}
 }
 @media(max-width:860px){.hero .wrap>.progcard{justify-self:start;width:min(100%,560px)}}
-.cue{display:none}
 @media(min-width:601px){html[lang=en] .hero h1 .stamp{top:0}}
 input::placeholder{text-overflow:ellipsis}
 @media(min-width:941px) and (max-height:940px){
   .hero{min-height:calc(100svh - var(--hd));display:grid;align-items:center;padding-block:20px 72px}
   .hero>.wrap{width:100%}
-  .cue{all:unset;display:flex;align-items:center;gap:8px;position:absolute;left:50%;top:calc(100svh - 58px);transform:translateX(-50%);min-height:44px;padding:0 14px;cursor:pointer;color:var(--mute);font-size:.86rem;letter-spacing:.06em;border-radius:8px}
-  .cue:hover{color:var(--ink)}.cue:focus-visible{outline:2px solid var(--red)}
-  .cue svg{width:18px;height:18px;animation:cueBob 2.4s ease-in-out infinite}
   .scenes{scroll-margin-top:calc(var(--hd) + 24px);padding-top:24px}
 }
 @keyframes cueBob{50%{transform:translateY(4px)}}
-@media(prefers-reduced-motion:reduce){.cue svg{animation:none}}
 /* 手機：食物留著，只有中間那一列在動 */
 .touch .tile.play:not(.live) .food :is(*,b){animation-play-state:paused!important}
 .touch .tile.play:not(.live) .food,.touch .tile.play:not(.live) .food b{will-change:auto}
 .touch .tile .food{transition:opacity .2s ease,clip-path .75s cubic-bezier(.25,.6,.3,1)!important}
-/* ===== 點餐單 ===== */
-/* 標楷體：數位發展部全字庫正楷體，OFL 1.1，只留網站用到的字，見 fonts/LICENSE-OFL.txt */
-@font-face{font-family:"TW-Kai Slip";src:url(fonts/kai-slip.woff2) format("woff2");font-display:swap;unicode-range:U+3000,U+3001,U+30FB,U+4E00,U+4E09,U+4E0B,U+4E0D,U+4E2D,U+4E86,U+4EE5,U+4F60,U+4F86,U+5065,U+5148,U+5149,U+5168,U+516C,U+518D,U+51FA,U+5206,U+5230,U+524D,U+52FE,U+5348,U+53BB,U+53E3,U+53EA,U+53EF,U+53F0,U+5403,U+540D,U+544A,U+5473,U+54C1,U+54EA,U+554F,U+55AE,U+56DE,U+570B,U+591C,U+5927,U+5BB5,U+5C0F,U+5C11,U+5C1A,U+5C31,U+5E97,U+5EB7,U+5F0F,U+5F35,U+60F3,U+62BD,U+6392,U+63A5,U+6536,U+6539,U+653E,U+6578,U+6599,U+65E5,U+65E9,U+662F,U+6642,U+665A,U+6709,U+671F,U+672A,U+696D,U+6C92,U+6D32,U+71D2,U+71DF,U+725B,U+7269,U+7406,U+751C,U+7570,U+767C,U+7684,U+76F4,U+78BA,U+7E2E,U+7FFB,U+8089,U+85CF,U+8606,U+8A66,U+8A8D,U+8F15,U+9001,U+9019,U+901B,U+904E,U+90E8,U+90FD,U+91CD,U+934B,U+958B,U+9593,U+9762,U+985E,U+98DF,U+98EF,U+98F2,U+9910,U+9EB5,U+9EDE,U+FF08,U+FF09,U+FF0C,U+FF10,U+FF11,U+FF12,U+FF13,U+FF14,U+FF15,U+FF16,U+FF17,U+FF18,U+FF19}
-@font-face{font-family:"TW-Kai Slip";src:url(fonts/kai-shops.woff2) format("woff2");font-display:swap;unicode-range:U+3010,U+3011,U+304D,U+3059,U+306E,U+3112,U+3124,U+3127,U+4E01,U+4E03,U+4E04,U+4E0A,U+4E28,U+4E32,U+4E38,U+4E43,U+4E4B,U+4E5D,U+4E8C,U+4E94,U+4E95,U+4EAB,U+4EBA,U+4ECA,U+4ED4,U+4ED6,U+4ED9,U+4F11,U+4F2F,U+4F4D,U+4F4E,U+4F5C,U+4F70,U+4F73,U+4F9B,U+4FBF,U+4FE1,U+5009,U+5047,U+505C,U+5085,U+50B3,U+50F9,U+5104,U+512A,U+5143,U+5144,U+5165,U+5167,U+516B,U+516D,U+5176,U+51B0,U+5207,U+521D,U+5228,U+5229,U+5249,U+529B,U+52A9,U+52AA,U+52D9,U+5305,U+5317,U+5320,U+532F,U+5341,U+5357,U+5361,U+539A,U+539F,U+53C4,U+53C9,U+53CB,U+53D7,U+53E4,U+53F3,U+53F8,U+5409,U+540E,U+5410,U+5427,U+5442,U+5468,U+5477,U+547C,U+548C,U+5496,U+54E9,U+552E,U+5537,U+5561,U+5575,U+55E8,U+5609,U+56DB,U+56FA,U+570D,U+5712,U+5713,U+5718,U+571F,U+5728,U+5730,U+5742,U+574A,U+5802,U+5834,U+584A,U+58FD,U+590F,U+591A,U+5929,U+592A,U+5947,U+597D,U+5982,U+5999,U+59CA,U+59D0,U+5A01,U+5A25,U+5A46,U+5ABD,U+5B50,U+5B63,U+5B89,U+5B8C,U+5B97,U+5B98,U+5B9A,U+5B9C,U+5BA2,U+5BA4,U+5BB4,U+5BB6,U+5BCC,U+5BD3,U+5BF6,U+5C08,U+5C45,U+5C4B,U+5C71,U+5CA9,U+5D50,U+5DDD,U+5DE5,U+5DF7,U+5E02,U+5E2B,U+5E38,U+5E73,U+5E74,U+5E78,U+5E7D,U+5E84,U+5EAB,U+5EDA,U+5EE3,U+5EF3,U+5F04,U+5F18,U+5F1F,U+5F90,U+5FA9,U+5FC3,U+606F,U+6085,U+610F,U+6176,U+623F,U+6247,U+624B,U+627E,U+6284,U+62AB,U+62C9,U+62FE,U+63A8,U+63AC,U+63D0,U+6416,U+6524,U+652A,U+6587,U+65B0,U+65B9,U+65C1,U+65CF,U+660E,U+6625,U+6674,U+66AB,U+66AE,U+6703,U+6708,U+670D,U+671B,U+672C,U+674E,U+6750,U+6770,U+677E,U+677F,U+6797,U+679C,U+67D2,U+67F3,U+6876,U+68EE,U+6912,U+695A,U+6975,U+69AE,U+6A02,U+6B50,U+6B63,U+6B78,U+6BCD,U+6C11,U+6C23,U+6C34,U+6C38,U+6C41,U+6C46,U+6C60,U+6C7D,U+6C99,U+6CB3,U+6CB9,U+6CBB,U+6CF0,U+6D17,U+6D3B,U+6D69,U+6D6E,U+6D77,U+6DAE,U+6DBC,U+6DE1,U+6DF1,U+6DFB,U+6E05,U+6E2F,U+6E58,U+6E6F,U+6E90,U+6EAB,U+6ECB,U+6EF4,U+6EF7,U+6EFE,U+6EFF,U+6F3F,U+6F6E,U+7058,U+7063,U+706B,U+7092,U+70AD,U+70B8,U+70CF,U+70D8,U+70E4,U+70FD,U+7117,U+7119,U+7121,U+7136,U+714E,U+716E,U+718A,U+71B1,U+71C9,U+71D5,U+71F4,U+7206,U+7210,U+7238,U+723A,U+7247,U+724C,U+7375,U+7389,U+738B,U+7396,U+7403,U+7426,U+746A,U+74DC,U+751F,U+7530,U+753A,U+7576,U+7599,U+760B,U+7629,U+767D,U+767E,U+76AE,U+76D2,U+76DB,U+770B,U+77F3,U+7802,U+7897,U+78B3,U+798F,U+79E7,U+7A0B,U+7AA9,U+7AD9,U+7BC9,U+7C60,U+7C73,U+7C89,U+7CA5,U+7CBE,U+7D05,U+7D14,U+7D19,U+7D20,U+7D71,U+7D72,U+7DA0,U+7DDA,U+7DE3,U+7DFB,U+7E3D,U+7F85,U+7F8E,U+7FA9,U+7FB9,U+8001,U+8056,U+808C,U+809A,U+80D6,U+80E1,U+8106,U+8150,U+8173,U+8178,U+81EA,U+81ED,U+8205,U+8208,U+8272,U+82B1,U+82F1,U+8336,U+8349,U+838A,U+83AB,U+83DC,U+83EF,U+840A,U+842C,U+8449,U+849C,U+8525,U+852C,U+856F,U+85A6,U+85A9,U+85B0,U+865F,U+86B5,U+86CB,U+8700,U+871C,U+8766,U+87A2,U+8857,U+8944,U+898B,U+89C0,U+8A00,U+8A02,U+8A18,U+8A31,U+8A73,U+8A79,U+8ACB,U+8B9A,U+8C46,U+8C50,U+8C5A,U+8C61,U+8C6A,U+8C6C,U+8C9D,U+8CBC,U+8CC0,U+8CE2,U+8CE3,U+8CEA,U+8D77,U+8D8A,U+8DB3,U+8DE1,U+8DEF,U+8ECA,U+8FA3,U+8FB0,U+901A,U+9031,U+9032,U+9038,U+9053,U+9054,U+908A,U+90A3,U+912D,U+9130,U+9165,U+9175,U+9178,U+9189,U+91D1,U+91DC,U+91E3,U+9285,U+9322,U+9435,U+9577,U+9580,U+9592,U+963F,U+9673,U+967D,U+96C0,U+96C6,U+96DE,U+96EA,U+96F7,U+96FB,U+971E,U+9738,U+9752,U+978D,U+97D3,U+97F3,U+982D,U+98A8,U+98FD,U+9903,U+9905,U+9928,U+9957,U+9999,U+99B3,U+9AA8,U+9AD4,U+9AD8,U+9B3C,U+9B54,U+9B5A,U+9BAE,U+9D1B,U+9D26,U+9D28,U+9E79,U+9E7D,U+9EA5,U+9EBB,U+9EC3,U+9ED8,U+9F0E,U+9F3B,U+9F8D,U+FF0E,U+FF1A,U+FF5C}
-
-.slipbar{display:flex;gap:8px;align-items:center;justify-content:flex-end;max-width:460px;margin:0 auto 10px}
-.slipbar button{min-width:44px;min-height:44px;background:none;border:1px solid var(--line);border-radius:4px;color:var(--ink);font:inherit;cursor:pointer}
-.slipbar output{min-width:3.4em;text-align:center;color:var(--mute);font-size:.85rem}
-#slipTurn{margin-inline-start:auto;order:-1;margin-inline:0 auto;padding:0 16px}
-.slipview{max-width:460px;margin:0 auto;overflow:auto;perspective:1400px;touch-action:pan-x pan-y;padding:4px 2px 14px}
-.slip{display:grid;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.1,.2,1)}
-.slip.turned{transform:rotateY(180deg)}
-.slip.still{transition:none}
-.slip.flat{transform:none;transform-style:flat;transition:none}.slip.flat .face{transform:none;backface-visibility:visible;-webkit-backface-visibility:visible}.slip.flat:not(.turned) .back,.slip.flat.turned .front{visibility:hidden}.slipview:has(.flat){perspective:none}
-.face{--kai:"TW-Kai Slip","DFKai-SB","BiauKaiTC","BiauKai","Kaiti TC",serif;--hei:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#ecdc9c;color:#1f1b14;padding:20px 16px 22px;box-shadow:0 1px 2px rgba(0,0,0,.18),0 8px 18px -12px rgba(0,0,0,.35);font-family:var(--kai);font-size:1.3rem;-webkit-text-stroke:.35px currentColor}
-.face.back{transform:rotateY(180deg)}
-.face h3{margin:6px 0 10px;font:700 clamp(1.8rem,9.2vw,2.3rem)/1.25 var(--hei);color:inherit;letter-spacing:.02em;text-align:start}
-.shead{display:flex;align-items:flex-end;gap:6px;font-family:var(--hei);font-size:1.15rem;-webkit-text-stroke:0}.shead u{flex:0 1 150px;text-decoration:none;border-bottom:1px solid #1f1b14;text-align:center;color:#27408b;font:italic 1.35rem/1.2 "Bradley Hand","Segoe Print","Noteworthy",cursive;transform:rotate(-2deg);transform-origin:left bottom}
-.face table{width:100%;border-collapse:collapse;border:2px solid #1f1b14}
-.face th,.face td{border:1.3px solid #1f1b14;height:54px;padding:0 6px;font-weight:400}
-.face thead th{height:42px;white-space:nowrap;font:400 1.2rem/1 var(--hei);text-align:center;-webkit-text-stroke:0}
-.face tbody th{font-size:1.8rem;line-height:1.15;text-align:center;-webkit-text-stroke:.6px currentColor}
-.inm{display:block;width:min(5.2em,100%);margin:0 auto;text-align:justify;text-align-last:justify}
-html[lang=en] .inm{text-align:center;text-align-last:center}
-.face td{width:62px;text-align:center;padding:0}
-.face td.num{font:400 1.5rem/1 "Noto Serif TC","PMingLiU",serif;letter-spacing:.1em;-webkit-text-stroke:0}
-.face [data-row]{cursor:pointer}
-.tick{display:block;width:100%;height:52px;background:none;border:0;cursor:pointer;color:#27408b;font:700 2.3rem/1 var(--kai)}
-.tick[aria-checked=true]::after{content:"✓";display:inline-block;transform:rotate(-8deg) scale(1.15)}
-.slab{margin:16px 0 8px;font-size:1.35rem}
-.smeals{display:flex;border:2px solid #1f1b14;margin-bottom:16px}
-.smeals button{flex:1;min-width:0;min-height:52px;padding:0 2px;background:none;border:0;border-inline-start:1.3px solid #1f1b14;color:inherit;font:inherit;font-size:1.3rem;-webkit-text-stroke:inherit;cursor:pointer}.smeals button:first-child{border:0}
-.smeals button[aria-pressed=true]{background:#1f1b14;color:#ecdc9c}
-.slip .ssend{display:block;width:100%;min-height:58px;margin-top:16px;background:#b0231c;border:0;color:#fff8e6;font:700 1.4rem/1 var(--hei);letter-spacing:.2em;-webkit-text-stroke:0;cursor:pointer}
-.slip .sback{display:block;width:100%;min-height:50px;margin-top:10px;background:none;border:1.3px solid #1f1b14;color:inherit;font:400 1.2rem/1 var(--hei);-webkit-text-stroke:0;cursor:pointer}
-.snote{text-align:center;font-size:1.15rem;margin:10px 0 0;color:inherit}
-.face ol{list-style:none;margin:0;padding:0;border:2px solid #1f1b14}
-.face ol li + li{border-top:1.3px solid #1f1b14}
-.face ol button{display:block;width:100%;text-align:start;background:none;border:0;padding:14px 12px;color:inherit;font:inherit;-webkit-text-stroke:inherit;cursor:pointer}
-.face ol b{display:block;font-size:1.75rem;-webkit-text-stroke:.6px currentColor;font-weight:400;line-height:1.3}.face ol span,.face ol small{display:block;font-size:1.15rem;line-height:1.5;margin-top:2px}
-.face ol small{font-family:var(--hei);font-size:1rem;-webkit-text-stroke:0}
-.face :focus-visible{outline:2px solid #b0231c;outline-offset:-2px}
-@media(max-width:359px){.face{padding-inline:12px}.face tbody th{font-size:1.45rem}.face td{width:54px}.face thead th{font-size:1.05rem;padding:0 2px}.smeals button{font-size:1.1rem}}
-.allcu{margin-top:18px;border-top:1px solid var(--line)}.allcu summary{min-height:48px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--mute)}
-@media(prefers-reduced-motion:reduce){.slip{transition:none}}
 /* ===== 現在出門 ===== */
 .geoask{border:1px solid var(--ink);padding:18px;margin:0 0 18px}#outBox .geoask h3{margin:0 0 6px;font-size:1.15rem}.geoask p{margin:0;font-size:.95rem}.geoask ul{margin:6px 0 10px;padding-inline-start:1.2em;font-size:.95rem;line-height:1.8}
 .geobtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.geobtns .btn{flex:1 1 200px;justify-content:center}
@@ -1536,6 +1466,79 @@ html[lang=en] .inm{text-align:center;text-align-last:center}
 .outlist button{flex:1;min-width:0;text-align:start;border:0;background:none;color:var(--ink);font:inherit;padding:14px 0;cursor:pointer}.outlist b,.outlist span{display:block}.outlist span{color:var(--mute);font-size:.88rem}
 .outlist a{min-height:44px;display:flex;align-items:center;padding:0 6px;color:var(--ink);text-underline-offset:4px}
 .gorow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:14px 0 4px;color:var(--mute);font-size:.92rem}.gorow a{min-height:44px;display:inline-flex;align-items:center;color:var(--ink);text-underline-offset:4px}
+/* ===== 2.0 點菜單版面 ===== */
+h1,h2,h3,.fth,.tile b,.grp h3{font-weight:700!important;letter-spacing:.01em!important}
+.home{max-width:1240px;margin-inline:auto;padding-inline:max(5vw,20px);display:grid;grid-template-columns:minmax(0,1fr)}
+.home .wrap{max-width:none;padding-inline:0;margin:0;display:block}
+.home .hero{min-height:0;display:block;overflow:visible;padding:26px 0 22px}
+.home .hero h1{font-size:clamp(2.4rem,11vw,3.6rem);line-height:1.15}.home .hero h1 span{display:inline}.home .hero h1 .stamp{display:grid}
+.home .hero .lead{margin:8px 0 18px;max-width:none;font-size:1.02rem;line-height:1.7;letter-spacing:0;padding-inline-end:0}
+.home .hero h1 .stamp{top:0;width:56px;height:56px;font-size:1.6rem}
+.home .outsect{padding-block:26px 8px}.home .outsect h2{font-size:1.6rem;margin:0 0 6px}
+@media(min-width:941px){
+  .home{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(48px,7vw,110px);padding-block:44px 24px}
+  .home .hero{grid-area:1/1;padding:8px 0 28px}.homefate{grid-area:2/1}.home .outsect{grid-area:1/2/3/3;padding-block:0}
+  .home{grid-template-rows:auto 1fr}
+}
+.outsect .wrap{max-width:none}
+.geoask{border:0;border-block:1.3px solid var(--rule);padding:14px 0 6px}#outBox .geoask h3{font-size:1.08rem;margin:0}.geobtns{margin-top:10px;flex-wrap:nowrap}.geobtns .btn{flex:1 1 0;min-width:0;padding-inline:4px;white-space:nowrap}
+.geoask summary{min-height:44px;display:inline-flex;align-items:center;cursor:pointer;color:var(--mute);font-size:.92rem;text-decoration:underline;text-underline-offset:4px}.geoask ul{margin:0 0 10px}
+/* 找店：點菜單表格 */
+.list,#savedList{border:0}
+.fsel,.fbar .btn,.chip{border-radius:2px}
+.list .card,#savedList .card{margin-inline:0;padding:14px 12px;border-bottom:1.3px solid var(--rule)}
+.card h3{font-size:1.2rem;line-height:1.4;font-weight:700!important}.outlist b{font-size:1.1rem}
+.list .grpall{list-style:none;text-align:end}.list .grpall .linkbtn{min-height:44px}
+.list .grp{display:block;padding:0;margin:0;border:0;border-bottom:1.3px solid var(--rule);background:var(--bg);content-visibility:visible;position:sticky;top:0;z-index:3}
+.list .grpall + .grp{border-top:2px solid var(--rule)}
+.list .grp h3{font-size:1rem;color:var(--ink)}
+.list .grp button{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:8px 12px;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer;text-align:start}
+.list .grp b{flex:1;font:700 1.15rem/1.3 var(--sans);letter-spacing:.02em}
+.list .grp span{color:var(--mute);font:400 1.05rem var(--sans)}
+.list .grp button::after{content:"＋";font:400 1.4rem/1 var(--sans);width:1.2em;text-align:center}.list .grp button[aria-expanded=true]::after{content:"－"}
+.list .grp button[aria-expanded=true]{background:var(--ink);color:var(--bg)}.list .grp button[aria-expanded=true] span{color:inherit}
+@media(hover:hover){.list .grp button:hover{background:var(--paper)}.list .grp button[aria-expanded=true]:hover{background:var(--ink)}}
+@media(max-width:940px){.nomap .list .grp{top:calc(var(--hd) + var(--fb))}}
+@media(min-width:941px){.nomap .list{column-gap:0}.nomap .list .card{border-inline-end:1.3px solid var(--line)}}
+.nomap .list .grpall{grid-column:1/-1}
+/* 按鈕、表單方正 */
+.btn,.inp,.opt,.panel{box-shadow:none}
+.panel{border-color:var(--rule)}
+.food.noodle{inset-inline-start:16px}
+@media(max-width:560px){.qacts{padding-inline-end:50px!important}}
+.poster .pfeat{padding-bottom:2.6em}.poster h1 span{background:none!important}
+/* 標題和印章排在同一行，字放大也不會疊在一起 */
+.home .hero h1{display:flex;align-items:center;flex-wrap:wrap;gap:4px 0}.home .hero h1 .stamp{position:static;margin-inline-start:auto;flex:none;font-size:26px}:root[lang=en] .hero h1 [data-i=heroT1]{margin-inline-end:.25em}
+/* 選餐別轉一下 */
+.fatecard .fth{margin:2px 0 4px;font:600 clamp(1.6rem,4vw,2rem)/1.3 var(--serif);letter-spacing:.06em;color:var(--ink)}
+.fatemeals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 4px}
+.fatemeals button{display:grid;gap:2px;justify-items:center;padding:14px 4px 12px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--ink);cursor:pointer;font:inherit;min-height:64px;transition:transform var(--d1) var(--ease),border-color var(--d2),background var(--d2)}
+.fatemeals b{font:600 1.08rem var(--serif);letter-spacing:.08em}
+.fatemeals small{font:500 .72rem var(--num);color:var(--mute);letter-spacing:.04em}
+.fatemeals button.now{border-color:var(--red);box-shadow:inset 0 -3px 0 var(--red)}
+.fatemeals button:active{transform:scale(.96)}
+@media(hover:hover){.fatemeals button:hover{border-color:var(--ink)}}
+.fatecard,.progcard{border-top:0;border-bottom:0;padding-top:8px}
+:root[lang=en] .fatemeals b{font-size:.92rem;letter-spacing:0;white-space:nowrap}
+  .fatecard .fth{font-size:2.2rem}
+  .fatemeals button{min-height:76px}
+  .fatemeals b{font-size:1.2rem}
+@media(max-width:380px){:root[lang=en] .fatemeals{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fatemeals button{position:relative;overflow:hidden}
+.fatemeals button::after{content:"";position:absolute;right:9px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--red);opacity:0;transform:translateY(34px);transition:transform .9s var(--ease) .5s,opacity .7s ease .5s}
+.fatemeals button:is(.now,:hover,:active,:focus-visible)::after{transition-delay:0s}
+.fatemeals [data-fm=latenight]::after{background:none;box-shadow:inset -3px -1px 0 0 var(--red)}
+.fatemeals button:is(.now,:active,:focus-visible)::after{opacity:.85;transform:none}
+@media(hover:hover){.fatemeals button:hover::after{opacity:.85;transform:none}}
+@media(max-width:600px){:root[lang=en] .fatemeals button::after{content:none}}
+.homefate{padding:18px 0 8px;border-top:2px solid var(--rule)}.homefate .progcard{all:unset;display:block}.homefate .progcard[hidden]{display:none}
+.homefate .fth{font:700 1.45rem/1.3 var(--sans)!important;margin:0}.homefate .pgk{display:none}.homefate .pgt{margin:4px 0 0;color:var(--mute)}
+.fatemeals b{font:700 1.08rem var(--sans);letter-spacing:.04em}.fatemeals button{border-radius:2px;border-color:var(--rule)}.homefate .pgfoot{margin:10px 0 0;font-size:.92rem;color:var(--mute)}
+#cuisineSect{padding-top:clamp(28px,4vw,48px)}
+@media(prefers-reduced-motion:reduce){.fatemeals button::after{transition:none}}
+:root[lang=en] .list .grp b{font:700 1.1rem/1.3 var(--sans);letter-spacing:0;-webkit-text-stroke:0}
+.qstamp{border-radius:10px!important}
+@media(max-width:940px){html{scroll-padding-bottom:calc(var(--tb) + 16px)}}
 /* 對話框關閉 */
 dialog.closing{animation:dlgOut .28s cubic-bezier(.4,0,.7,.2) forwards;pointer-events:none}
 dialog.closing::backdrop{animation:bdOut .28s ease forwards}
@@ -1582,7 +1585,7 @@ a,button,summary,label,select{-webkit-tap-highlight-color:transparent;touch-acti
 .phterms dt{color:var(--mute)}.phterms dd{margin:0}
 .phpd summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:.92rem;text-decoration:underline;text-underline-offset:4px}
 .phpd p{margin:0;font-size:.88rem;line-height:1.85;color:var(--mute)}
-.phsum{margin:0;padding:14px 16px;background:var(--bg);border-radius:10px;font:400 .86rem/1.8 var(--sans);white-space:pre-wrap;overflow-wrap:anywhere;max-height:34vh;overflow:auto;user-select:all}
+.phsum{margin:0;padding:14px 16px;background:var(--bg);border-radius:2px;font:400 .86rem/1.8 var(--sans);white-space:pre-wrap;overflow-wrap:anywhere;max-height:34vh;overflow:auto;user-select:all}
 .phgo{justify-content:center}
 .pherr{margin:0;color:var(--redtx);font-size:.9rem;min-height:0}.pherr:empty{display:none}
 .phnav{display:flex;gap:10px;position:sticky;bottom:0;background:var(--card);padding:10px 0 2px}
@@ -1670,20 +1673,13 @@ a,button,summary,label,select{-webkit-tap-highlight-color:transparent;touch-acti
 @media(prefers-color-scheme:dark){:root:not([data-look]) .food{color:#81786a;--fw:#f3ecdf}}
 @media(prefers-reduced-motion:reduce){.play .food *,.tile.play .noodle b{animation:none!important}.food svg{transition:opacity .2s;transform:none}.food,.lead2::before{transition:opacity .2s!important;clip-path:none!important;animation:none!important}.tile.play:not(.leave) .lead2::before{opacity:0}}
 /* 餐別：太陽與月亮的位置 */
-.fatemeals button{position:relative;overflow:hidden}
-.fatemeals button::after{content:"";position:absolute;right:9px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--red);opacity:0;transform:translateY(34px);transition:transform .9s var(--ease) .5s,opacity .7s ease .5s}
-.fatemeals button:is(.now,:hover,:active,:focus-visible)::after{transition-delay:0s}
-.fatemeals [data-fm=latenight]::after{background:none;box-shadow:inset -3px -1px 0 0 var(--red)}
-.fatemeals button:is(.now,:active,:focus-visible)::after{opacity:.85;transform:none}
-@media(hover:hover){.fatemeals button:hover::after{opacity:.85;transform:none}}
-@media(max-width:600px){:root[lang=en] .fatemeals button::after{content:none}}
 /* 用手撥轉盤 */
 .wstage{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.wstage.grab{cursor:grabbing}
 .wptr{transform-origin:50% 0}
 .hero h1 .stamp{pointer-events:auto;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 /* 深淺色從按下的地方漾開 */
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
-@media(prefers-reduced-motion:reduce){.pin,.pola,.soup,.fatemeals button::after{transition:none}.dev img,.totop.done .bowl,.noodle b{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.pin,.pola,.soup{transition:none}.dev img,.totop.done .bowl,.noodle b{animation:none!important}}
 /* 捲動揭露 */
 .rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .rv.in{opacity:1;transform:none}
@@ -1694,7 +1690,7 @@ a,button,summary,label,select{-webkit-tap-highlight-color:transparent;touch-acti
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
 <script>
 {
-const VERSION = "1.20.1";
+const VERSION = "2.0.0";
 const CFG = Object.assign({googleMapsApiKey:"", livePlaces:false, githubRepo:"", feedbackFormUrl:"", reportFormUrl:"", reportFormNameField:"", photoFormUrl:"", tileUrl:"", tileUrlDark:"", tileCredit:"", siteUrl:"", cny:{from:"2027-02-05", to:"2027-02-10", showFrom:"2027-01-10", showTo:"2027-02-14"}}, window.LUZHOU_CONFIG || {});
 const CENTER = [25.0866, 121.4737];
 const BOX = {s:25.064, n:25.108, w:121.443, e:121.494};
@@ -1740,25 +1736,25 @@ const SW = ["#3d5468","#5d7790","#8aa0b5","#b9c7d3","#4a6177","#6f889f","#9cb0c2
 const T = {
 zh:{skip:"跳到主要內容",brand:"蘆洲食光",brandSub:"Luzhou Eats",navLabel:"主要導覽",tabLabel:"快速切換",tExplore:"探索",tMap:"找店",tSaved:"收藏",tAdd:"推薦",tMe:"我的",
 searchLabel:"搜尋店名、路名或口味",searchPh:"搜尋店名、路名、口味",searchBtn:"搜尋",dispLabel:"顯示設定",offline:"目前沒有網路，已載入的店家還可以瀏覽，地圖與 Google 連結暫時打不開",
-eyebrow:"蘆洲人的口袋名單",heroT1:"今天",heroT2:"吃什麼",heroLead:"這些店都是大家之前一間一間存下來的口袋名單，巷口那攤、老家附近那間，全部攤開在這裡，挑好了順手傳給家人",pick:"交給命運",goOpen:"現在誰還開著",
+eyebrow:"蘆洲人的口袋名單",heroT1:"今天",heroT2:"吃什麼",heroLead:"大家自己存的蘆洲店家，不知道吃什麼就轉一下",pick:"交給命運",goOpen:"現在誰還開著",
 dialHint:"左右拖一下，挑個肚子會餓的時間",dialLabel:"用餐時間",fDay:"哪一天",tNow:"現在",tAny:"不限時間",tAt:"指定時間",today:"今天",hourBars:"每小時營業店數",openN:n=>`${n} 間營業中`,
-byMeal:"看時段",byMealSub:"從早餐到宵夜，選個時間直接帶你去找店",byCuisine:"今天吃什麼點單",byCuisineSub:"打勾送單，幫你挑三間",
+byMeal:"看時段",byMealSub:"從早餐到宵夜，選個時間直接帶你去找店",byCuisine:"依口味找",byCuisineSub:"點一個口味，看有哪些店",
 filterTitle:"篩選",filterBtn:"篩選",fOpenShort:"營業中",fFavShort:"只看收藏",sortLabel:"排序",sOpen:"營業中優先",sDist:"離我最近",sName:"依店名",handleLabel:"展開或收合清單",listTitle:"蘆洲美食",activeLabel:"目前的篩選",mapLabel:"店家地圖，所有店家也列在清單中",
 searchArea:"搜尋這個區域",locate:"我的位置",area:"這個區域",
 fWhen:"什麼時候",fCuisine:"口味（可多選）",fMeal:"時段",fBudget:"每人預算",fDiet:"飲食需求",dVeg:"素食",budgetNote:"依 Google 地圖的價位區間，沒有價位資料的店在設定預算時不會顯示",bAny:"不限",bUnder:v=>`$${v} 以內`,reset:"清除所有篩選",showN:n=>`顯示 ${n} 間`,all:"全部",allLbl:"全部口味",selected:n=>`已選 ${n} 種`,
 sum:(d,t,o)=>o===null?`${d} · ${t}`:`${d} · ${t} · ${o} 間營業中`,
-emptyT:"這個組合有點挑",emptySub:"蘆洲一時交不出來，放寬一點條件再試試",loading:"翻菜單中",loadErr:"菜單暫時翻不開",loadErrSub:"可能是網路在鬧脾氣，收藏都還在，等一下再試試",retry:"重新載入",
+emptyT:"這個組合有點挑",emptySub:"沒有符合的店，條件放寬一點再找",loading:"翻菜單中",loadErr:"菜單暫時翻不開",loadErrSub:"可能是網路不穩，你的收藏都還在，等一下再試",retry:"重新載入",
 open:t=>`營業中 到 ${t}`,opensAt:t=>`${t} 開門`,closedNow:"已打烊",dayOff:"公休",noHours:"營業時間尚未確認",unknown:"尚未確認",
 km:d=>d<1?`直線 ${Math.round(d*1000)} 公尺`:`直線 ${d.toFixed(1)} 公里`,
 detail:"看詳細",gmaps:"在 Google 地圖打開",gmapsShort:"Google 地圖",copyAddr:"複製地址",copied:"已複製",del:"刪除",mine:"我新增的",hoursTitle:"營業時間",close:"關閉",cancel:"取消",
 favAdd:"加入收藏",favDel:"取消收藏",favOn:"收進口袋了",favOff:"從口袋拿出來了",undo:"手滑了",
 shareFam:"傳給家人",shareDone:"複製好了，貼到 LINE 給家人吧",makeCard:"存成小卡",cardHint:"長按圖片，就能存到手機相簿",cardDl:"下載小卡",todayH:"今天",cardFoot:"蘆洲食光 Luzhou Eats",
-picking:"翻菜單中",picked:n=>`就決定是「${n}」了`,noPick:"這個條件下，命運也挑不出來",
+picking:"翻菜單中",picked:n=>`就決定是「${n}」了`,noPick:"這個條件抽不到店",
 perPerson:"每人",iPrice:"價位",iType:"類型",iStatus:"營運狀態",iSource:"資料來源",iDist:"距離",permClosed:"已永久歇業",tempClosed:"暫停營業",vegNote:"素食標籤來自收藏清單，飲食戒律與過敏原尚未查證，請向店家確認",latenightNote:"收藏清單推薦的宵夜店",
 staleNote:d=>`資料整理於 ${d}，可能已有變動`,partialNote:n=>`有 ${n} 間店的營業時間尚未確認，選「營業中」時不會被算進去`,liveNote:"這間店的營業時間來自 Google 地圖即時資料",
 locOk:"已取得位置，清單改成離你最近的順序",locDenied:"沒有取得位置，不用定位也能直接在地圖上找",locUnavail:"這個瀏覽器無法定位，可以直接在地圖上找",locOutside:"你目前不在蘆洲附近，距離只供參考",
-tilesFail:"地圖底圖暫時載入不了，店家清單一樣可以用",dnShort:n=>`${n} 間店營業時間尚未確認`,dnSeen:"營業時間說明",qaMap:"地圖",qaShare:"分享",qaCard:"資訊卡",qaFav:"收藏",qaFavOn:"已收藏",nowOpenT:"現在開著",seeAll:"看全部",nowNone:"現在還沒有確認營業中的店，營業時間正在一間一間補",elderT:"長輩模式",elderSub:"字和按鈕更大、畫面更簡單，只看現在有開的店",goThere:"帶我去",detailBtn:"看詳細",call:"打電話",untilT:t=>`營業到 ${t}`,srcLink:"查看營業時間來源",pinNoTiles:"還沒有設定地圖底圖，暫時不能標記位置",cue:"往下滑，看看今天有什麼口味",telCopied:n=>`電話 ${n} 複製好了，用手機撥打確認有沒有開`,wHintT:"用手指撥，或按中間的「轉」",wHintM:"拖曳、在轉盤上滾動、按左右鍵，或按中間的「轉」",ateAll:"這碗吃得真乾淨",polaL:n=>`第 ${n} 張蘆洲街景照片，翻到背面`,polaB:["夜深了，還是有人在等你吃宵夜","巷子走慢一點，香味會先到","過個馬路，晚餐就有著落了"],sealW:["吃拉麵","吃火鍋","吃便當","吃水餃","吃蛋餅","吃燒肉","吃豆花","吃碗粥","吃滷味"],tipShare:"出發前記得先打電話或看店家最新公告，確認有沒有開，店家可能臨時休息",tipGo:"出發前記得先打電話確認有沒有開，店家可能臨時休息或有突發狀況",tipWheel:"命運選好了，出發前記得先打電話確認今天有沒有開",favOnTip:"收進口袋了，要去之前記得先打電話確認有沒有開",fCatHint:"找不到適合的，或不確定算哪一類，選最後一個「不確定」就好",catOtherOpt:"不確定，或這裡沒有",cuOther:"還沒分類",fCatTxtL:"你會怎麼形容這間店（選填）",fCatTxtPh:"例如：越南河粉、手工豆花、古早味雞蛋糕",fCatTxtHint:"寫你想到的就好，不知道也沒關係，之後會幫你分到適合的類別",grpHours:"查到營業時間的店",moreT:"更多：蓋章、資訊卡、加入選擇題",moreT2:"更多：資訊卡、加入選擇題",wShare:"傳給家人問問看",inkLight:p=>"章蓋得有點淡，下次按久一點試試"+(p ? `，${subName(p.sub)} ${p.n} / ${p.t}` : ""),inkBleed:p=>"按太久，油墨暈開了，不過這樣也很有味道"+(p ? `，${subName(p.sub)} ${p.n} / ${p.t}` : ""),fateK:"選不出來的時候",fateH:"交給命運轉一下",fateT:"先選要吃哪一餐，轉盤會從大家的口袋名單裡挑一間",wMealsL:"選擇餐別",pgFoot:(n,t)=>`已查到 ${n} / ${t} 間的營業時間`,adminTag:"只有管理者看得到",adminOff:"關閉管理者工具",adminOn:"管理者工具打開了，在「我的」最下面",adminOffT:"管理者工具關起來了，要再打開就到網址加上 #admin",fsPrevL:"預覽",ntcT:"去之前要知道",bkReq:"需要預約",bkRec:"建議先訂位",bkWalk:"不收訂位，現場排",bkUnk:"要不要預約還沒確認",bkUnkOpt:"不知道",ntcSrc:"來源：",ntcLink:"看來源",ntcNoSrc:"來源還沒確認",ntcNone:"要不要預約、有沒有特別規定，目前還沒查到公開資料，出發前建議先打電話問問",ntcNone2:"要不要預約、有沒有特別規定，目前還沒查到公開資料，出發前可以先在 Google 地圖看看最新評論",fBk:"要預約嗎（選填）",fTags:"特別須知（選填，可複選）",srcOwner:"店家投稿",srcRes:"民眾投稿",srcSelf:"自己新增",tagN:{queue:"常常要排隊",cashOnly:"只收現金",timeLimit:"用餐有時間限制",minCharge:"有低消",noFee:"不收服務費",svcFee:"會收服務費",soldOut:"賣完就收",petOk:"可以帶寵物",access:"輪椅可以進出"},tasteNote:"好不好吃是很個人的事，每個人喜歡的味道都不一樣，這裡的店是大家的口袋名單，不是排名，請尊重每個人的美食喜好",tasteAdd:"美食很主觀，你的愛店可能是別人的普通，別人的普通也可能是你的愛店；推薦時分享你喜歡的地方就好，也請尊重別人喜歡的店",wT:"這一餐吃什麼？",wBreakfast:"早餐",wLunch:"午餐",wDinner:"晚餐",wLate:"宵夜",wFav:"只從口袋名單裡選",wSpin:"轉",wSays:"命運說",wGo:"就決定是這間",wAgain:"再轉一次",wShuffle:"換一批店",wEmpty:"這個條件下找不到店，換個餐別或取消只從口袋名單選",wSure:n=>`轉盤上 ${n} 間都確認這個時段有開`,wUnsure:(a,b)=>`轉盤上 ${a} 間確認這個時段有開，${b} 間是類型適合但營業時間還沒確認`,gListT:"在 Google 地圖看大家的收藏清單",gListSub:"這些是大家原本在 Google 地圖收藏的清單，位置最準，會在 Google 地圖打開",embedBtn:"在這裡看位置地圖",embedNote:"按了才會載入 Google 地圖",embedTitle:n=>`${n} 的位置地圖`,embedAfter:"地圖由 Google 依店名搜尋顯示，同名的店可能會找錯，以上方「地圖」按鈕打開的位置為準",pinCopy:"複製標記結果",pinEnd:"結束標記",pinHow:"標記模式：先在清單點一間店，再點地圖放到正確位置",pinNow:n=>`現在標記「${n}」：點地圖放上去`,pinCount:n=>`這支手機已標記 ${n} 間`,pinPickFirst:"先在清單點一間要標記的店",pinDone:n=>`「${n}」放好了，可以拖動標記微調`,pinMoved:"位置更新了",pinCopied:n=>`已複製 ${n} 間的標記，貼給 Claude 就會更新到網站`,pinMine:"你標記的位置",pinHas:"已有位置",pinNone:"還沒有位置，點一下來標記",pinPanelT:"標記店家位置（管理者）",pinPanelSub:"在地圖上點一下，把店家放到正確位置；標記先存在這支手機，按「複製標記結果」傳給 Claude，就會更新到網站上",pinStart:"開始標記",pinClear:"清除我的標記",pinClearQ:n=>`要清除這支手機上的 ${n} 個標記嗎？`,pinCleared:"標記清除了",fMrt:"靠近捷運站",nearSt:n=>`近${n}`,mrtNote:(n,t)=>`以車站為中心直線 800 公尺內，走路時間是推估；目前 ${t} 間中有 ${n} 間有位置資料`,walkSt:m=>`走路約 ${m} 分`,savedNow:"現在",svOpen:n=>`${n} 間營業中`,svOff:n=>`${n} 間沒開`,svHol:n=>`${n} 間公告休息`,svUnk:n=>`${n} 間時間未確認`,ate:"吃過",ateOn:"吃過了",ateToast:p=>p ? `蓋章了，${subName(p.sub)} ${p.n} / ${p.t}` : "蓋章了",stampT:"我的集章",stampSum:(n,t)=>`已經吃過 ${n} 間，還有 ${t - n} 間等你`,stampEmpty:"在店家詳情按「吃過」，就會在這裡蓋一枚章，只存在這支手機裡",stampDone:"制霸",pickIn:n=>`加入選擇題（${n} / 4）`,pickOut:"從選擇題拿掉",pickFull:"選擇題最多 4 間",pickMin:"至少選 2 間才能出題",pickTray:n=>`選擇題 ${n} 間`,pickShare:"傳給家人",pickView:"預覽",pickClear:"清空",pickMsg:t=>`今晚吃哪間？${t}，點連結看看，選好回我`,voteKicker:"家人出的選擇題",voteT:"今晚吃哪間？",voteSub:"看看每間店，選好了回覆給出題的人",voteMe:"我選這間",voteReply:n=>`我選「${n}」`,voteCopied:"複製好了，貼回給出題的人吧",voteNone:"這份選擇題裡的店找不到了",phone:"電話",cnyT:"過年營業清單",cnySub:(a,b)=>`除夕到初五（${a}–${b}），有查到休息公告的店都列在這裡，日期和來源都寫清楚`,cnyOff:"公告休息",cnyNone:"還沒看到休息公告",cnyNoOff:"目前還沒查到任何休息公告",cnyNoneTxt:n=>`其他 ${n} 間還沒查到公告，沒有公告不代表一定有開，出發前記得再確認`,cnyShare:"把這份清單傳給家人",cnyMsg:"過年哪些店有休息？蘆洲食光整理好了",routeT:"蘆洲散步路線",routeSub:"照著走，一路吃下去",routeChip:t=>`路線：${t}`,posterT:"列印海報",posterSub:"A4 直式，貼在社區布告欄、廟口或活動中心，長輩掃 QR Code 就能用",posterBtn:"產生海報",posterPrint:"列印或存成 PDF",posterLead:"大家一起收藏的蘆洲美食地圖，掃一下就能看",pf1:"轉一下時間，看哪些店開著",pf2:"字太小？打開長輩模式",pf3:"好店一鍵傳給家人",posterFoot:"營業時間以公開資料為準，出發前請再確認",qrFail:"QR Code 暫時產生不了，請直接寫上網址",subPick:"再細分（可多選）",modeQ:"這間店在 Google 地圖上找得到嗎",modeGmap:"找得到，我有連結",modeStall:"找不到，是小吃攤或新開的店",fLoc:"位置說明",req:"必填",optional:"選填",reqSend:"推薦給大家時必填",locPh:"例如：得勝街和三民路口，湧蓮寺側門旁的紅色攤車",pinBtn:"站在攤位旁？記下這裡的位置",pinWait:"定位中…",pinOk:n=>`記下了，誤差約 ${n} 公尺，只會存攤位位置，不會記錄你`,pinOut:"這個位置不在蘆洲區，沒有記下",mHours2:"營業時間",fHNote:"營業時間補充",hNotePh:"例如：賣完為止、下雨不擺攤",whoQ:"你是",whoRes:"民眾，吃過或路過看到",whoOwner:"店家，老闆或員工",whoResShort:"民眾",whoOwnerShort:"店家",confirmTxt:"我最近親自確認過這間店的位置和營業時間，資料不是猜的",luzTxt:"這個攤位在蘆洲區",cDate:"最後確認的日期",needLoc:"請寫清楚位置，例如在哪條路、靠近哪裡",needLuz:"請確認攤位在蘆洲區，或在位置說明寫上路名",needHours:"推薦給大家需要填營業時間",needWho:"請選擇你是民眾還是店家",needConfirm:"請確認你最近親自看過這間店的位置和營業時間",needCDate:"請填最後確認的日期，不能是未來的日期",oldCDate:"確認日期超過兩個月了，麻煩再去確認一次",sendFormCopied:"投稿內容已複製，打開表單後貼到「補充說明」，管理者確認後就會放上網站",sendFormManual:"請複製下面的內容，打開表單後貼上",sendNoForm:"投稿內容已複製，表單還在準備中，可以先傳給管理者",sendNoFormManual:"表單還在準備中，請複製下面的內容傳給管理者",openForm:"打開投稿表單",byResident:d=>`這筆資料由民眾投稿，投稿人在 ${d} 親自確認過，管理者審核後才放上來`,byOwner:d=>`這筆資料由店家提供（${d} 確認），管理者審核後才放上來`,notOfficial:"這筆營業時間來自媒體或平台的公開資料，不是店家官方公告，出發前建議再確認",chatSub:"從網站的店家資料回答，不知道的不會亂編",chatLabel:"問小幫手",chatPh:"例如：現在有開的早餐",chatSend:"問",saysT:"蘆洲人說",cardKicker:"蘆洲食光・巷口菜單",cardToday:"今天",cardNoHours:"營業時間整理中，出發前請再確認",cardSrc:"營業時間來源",cardChecked:"查證於",cardSee:"在蘆洲食光看這間店",cardEnd:"吃飽了嗎",photoBy:"照片：",vert:"蘆洲・食光・巷口菜單",footSub:"沒吃飽的話，往上再滑一次",footTop:"回到最上面",egg1:"好啦，知道你餓了",eggLate:"這個時間還醒著？宵夜之神與你同在",eggWhat:"這題蘆洲人也想了三十年，交給命運吧",nShops:n=>`${n} 間`,sumSparse:n=>`依口味和店名瀏覽 · 已查證 ${n} 間營業時間`,pgKicker:"營業時間整理中",pgLabel:"間店已經查證營業時間",pgText:"營業時間優先看店家自己的公告，其次是一年內的媒體與平台資料，查好就會自己出現",pgGo:"先看口味",pgHow:"怎麼查證的",pendT:"資料整理中",pendTxt:"營業時間、地址和價位還在查證，出發前先按上面的「地圖」看一眼，知道的話也歡迎回報",toTop:"回到頂端",holidayDef:"年節休息",holidayOff:(n,t)=>`${n}，到 ${t}`,holidaySoon:(r,n)=>`${r} ${n}`,holTitle:"休息公告",holSrc:"來源：",holChecked:"查證於",holLink:"查看公告",holBanner:n=>`近期有 ${n} 間店公告休息，已標在店家上，出發前可以再確認`,helperT:"小幫手",helperSub:"想做什麼？點一下，我帶你去",hp_open:"現在有哪些店開著",hps_open:"直接看現在營業中的店",hp_pick:"不知道吃什麼",hps_pick:"幫你隨機選一間現在有開的",hp_near:"找離我最近的",hps_near:"需要你同意定位，位置不會被儲存",hp_veg:"只看素食",hps_veg:"素食標籤來自收藏清單，請再向店家確認",hp_big:"字太小、看不清楚",hps_big:"打開或關閉長輩模式",hp_hours:"營業時間是怎麼來的",hps_hours:"看資料來源和查證方式",hp_holiday:"過年有開嗎",hps_holiday:"年節休息怎麼標示",hp_share:"推薦新店、回報營業時間",hps_share:"知道好店或正確時間，告訴我們",hp_tour:"重看新手導覽",hps_tour:"四個步驟，一分鐘看完",hpa_hours:(n,t)=>`目前 ${t} 間店中有 ${n} 間有營業時間，優先看店家自己的公告，例如 Facebook、Instagram、官網，查不到再參考一年內的媒體報導或外送平台，非店家官方的資料會特別標示，每間店都會寫來源和查證日期，查不到的會寫「尚未確認」，出發前建議再看一下店家公告`,hpa_holiday:n=>`年節或臨時休息會另外查證店家公開的公告，並在店家上寫出休息日期、在哪裡查到、什麼時候查的，目前有 ${n} 間店有休息公告，沒有標示不代表一定有開，過年期間出發前請再確認`,onbSkip:"略過",onbBack:"上一步",onbNext:"下一步",onbGo:"開始使用",onbElder:"字和按鈕更大，之後也可以在「我的」裡切換",tourBtn:"重看新手導覽",noPos:"店家位置還在整理中，先用清單找",reportHours:"回報營業時間",reportNote:"知道這間店的營業時間嗎？告訴我們，確認後就會放上來",siteLink:"在蘆洲食光看這間店",installT:"加到手機桌面",installBtn:"加到主畫面",installIos:"iPhone：用 Safari 打開，按下方的分享按鈕，選「加入主畫面」",installAndroid:"Android：用 Chrome 打開，按右上角選單，選「加到主畫面」或「安裝應用程式」",installDone:"已經在主畫面上了",noCoords:n=>`${n} 間店還沒有位置資料，只會出現在清單裡`,
-savedTitle:"口袋名單",savedSub:"收藏只存在這個瀏覽器裡，換手機或清除瀏覽資料會不見，可以到「我的」匯出備份",savedEmpty:"口袋還空空的",savedEmptySub:"看到喜歡的店按愛心，就會收進這裡，下次不用再想",goMap:"去找店看看",
+tilesFail:"地圖底圖暫時載入不了，店家清單一樣可以用",dnShort:n=>`${n} 間店營業時間尚未確認`,dnSeen:"營業時間說明",qaMap:"地圖",qaShare:"分享",qaCard:"資訊卡",qaFav:"收藏",qaFavOn:"已收藏",nowOpenT:"現在開著",seeAll:"看全部",nowNone:"現在還沒有確認營業中的店，營業時間正在一間一間補",elderT:"長輩模式",elderSub:"字和按鈕更大、畫面更簡單，只看現在有開的店",goThere:"帶我去",detailBtn:"看詳細",call:"打電話",untilT:t=>`營業到 ${t}`,srcLink:"查看營業時間來源",pinNoTiles:"還沒有設定地圖底圖，暫時不能標記位置",cue:"往下滑，看看今天有什麼口味",telCopied:n=>`電話 ${n} 複製好了，用手機撥打確認有沒有開`,wHintT:"用手指撥，或按中間的「轉」",wHintM:"拖曳、在轉盤上滾動、按左右鍵，或按中間的「轉」",ateAll:"看完了",polaL:n=>`第 ${n} 張蘆洲街景照片，翻到背面`,polaB:["晚上的蘆洲","巷子裡很多小吃","過馬路就有吃的"],sealW:["吃拉麵","吃火鍋","吃便當","吃水餃","吃蛋餅","吃燒肉","吃豆花","吃碗粥","吃滷味"],tipShare:"出發前記得先打電話或看店家最新公告，確認有沒有開，店家可能臨時休息",tipGo:"出發前記得先打電話確認有沒有開，店家可能臨時休息或有突發狀況",tipWheel:"抽好了，出發前先打電話問今天有沒有開",favOnTip:"收藏好了，要去之前先打電話問有沒有開",fCatHint:"找不到適合的，或不確定算哪一類，選最後一個「不確定」就好",catOtherOpt:"不確定，或這裡沒有",cuOther:"還沒分類",fCatTxtL:"你會怎麼形容這間店（選填）",fCatTxtPh:"例如：越南河粉、手工豆花、古早味雞蛋糕",fCatTxtHint:"寫你想到的就好，不知道也沒關係，之後會幫你分到適合的類別",grpHours:"查到營業時間的店",grpAll:"全部展開",grpClose:"全部收合",showN2:n=>`${n} 間`,moreT:"更多：蓋章、資訊卡、加入選擇題",moreT2:"更多：資訊卡、加入選擇題",wShare:"傳給家人問問看",inkLight:p=>"章蓋得有點淡，下次按久一點試試"+(p ? `，${subName(p.sub)} ${p.n} / ${p.t}` : ""),inkBleed:p=>"按太久，油墨暈開了，不過這樣也很有味道"+(p ? `，${subName(p.sub)} ${p.n} / ${p.t}` : ""),fateK:"選不出來",fateH:"交給命運轉一下",fateT:"先選要吃哪一餐，轉盤會從大家的口袋名單裡挑一間",wMealsL:"選擇餐別",pgFoot:(n,t)=>`已查到 ${n} / ${t} 間的營業時間`,adminTag:"只有管理者看得到",adminOff:"關閉管理者工具",adminOn:"管理者工具打開了，在「我的」最下面",adminOffT:"管理者工具關起來了，要再打開就到網址加上 #admin",fsPrevL:"預覽",ntcT:"去之前要知道",bkReq:"需要預約",bkRec:"建議先訂位",bkWalk:"不收訂位，現場排",bkUnk:"要不要預約還沒確認",bkUnkOpt:"不知道",ntcSrc:"來源：",ntcLink:"看來源",ntcNoSrc:"來源還沒確認",ntcNone:"要不要預約、有沒有特別規定，目前還沒查到公開資料，出發前建議先打電話問問",ntcNone2:"要不要預約、有沒有特別規定，目前還沒查到公開資料，出發前可以先在 Google 地圖看看最新評論",fBk:"要預約嗎（選填）",fTags:"特別須知（選填，可複選）",srcOwner:"店家投稿",srcRes:"民眾投稿",srcSelf:"自己新增",tagN:{queue:"常常要排隊",cashOnly:"只收現金",timeLimit:"用餐有時間限制",minCharge:"有低消",noFee:"不收服務費",svcFee:"會收服務費",soldOut:"賣完就收",petOk:"可以帶寵物",access:"輪椅可以進出"},tasteNote:"好不好吃是很個人的事，每個人喜歡的味道都不一樣，這裡的店是大家的口袋名單，不是排名，請尊重每個人的美食喜好",tasteAdd:"美食很主觀，你的愛店可能是別人的普通，別人的普通也可能是你的愛店；推薦時分享你喜歡的地方就好，也請尊重別人喜歡的店",wT:"這一餐吃什麼？",wBreakfast:"早餐",wLunch:"午餐",wDinner:"晚餐",wLate:"宵夜",wFav:"只從口袋名單裡選",wSpin:"轉",wSays:"命運說",wGo:"就決定是這間",wAgain:"再轉一次",wShuffle:"換一批店",wEmpty:"這個條件下找不到店，換個餐別或取消只從口袋名單選",wSure:n=>`轉盤上 ${n} 間都確認這個時段有開`,wUnsure:(a,b)=>`轉盤上 ${a} 間確認這個時段有開，${b} 間是類型適合但營業時間還沒確認`,gListT:"在 Google 地圖看大家的收藏清單",gListSub:"這些是大家原本在 Google 地圖收藏的清單，位置最準，會在 Google 地圖打開",embedBtn:"在這裡看位置地圖",embedNote:"按了才會載入 Google 地圖",embedTitle:n=>`${n} 的位置地圖`,embedAfter:"地圖由 Google 依店名搜尋顯示，同名的店可能會找錯，以上方「地圖」按鈕打開的位置為準",pinCopy:"複製標記結果",pinEnd:"結束標記",pinHow:"標記模式：先在清單點一間店，再點地圖放到正確位置",pinNow:n=>`現在標記「${n}」：點地圖放上去`,pinCount:n=>`這支手機已標記 ${n} 間`,pinPickFirst:"先在清單點一間要標記的店",pinDone:n=>`「${n}」放好了，可以拖動標記微調`,pinMoved:"位置更新了",pinCopied:n=>`已複製 ${n} 間的標記，貼給 Claude 就會更新到網站`,pinMine:"你標記的位置",pinHas:"已有位置",pinNone:"還沒有位置，點一下來標記",pinPanelT:"標記店家位置（管理者）",pinPanelSub:"在地圖上點一下，把店家放到正確位置；標記先存在這支手機，按「複製標記結果」傳給 Claude，就會更新到網站上",pinStart:"開始標記",pinClear:"清除我的標記",pinClearQ:n=>`要清除這支手機上的 ${n} 個標記嗎？`,pinCleared:"標記清除了",fMrt:"靠近捷運站",nearSt:n=>`近${n}`,mrtNote:(n,t)=>`以車站為中心直線 800 公尺內，走路時間是推估；目前 ${t} 間中有 ${n} 間有位置資料`,walkSt:m=>`走路約 ${m} 分`,savedNow:"現在",svOpen:n=>`${n} 間營業中`,svOff:n=>`${n} 間沒開`,svHol:n=>`${n} 間公告休息`,svUnk:n=>`${n} 間時間未確認`,ate:"吃過",ateOn:"吃過了",ateToast:p=>p ? `蓋章了，${subName(p.sub)} ${p.n} / ${p.t}` : "蓋章了",stampT:"我的集章",stampSum:(n,t)=>`已經吃過 ${n} 間，還有 ${t - n} 間等你`,stampEmpty:"在店家詳情按「吃過」，就會在這裡蓋一枚章，只存在這支手機裡",stampDone:"制霸",pickIn:n=>`加入選擇題（${n} / 4）`,pickOut:"從選擇題拿掉",pickFull:"選擇題最多 4 間",pickMin:"至少選 2 間才能出題",pickTray:n=>`選擇題 ${n} 間`,pickShare:"傳給家人",pickView:"預覽",pickClear:"清空",pickMsg:t=>`今晚吃哪間？${t}，點連結看看，選好回我`,voteKicker:"家人出的選擇題",voteT:"今晚吃哪間？",voteSub:"看看每間店，選好了回覆給出題的人",voteMe:"我選這間",voteReply:n=>`我選「${n}」`,voteCopied:"複製好了，貼回給出題的人吧",voteNone:"這份選擇題裡的店找不到了",phone:"電話",cnyT:"過年營業清單",cnySub:(a,b)=>`除夕到初五（${a}–${b}），有查到休息公告的店都列在這裡，日期和來源都寫清楚`,cnyOff:"公告休息",cnyNone:"還沒看到休息公告",cnyNoOff:"目前還沒查到任何休息公告",cnyNoneTxt:n=>`其他 ${n} 間還沒查到公告，沒有公告不代表一定有開，出發前記得再確認`,cnyShare:"把這份清單傳給家人",cnyMsg:"過年哪些店有休息？蘆洲食光整理好了",routeT:"蘆洲散步路線",routeSub:"照順序走就可以",routeChip:t=>`路線：${t}`,posterT:"列印海報",posterSub:"A4 直式，貼在社區布告欄、廟口或活動中心，長輩掃 QR Code 就能用",posterBtn:"產生海報",posterPrint:"列印或存成 PDF",posterLead:"大家一起收藏的蘆洲美食地圖，掃一下就能看",pf1:"想不到就轉一下",pf2:"字太小？打開長輩模式",pf3:"好店一鍵傳給家人",posterFoot:"營業時間以公開資料為準，出發前請再確認",qrFail:"QR Code 暫時產生不了，請直接寫上網址",subPick:"再細分（可多選）",modeQ:"這間店在 Google 地圖上找得到嗎",modeGmap:"找得到，我有連結",modeStall:"找不到，是小吃攤或新開的店",fLoc:"位置說明",req:"必填",optional:"選填",reqSend:"推薦給大家時必填",locPh:"例如：得勝街和三民路口，湧蓮寺側門旁的紅色攤車",pinBtn:"站在攤位旁？記下這裡的位置",pinWait:"定位中…",pinOk:n=>`記下了，誤差約 ${n} 公尺，只會存攤位位置，不會記錄你`,pinOut:"這個位置不在蘆洲區，沒有記下",mHours2:"營業時間",fHNote:"營業時間補充",hNotePh:"例如：賣完為止、下雨不擺攤",whoQ:"你是",whoRes:"民眾，吃過或路過看到",whoOwner:"店家，老闆或員工",whoResShort:"民眾",whoOwnerShort:"店家",confirmTxt:"我最近親自確認過這間店的位置和營業時間，資料不是猜的",luzTxt:"這個攤位在蘆洲區",cDate:"最後確認的日期",needLoc:"請寫清楚位置，例如在哪條路、靠近哪裡",needLuz:"請確認攤位在蘆洲區，或在位置說明寫上路名",needHours:"推薦給大家需要填營業時間",needWho:"請選擇你是民眾還是店家",needConfirm:"請確認你最近親自看過這間店的位置和營業時間",needCDate:"請填最後確認的日期，不能是未來的日期",oldCDate:"確認日期超過兩個月了，麻煩再去確認一次",sendFormCopied:"投稿內容已複製，打開表單後貼到「補充說明」，管理者確認後就會放上網站",sendFormManual:"請複製下面的內容，打開表單後貼上",sendNoForm:"投稿內容已複製，表單還在準備中，可以先傳給管理者",sendNoFormManual:"表單還在準備中，請複製下面的內容傳給管理者",openForm:"打開投稿表單",byResident:d=>`這筆資料由民眾投稿，投稿人在 ${d} 親自確認過，管理者審核後才放上來`,byOwner:d=>`這筆資料由店家提供（${d} 確認），管理者審核後才放上來`,notOfficial:"這筆營業時間來自媒體或平台的公開資料，不是店家官方公告，出發前建議再確認",chatSub:"從網站的店家資料回答，不知道的不會亂編",chatLabel:"問小幫手",chatPh:"例如：現在有開的早餐",chatSend:"問",saysT:"蘆洲人說",cardKicker:"蘆洲食光",cardToday:"今天",cardNoHours:"營業時間整理中，出發前請再確認",cardSrc:"營業時間來源",cardChecked:"查證於",cardSee:"在蘆洲食光看這間店",cardEnd:"決定好了嗎",photoBy:"照片：",vert:"蘆洲・食光・巷口菜單",footSub:"還沒選好就回上面再看看",footTop:"回到最上面",egg1:"好啦，知道你餓了",eggLate:"這麼晚還沒睡，去吃個宵夜吧",eggWhat:"想不到就抽一間",nShops:n=>`${n} 間`,sumSparse:n=>`依口味和店名瀏覽 · 已查證 ${n} 間營業時間`,pgKicker:"營業時間整理中",pgLabel:"間店已經查證營業時間",pgText:"營業時間優先看店家自己的公告，其次是一年內的媒體與平台資料，查好就會自己出現",pgGo:"先看口味",pgHow:"怎麼查證的",pendT:"資料整理中",pendTxt:"營業時間、地址和價位還在查證，出發前先按上面的「地圖」看一眼，知道的話也歡迎回報",toTop:"回到頂端",holidayDef:"年節休息",holidayOff:(n,t)=>`${n}，到 ${t}`,holidaySoon:(r,n)=>`${r} ${n}`,holTitle:"休息公告",holSrc:"來源：",holChecked:"查證於",holLink:"查看公告",holBanner:n=>`近期有 ${n} 間店公告休息，已標在店家上，出發前可以再確認`,helperT:"小幫手",helperSub:"想做什麼？點一下，我帶你去",hp_open:"現在有哪些店開著",hps_open:"直接看現在營業中的店",hp_pick:"不知道吃什麼",hps_pick:"幫你隨機選一間現在有開的",hp_near:"找離我最近的",hps_near:"需要你同意定位，位置不會被儲存",hp_veg:"只看素食",hps_veg:"素食標籤來自收藏清單，請再向店家確認",hp_big:"字太小、看不清楚",hps_big:"打開或關閉長輩模式",hp_hours:"營業時間是怎麼來的",hps_hours:"看資料來源和查證方式",hp_holiday:"過年有開嗎",hps_holiday:"年節休息怎麼標示",hp_share:"推薦新店、回報營業時間",hps_share:"有好店或知道營業時間都可以寫",hp_tour:"重看新手導覽",hps_tour:"四個步驟，一分鐘看完",hpa_hours:(n,t)=>`目前 ${t} 間店中有 ${n} 間有營業時間，優先看店家自己的公告，例如 Facebook、Instagram、官網，查不到再參考一年內的媒體報導或外送平台，非店家官方的資料會特別標示，每間店都會寫來源和查證日期，查不到的會寫「尚未確認」，出發前建議再看一下店家公告`,hpa_holiday:n=>`年節或臨時休息會另外查證店家公開的公告，並在店家上寫出休息日期、在哪裡查到、什麼時候查的，目前有 ${n} 間店有休息公告，沒有標示不代表一定有開，過年期間出發前請再確認`,onbSkip:"略過",onbBack:"上一步",onbNext:"下一步",onbGo:"開始使用",onbElder:"字和按鈕更大，之後也可以在「我的」裡切換",tourBtn:"重看新手導覽",noPos:"店家位置還在整理中，先用清單找",reportHours:"回報營業時間",reportNote:"知道這間店的營業時間嗎？告訴我們，確認後就會放上來",siteLink:"在蘆洲食光看這間店",installT:"加到手機桌面",installBtn:"加到主畫面",installIos:"iPhone：用 Safari 打開，按下方的分享按鈕，選「加入主畫面」",installAndroid:"Android：用 Chrome 打開，按右上角選單，選「加到主畫面」或「安裝應用程式」",installDone:"已經在主畫面上了",noCoords:n=>`${n} 間店還沒有位置資料，只會出現在清單裡`,
+savedTitle:"口袋名單",savedSub:"收藏只存在這個瀏覽器裡，換手機或清除瀏覽資料會不見，可以到「我的」匯出備份",savedEmpty:"口袋還空空的",savedEmptySub:"看到想吃的按愛心，就會出現在這裡",goMap:"去找店看看",
 addTitle:"推薦一間蘆洲的店",addLead:"在 Google 地圖找到喜歡的店，按分享、複製後貼到這裡，系統會幫你整理店名和地址",step1:"貼上 Google 地圖的分享內容或連結",step2:"確認資料，選一個口味",step3:"存到你的地圖，或推薦給大家",
 mineTitle:"我新增的店",mineEmpty:"還沒有新增的店，推薦第一間吧",pasteLabel:"Google 地圖連結或分享內容",pastePh:"例如\n大象切仔麵\nhttps://maps.app.goo.gl/...",parseBtn:"幫我整理",
 fName:"店名",fAddr:"地址",addrPh:"新北市蘆洲區…",fCatSel:"口味",pickCat:"請選一個口味",mHours:"營業時間（選填）",fOpenT:"開門",fCloseT:"打烊",fOff:"公休日",fNote:"推薦一句話（選填）",saveBtn:"存到我的地圖",sendBtn:"推薦給大家",
@@ -1771,14 +1767,14 @@ export:"複製備份資料",import:"貼上備份還原",clear:"清除我的資�
 clrTitle:"清除我的資料",clrText:"收藏、你新增的店和顯示設定都會從這個瀏覽器刪除，刪除後無法復原",clrGo:"清除收藏與新增的店",clrDone:"已清除",
 helpTitle:"使用說明",h1q:"怎麼找現在有開的店",h1a:"打開找店頁，按上方的「營業中」，清單只會留下這個時間有開的店，營業時間尚未確認的店不會被算進去",h2q:"時間轉盤怎麼用",h2a:"在探索頁拖動時間尺上的圓點，或用方向鍵每次調整 15 分鐘，下方可以換星期，「現在」會回到目前時間；營業時間資料還不多的時候，時間尺會先收起來",h3q:"距離怎麼算",h3a:"按「我的位置」並同意定位後，會顯示你和店家的直線距離，不是步行或開車距離，距離只在你的裝置上算，位置不會儲存",h4q:"為什麼有些店沒有營業時間",h4a:"店家資料還在確認中，沒有把握的資訊會標示「尚未確認」，出發前可以按 Google 地圖看看最新狀況",h5q:"素食標籤可以信嗎",h5a:"素食標籤來自收藏清單，飲食戒律與過敏原都沒有查證，請直接向店家確認",
 fbTitle:"一起讓這裡變得更好",fbSub:"有哪裡用起來不太順手，或發現店家資料有誤，歡迎告訴我",fbGo:"開啟回饋表單",fbSoon:"回饋表單準備中，上線後會出現在這裡",privacy:"隱私：這個網站沒有帳號，也不追蹤你，收藏和筆記都只在你的裝置上，位置要你同意才會用，查天氣時只給天氣服務約 1 公里範圍的大概位置，不會儲存",version:"版本",
-fsLabel:"文字大小",fsPreview:"今天想吃一碗熱呼呼的麵",lookLabel:"顏色模式",looks:{auto:"自動",light:"淺色",dark:"深色",warm:"暖色"},
-footBig:"吃飽了嗎",aboutText:"目前的店家，都是大家之前在 Google 地圖上一起收藏的蘆洲清單，慢慢整理成這張地圖，營業時間以公開資料為準，出發前記得再確認一下",
+fsLabel:"文字大小",fsPreview:"今天吃乾麵加一碗貢丸湯",lookLabel:"顏色模式",looks:{auto:"自動",light:"淺色",dark:"深色",warm:"暖色"},
+footBig:"決定好了嗎",aboutText:"目前的店家，都是大家之前在 Google 地圖上一起收藏的蘆洲清單，慢慢整理成這張地圖，營業時間以公開資料為準，出發前記得再確認一下",
 days:["週日","週一","週二","週三","週四","週五","週六"]},
 en:{skip:"Skip to main content",brand:"Luzhou Eats",brandSub:"蘆洲食光",navLabel:"Main",tabLabel:"Quick switch",tExplore:"Explore",tMap:"Find",tSaved:"Saved",tAdd:"Recommend",tMe:"Me",
 searchLabel:"Search by name, street or cuisine",searchPh:"Search places",searchBtn:"Search",dispLabel:"Display settings",offline:"You are offline, loaded places still work, the map and Google links will not open",
-eyebrow:"Luzhou locals' pocket list",heroT1:"What to eat",heroT2:"today",heroLead:"Every place here was saved one by one by people who love Luzhou, the corner stall, the spot near home, all laid out so you can pick one and send it to the family",pick:"Let fate decide",goOpen:"Who is open now",
+eyebrow:"Luzhou locals' pocket list",heroT1:"What to eat",heroT2:"today",heroLead:"Places in Luzhou saved by locals, spin the wheel when you cannot decide",pick:"Let fate decide",goOpen:"Who is open now",
 dialHint:"Slide to the hour your stomach starts talking",dialLabel:"Meal time",fDay:"Day",tNow:"Now",tAny:"Any time",tAt:"At a time",today:"Today",hourBars:"Places open each hour",openN:n=>`${n} open`,
-byMeal:"By time",byMealSub:"Breakfast to late night, pick a time and we will take you to the map",byCuisine:"Order slip",byCuisineSub:"Tick what you fancy and get three places",
+byMeal:"By time",byMealSub:"Breakfast to late night, pick a time and we will take you to the map",byCuisine:"Browse by taste",byCuisineSub:"Pick one to see the places",
 filterTitle:"Filters",filterBtn:"Filters",fOpenShort:"Open",fFavShort:"Saved only",sortLabel:"Sort",sOpen:"Open first",sDist:"Nearest",sName:"By name",handleLabel:"Expand or collapse the list",listTitle:"Places in Luzhou",activeLabel:"Active filters",mapLabel:"Map of places, every place is also in the list",
 searchArea:"Search this area",locate:"My location",area:"This area",
 fWhen:"When",fCuisine:"Cuisine (pick any)",fMeal:"Meal time",fBudget:"Budget per person",fDiet:"Dietary needs",dVeg:"Vegetarian",budgetNote:"Based on Google Maps price ranges, places without a price are hidden when a budget is set",bAny:"Any",bUnder:v=>`Up to $${v}`,reset:"Clear all filters",showN:n=>`Show ${n} places`,all:"All",allLbl:"All cuisines",selected:n=>`${n} picked`,
@@ -1793,7 +1789,7 @@ picking:"Flipping the menu",picked:n=>`${n} it is`,noPick:"Even fate cannot pick
 perPerson:"per person",iPrice:"Price",iType:"Type",iStatus:"Status",iSource:"Source",iDist:"Distance",permClosed:"Permanently closed",tempClosed:"Temporarily closed",vegNote:"The vegetarian tag comes from a saved list, dietary rules and allergens are not verified, please check with the shop",latenightNote:"Recommended for late night in the saved list",
 staleNote:d=>`Data gathered on ${d}, things may have changed`,partialNote:n=>`${n} places have unconfirmed hours and are left out when Open is on`,liveNote:"Hours for this place come live from Google Maps",
 locOk:"Got your location, the list now starts with the nearest places",locDenied:"No location, no problem, the map still works",locUnavail:"This browser cannot share a location, you can still browse the map",locOutside:"You seem to be away from Luzhou, distances are only a guide",
-tilesFail:"Map tiles could not load, the list still works",dnShort:n=>`${n} places have unconfirmed hours`,dnSeen:"About opening hours",qaMap:"Map",qaShare:"Share",qaCard:"Card",qaFav:"Save",qaFavOn:"Saved",nowOpenT:"Open now",seeAll:"See all",nowNone:"Nothing confirmed open right now, hours are going in one place at a time",elderT:"Senior mode",elderSub:"Bigger text and buttons, a simpler screen, open places only",goThere:"Take me there",detailBtn:"Details",call:"Call",untilT:t=>`Open until ${t}`,srcLink:"View the source for these hours",pinNoTiles:"No map tiles are set up yet, pinning is unavailable",cue:"Scroll for today's flavours",telCopied:n=>`Copied ${n}, call from your phone to check they are open`,wHintT:"Flick it, or tap Spin",wHintM:"Drag, scroll on the wheel, use the arrow keys, or press Spin",ateAll:"That's the last drop, bowl finished",polaL:n=>`Luzhou street photo ${n}, turn it over`,polaB:["Late as it is, someone is waiting to eat with you","Walk slowly, the smell gets here first","One crossing away from dinner"],sealW:["ramen?","hotpot?","dumplings?","congee?","barbecue?"],tipShare:"Call or check the latest posts before you go, places sometimes close at short notice",tipGo:"Call ahead to check they are open, places sometimes close at short notice",tipWheel:"Fate has spoken, call ahead to check they are open today",favOnTip:"In your pocket, call ahead before you go",fCatHint:"Can't find a fit or not sure? Pick the last option, Not sure",catOtherOpt:"Not sure, or not listed",cuOther:"Not categorised yet",fCatTxtL:"How would you describe it? (optional)",fCatTxtPh:"e.g. Vietnamese pho, handmade tofu pudding",fCatTxtHint:"Anything that comes to mind, or leave it blank, we will sort it out later",grpHours:"Places with checked hours",moreT:"More: stamp, card, poll",moreT2:"More: card, poll",wShare:"Ask the family",inkLight:p=>"That stamp came out faint, press a little longer next time"+(p ? `, ${subName(p.sub)} ${p.n} / ${p.t}` : ""),inkBleed:p=>"Held too long, the ink bled, it has character though"+(p ? `, ${subName(p.sub)} ${p.n} / ${p.t}` : ""),fateK:"When you can't decide",fateH:"Let fate spin",fateT:"Pick a meal and the wheel picks a place from everyone's pocket lists",wMealsL:"Choose a meal",pgFoot:(n,t)=>`Hours checked for ${n} / ${t} places`,adminTag:"Only visible to admins",adminOff:"Turn off admin tools",adminOn:"Admin tools are on, at the bottom of Me",adminOffT:"Admin tools are off, add #admin to the address to turn them on again",fsPrevL:"Preview",ntcT:"Good to know before you go",bkReq:"Booking required",bkRec:"Book ahead if you can",bkWalk:"No bookings, walk in",bkUnk:"Booking policy not confirmed",bkUnkOpt:"Not sure",ntcSrc:"Source: ",ntcLink:"View source",ntcNoSrc:"Source not confirmed",ntcNone:"We haven't found public info on bookings or house rules yet, a quick call before you go is a good idea",ntcNone2:"We haven't found public info on bookings or house rules yet, check recent Google Maps reviews before you go",fBk:"Booking needed? (optional)",fTags:"Good to know (optional, pick any)",srcOwner:"Submitted by the shop",srcRes:"Submitted by a resident",srcSelf:"Added by you",tagN:{queue:"Often a queue",cashOnly:"Cash only",timeLimit:"Dining time limit",minCharge:"Minimum spend",noFee:"No service charge",svcFee:"Service charge",soldOut:"Closes when sold out",petOk:"Pets welcome",access:"Wheelchair accessible"},tasteNote:"Taste is personal and everyone loves something different, these are pocket lists, not rankings, please respect everyone's favourites",tasteAdd:"Food is personal, your favourite might be someone else's so-so and the other way round, share what you love and respect what others love",wT:"What is this meal going to be?",wBreakfast:"Breakfast",wLunch:"Lunch",wDinner:"Dinner",wLate:"Late night",wFav:"Only from my pocket list",wSpin:"Spin",wSays:"Fate says",wGo:"This one it is",wAgain:"Spin again",wShuffle:"Shuffle places",wEmpty:"Nothing matches, try another meal or turn off pocket list only",wSure:n=>`All ${n} on the wheel are confirmed open then`,wUnsure:(a,b)=>`${a} confirmed open then, ${b} fit the meal but hours are unconfirmed`,gListT:"Open the saved lists on Google Maps",gListSub:"The original lists everyone saved on Google Maps, the most accurate locations, opens Google Maps",embedBtn:"Show the map here",embedNote:"Google Maps loads only when you tap",embedTitle:n=>`Map of ${n}`,embedAfter:"Google finds this by name, places with the same name may be mixed up, the Map button above is the reliable one",pinCopy:"Copy pins",pinEnd:"Finish",pinHow:"Pin mode: tap a place in the list, then tap the map where it is",pinNow:n=>`Pinning ${n}: tap the map`,pinCount:n=>`${n} pins on this phone`,pinPickFirst:"Tap a place in the list first",pinDone:n=>`${n} placed, drag to fine-tune`,pinMoved:"Updated",pinCopied:n=>`Copied ${n} pins, paste them to Claude to update the site`,pinMine:"Your pin",pinHas:"Has a location",pinNone:"No location yet, tap to pin",pinPanelT:"Pin places on the map (organiser)",pinPanelSub:"Tap the map to put places where they are, pins stay on this phone until you copy them to Claude",pinStart:"Start pinning",pinClear:"Clear my pins",pinClearQ:n=>`Clear ${n} pins on this phone?`,pinCleared:"Pins cleared",fMrt:"Near an MRT station",nearSt:n=>`Near ${n}`,mrtNote:(n,t)=>`Within 800 m straight-line of the station, walking time is estimated, ${n} of ${t} places have a location`,walkSt:m=>`about ${m} min walk`,savedNow:"Now",svOpen:n=>`${n} open`,svOff:n=>`${n} closed`,svHol:n=>`${n} on announced break`,svUnk:n=>`${n} unconfirmed`,ate:"Ate here",ateOn:"Been here",ateToast:p=>p ? `Stamped, ${subName(p.sub)} ${p.n} / ${p.t}` : "Stamped",stampT:"My stamp book",stampSum:(n,t)=>`${n} places tried, ${t - n} to go`,stampEmpty:"Tap Ate here on a place to stamp it, it stays on this phone only",stampDone:"Complete",pickIn:n=>`Add to a family poll (${n} / 4)`,pickOut:"Remove from the poll",pickFull:"Up to 4 places per poll",pickMin:"Pick at least 2 places",pickTray:n=>`Poll: ${n} places`,pickShare:"Send to family",pickView:"Preview",pickClear:"Clear",pickMsg:t=>`Where tonight? ${t}, have a look and tell me`,voteKicker:"A family poll",voteT:"Where should we eat tonight?",voteSub:"Have a look, then reply to whoever sent it",voteMe:"I pick this",voteReply:n=>`I pick ${n}`,voteCopied:"Copied, paste it back to them",voteNone:"These places could not be found",phone:"Phone",cnyT:"Lunar New Year list",cnySub:(a,b)=>`New Year Eve to day five (${a}–${b}), places with announced breaks, with dates and sources`,cnyOff:"Announced breaks",cnyNone:"No notice yet",cnyNoOff:"No closure notices found yet",cnyNoneTxt:n=>`${n} other places have no notice yet, that does not mean they are open, check before you go`,cnyShare:"Send this list to family",cnyMsg:"Who is closed over New Year? Luzhou Eats has the list",routeT:"Luzhou walking routes",routeSub:"Follow along and eat your way through",routeChip:t=>`Route: ${t}`,posterT:"Print a poster",posterSub:"A4 portrait for a notice board, scan the QR code to open",posterBtn:"Make a poster",posterPrint:"Print or save as PDF",posterLead:"A Luzhou food map saved together by locals, scan to open",pf1:"Slide the time, see who is open",pf2:"Text too small? Senior mode",pf3:"Send a place to family in one tap",posterFoot:"Hours follow public sources, please check before you go",qrFail:"Could not make the QR code, write the address instead",subPick:"Narrow down (pick any)",modeQ:"Can you find this place on Google Maps",modeGmap:"Yes, I have a link",modeStall:"No, it is a stall or a new place",fLoc:"Where exactly",req:"required",optional:"optional",reqSend:"required to recommend",locPh:"e.g. corner of Desheng St and Sanmin Rd, the red cart by the temple side gate",pinBtn:"Standing next to it? Save this spot",pinWait:"Finding you…",pinOk:n=>`Saved, about ${n} m accuracy, only the stall location is kept`,pinOut:"That spot is outside Luzhou, not saved",mHours2:"Opening hours",fHNote:"Notes on hours",hNotePh:"e.g. until sold out, closed when it rains",whoQ:"You are",whoRes:"A local who ate or walked by",whoOwner:"The shop, owner or staff",whoResShort:"Local",whoOwnerShort:"Shop",confirmTxt:"I recently checked the location and hours myself, this is not a guess",luzTxt:"This stall is in Luzhou",cDate:"Date last checked",needLoc:"Please describe where it is, which street and what it is near",needLuz:"Please confirm it is in Luzhou, or name the street",needHours:"Opening hours are needed to recommend",needWho:"Please choose local or shop",needConfirm:"Please confirm you checked the location and hours yourself",needCDate:"Please add the date you checked, not a future date",oldCDate:"That was over two months ago, please check again",sendFormCopied:"Copied, open the form and paste it into the notes, it goes up once checked",sendFormManual:"Copy the text below and paste it into the form",sendNoForm:"Copied, the form is not ready yet, send it to the organiser",sendNoFormManual:"The form is not ready yet, copy the text below and send it to the organiser",openForm:"Open the form",byResident:d=>`Submitted by a local who checked it on ${d}, reviewed before going up`,byOwner:d=>`Provided by the shop (checked ${d}), reviewed before going up`,notOfficial:"These hours come from public media or platform listings, not the place itself, please check before you go",chatSub:"Answers come from this site's data, it will not make things up",chatLabel:"Ask the helper",chatPh:"e.g. breakfast open now",chatSend:"Ask",saysT:"Locals say",cardKicker:"LUZHOU EATS · A POCKET MENU",cardToday:"Today",cardNoHours:"Hours still being checked, confirm before you go",cardSrc:"Hours source",cardChecked:"checked",cardSee:"See it on Luzhou Eats",cardEnd:"Full yet?",photoBy:"Photo: ",vert:"Luzhou · Eats · A pocket menu",footSub:"Still hungry? Scroll up and go again",footTop:"Back to the top",egg1:"Okay, okay, we get it, you are hungry",eggLate:"Still up? The late-night snack gods are with you",eggWhat:"Locals have argued about this for thirty years, over to fate",nShops:n=>`${n} places`,sumSparse:n=>`Browse by cuisine and name · ${n} places with checked hours`,pgKicker:"Hours, in progress",pgLabel:"places have checked opening hours",pgText:"Hours come from the place's own posts first, then media and platforms from the past year",pgGo:"Browse by cuisine",pgHow:"How we check",pendT:"Still gathering details",pendTxt:"Hours, address and price are still being checked, peek at Maps above before you go, and tell us if you know",toTop:"Back to top",holidayDef:"Holiday closure",holidayOff:(n,t)=>`${n}, until ${t}`,holidaySoon:(r,n)=>`${r} ${n}`,holTitle:"Closure notices",holSrc:"Source: ",holChecked:"checked",holLink:"View notice",holBanner:n=>`${n} places have announced upcoming closures, marked on each place, check before you go`,helperT:"Helper",helperSub:"What do you need? Tap and I will take you there",hp_open:"What is open now",hps_open:"Jump to places open right now",hp_pick:"Cannot decide",hps_pick:"Let fate pick something that is open",hp_near:"Find the nearest",hps_near:"Needs location permission, never stored",hp_veg:"Vegetarian only",hps_veg:"Tags come from the saved lists, please confirm with the place",hp_big:"Text too small",hps_big:"Turn senior mode on or off",hp_hours:"Where do the hours come from",hps_hours:"Sources and how they are checked",hp_holiday:"Open during the holidays",hps_holiday:"How holiday closures are marked",hp_share:"Recommend or report hours",hps_share:"Know a good place or the right hours, tell us",hp_tour:"Replay the tour",hps_tour:"Four steps, one minute",hpa_hours:(n,t)=>`${n} of ${t} places have opening hours, taken from the places' own posts first, then media or delivery platforms from the past year marked as not official, each shows its source and check date, the rest say unconfirmed`,hpa_holiday:n=>`Holiday or temporary closures are checked against the places' public notices, and each shows the dates, where it was found and when, ${n} places have a notice now, no notice does not mean open, please check before you go`,onbSkip:"Skip",onbBack:"Back",onbNext:"Next",onbGo:"Get started",onbElder:"Bigger text and buttons, you can change this later in Me",tourBtn:"Replay the tour",noPos:"Locations are still being added, use the list for now",reportHours:"Report opening hours",reportNote:"Know this place's hours? Tell us and they will go up once checked",siteLink:"See it on Luzhou Eats",installT:"Add to your home screen",installBtn:"Add to home screen",installIos:"iPhone: open in Safari, tap Share at the bottom, then Add to Home Screen",installAndroid:"Android: open in Chrome, tap the menu at the top right, then Add to Home screen or Install app",installDone:"Already on your home screen",noCoords:n=>`${n} places have no location yet and only appear in the list`,
+tilesFail:"Map tiles could not load, the list still works",dnShort:n=>`${n} places have unconfirmed hours`,dnSeen:"About opening hours",qaMap:"Map",qaShare:"Share",qaCard:"Card",qaFav:"Save",qaFavOn:"Saved",nowOpenT:"Open now",seeAll:"See all",nowNone:"Nothing confirmed open right now, hours are going in one place at a time",elderT:"Senior mode",elderSub:"Bigger text and buttons, a simpler screen, open places only",goThere:"Take me there",detailBtn:"Details",call:"Call",untilT:t=>`Open until ${t}`,srcLink:"View the source for these hours",pinNoTiles:"No map tiles are set up yet, pinning is unavailable",cue:"Scroll for today's flavours",telCopied:n=>`Copied ${n}, call from your phone to check they are open`,wHintT:"Flick it, or tap Spin",wHintM:"Drag, scroll on the wheel, use the arrow keys, or press Spin",ateAll:"That's the last drop, bowl finished",polaL:n=>`Luzhou street photo ${n}, turn it over`,polaB:["Late as it is, someone is waiting to eat with you","Walk slowly, the smell gets here first","One crossing away from dinner"],sealW:["ramen?","hotpot?","dumplings?","congee?","barbecue?"],tipShare:"Call or check the latest posts before you go, places sometimes close at short notice",tipGo:"Call ahead to check they are open, places sometimes close at short notice",tipWheel:"Fate has spoken, call ahead to check they are open today",favOnTip:"In your pocket, call ahead before you go",fCatHint:"Can't find a fit or not sure? Pick the last option, Not sure",catOtherOpt:"Not sure, or not listed",cuOther:"Not categorised yet",fCatTxtL:"How would you describe it? (optional)",fCatTxtPh:"e.g. Vietnamese pho, handmade tofu pudding",fCatTxtHint:"Anything that comes to mind, or leave it blank, we will sort it out later",grpHours:"Places with checked hours",grpAll:"Expand all",grpClose:"Collapse all",showN2:n=>`${n}`,moreT:"More: stamp, card, poll",moreT2:"More: card, poll",wShare:"Ask the family",inkLight:p=>"That stamp came out faint, press a little longer next time"+(p ? `, ${subName(p.sub)} ${p.n} / ${p.t}` : ""),inkBleed:p=>"Held too long, the ink bled, it has character though"+(p ? `, ${subName(p.sub)} ${p.n} / ${p.t}` : ""),fateK:"When you can't decide",fateH:"Let fate spin",fateT:"Pick a meal and the wheel picks a place from everyone's pocket lists",wMealsL:"Choose a meal",pgFoot:(n,t)=>`Hours checked for ${n} / ${t} places`,adminTag:"Only visible to admins",adminOff:"Turn off admin tools",adminOn:"Admin tools are on, at the bottom of Me",adminOffT:"Admin tools are off, add #admin to the address to turn them on again",fsPrevL:"Preview",ntcT:"Good to know before you go",bkReq:"Booking required",bkRec:"Book ahead if you can",bkWalk:"No bookings, walk in",bkUnk:"Booking policy not confirmed",bkUnkOpt:"Not sure",ntcSrc:"Source: ",ntcLink:"View source",ntcNoSrc:"Source not confirmed",ntcNone:"We haven't found public info on bookings or house rules yet, a quick call before you go is a good idea",ntcNone2:"We haven't found public info on bookings or house rules yet, check recent Google Maps reviews before you go",fBk:"Booking needed? (optional)",fTags:"Good to know (optional, pick any)",srcOwner:"Submitted by the shop",srcRes:"Submitted by a resident",srcSelf:"Added by you",tagN:{queue:"Often a queue",cashOnly:"Cash only",timeLimit:"Dining time limit",minCharge:"Minimum spend",noFee:"No service charge",svcFee:"Service charge",soldOut:"Closes when sold out",petOk:"Pets welcome",access:"Wheelchair accessible"},tasteNote:"Taste is personal and everyone loves something different, these are pocket lists, not rankings, please respect everyone's favourites",tasteAdd:"Food is personal, your favourite might be someone else's so-so and the other way round, share what you love and respect what others love",wT:"What is this meal going to be?",wBreakfast:"Breakfast",wLunch:"Lunch",wDinner:"Dinner",wLate:"Late night",wFav:"Only from my pocket list",wSpin:"Spin",wSays:"Fate says",wGo:"This one it is",wAgain:"Spin again",wShuffle:"Shuffle places",wEmpty:"Nothing matches, try another meal or turn off pocket list only",wSure:n=>`All ${n} on the wheel are confirmed open then`,wUnsure:(a,b)=>`${a} confirmed open then, ${b} fit the meal but hours are unconfirmed`,gListT:"Open the saved lists on Google Maps",gListSub:"The original lists everyone saved on Google Maps, the most accurate locations, opens Google Maps",embedBtn:"Show the map here",embedNote:"Google Maps loads only when you tap",embedTitle:n=>`Map of ${n}`,embedAfter:"Google finds this by name, places with the same name may be mixed up, the Map button above is the reliable one",pinCopy:"Copy pins",pinEnd:"Finish",pinHow:"Pin mode: tap a place in the list, then tap the map where it is",pinNow:n=>`Pinning ${n}: tap the map`,pinCount:n=>`${n} pins on this phone`,pinPickFirst:"Tap a place in the list first",pinDone:n=>`${n} placed, drag to fine-tune`,pinMoved:"Updated",pinCopied:n=>`Copied ${n} pins, paste them to Claude to update the site`,pinMine:"Your pin",pinHas:"Has a location",pinNone:"No location yet, tap to pin",pinPanelT:"Pin places on the map (organiser)",pinPanelSub:"Tap the map to put places where they are, pins stay on this phone until you copy them to Claude",pinStart:"Start pinning",pinClear:"Clear my pins",pinClearQ:n=>`Clear ${n} pins on this phone?`,pinCleared:"Pins cleared",fMrt:"Near an MRT station",nearSt:n=>`Near ${n}`,mrtNote:(n,t)=>`Within 800 m straight-line of the station, walking time is estimated, ${n} of ${t} places have a location`,walkSt:m=>`about ${m} min walk`,savedNow:"Now",svOpen:n=>`${n} open`,svOff:n=>`${n} closed`,svHol:n=>`${n} on announced break`,svUnk:n=>`${n} unconfirmed`,ate:"Ate here",ateOn:"Been here",ateToast:p=>p ? `Stamped, ${subName(p.sub)} ${p.n} / ${p.t}` : "Stamped",stampT:"My stamp book",stampSum:(n,t)=>`${n} places tried, ${t - n} to go`,stampEmpty:"Tap Ate here on a place to stamp it, it stays on this phone only",stampDone:"Complete",pickIn:n=>`Add to a family poll (${n} / 4)`,pickOut:"Remove from the poll",pickFull:"Up to 4 places per poll",pickMin:"Pick at least 2 places",pickTray:n=>`Poll: ${n} places`,pickShare:"Send to family",pickView:"Preview",pickClear:"Clear",pickMsg:t=>`Where tonight? ${t}, have a look and tell me`,voteKicker:"A family poll",voteT:"Where should we eat tonight?",voteSub:"Have a look, then reply to whoever sent it",voteMe:"I pick this",voteReply:n=>`I pick ${n}`,voteCopied:"Copied, paste it back to them",voteNone:"These places could not be found",phone:"Phone",cnyT:"Lunar New Year list",cnySub:(a,b)=>`New Year Eve to day five (${a}–${b}), places with announced breaks, with dates and sources`,cnyOff:"Announced breaks",cnyNone:"No notice yet",cnyNoOff:"No closure notices found yet",cnyNoneTxt:n=>`${n} other places have no notice yet, that does not mean they are open, check before you go`,cnyShare:"Send this list to family",cnyMsg:"Who is closed over New Year? Luzhou Eats has the list",routeT:"Luzhou walking routes",routeSub:"Follow along and eat your way through",routeChip:t=>`Route: ${t}`,posterT:"Print a poster",posterSub:"A4 portrait for a notice board, scan the QR code to open",posterBtn:"Make a poster",posterPrint:"Print or save as PDF",posterLead:"A Luzhou food map saved together by locals, scan to open",pf1:"Spin the wheel when you cannot decide",pf2:"Text too small? Senior mode",pf3:"Send a place to family in one tap",posterFoot:"Hours follow public sources, please check before you go",qrFail:"Could not make the QR code, write the address instead",subPick:"Narrow down (pick any)",modeQ:"Can you find this place on Google Maps",modeGmap:"Yes, I have a link",modeStall:"No, it is a stall or a new place",fLoc:"Where exactly",req:"required",optional:"optional",reqSend:"required to recommend",locPh:"e.g. corner of Desheng St and Sanmin Rd, the red cart by the temple side gate",pinBtn:"Standing next to it? Save this spot",pinWait:"Finding you…",pinOk:n=>`Saved, about ${n} m accuracy, only the stall location is kept`,pinOut:"That spot is outside Luzhou, not saved",mHours2:"Opening hours",fHNote:"Notes on hours",hNotePh:"e.g. until sold out, closed when it rains",whoQ:"You are",whoRes:"A local who ate or walked by",whoOwner:"The shop, owner or staff",whoResShort:"Local",whoOwnerShort:"Shop",confirmTxt:"I recently checked the location and hours myself, this is not a guess",luzTxt:"This stall is in Luzhou",cDate:"Date last checked",needLoc:"Please describe where it is, which street and what it is near",needLuz:"Please confirm it is in Luzhou, or name the street",needHours:"Opening hours are needed to recommend",needWho:"Please choose local or shop",needConfirm:"Please confirm you checked the location and hours yourself",needCDate:"Please add the date you checked, not a future date",oldCDate:"That was over two months ago, please check again",sendFormCopied:"Copied, open the form and paste it into the notes, it goes up once checked",sendFormManual:"Copy the text below and paste it into the form",sendNoForm:"Copied, the form is not ready yet, send it to the organiser",sendNoFormManual:"The form is not ready yet, copy the text below and send it to the organiser",openForm:"Open the form",byResident:d=>`Submitted by a local who checked it on ${d}, reviewed before going up`,byOwner:d=>`Provided by the shop (checked ${d}), reviewed before going up`,notOfficial:"These hours come from public media or platform listings, not the place itself, please check before you go",chatSub:"Answers come from this site's data, it will not make things up",chatLabel:"Ask the helper",chatPh:"e.g. breakfast open now",chatSend:"Ask",saysT:"Locals say",cardKicker:"LUZHOU EATS · A POCKET MENU",cardToday:"Today",cardNoHours:"Hours still being checked, confirm before you go",cardSrc:"Hours source",cardChecked:"checked",cardSee:"See it on Luzhou Eats",cardEnd:"Full yet?",photoBy:"Photo: ",vert:"Luzhou · Eats · A pocket menu",footSub:"Still hungry? Scroll up and go again",footTop:"Back to the top",egg1:"Okay, okay, we get it, you are hungry",eggLate:"Still up? The late-night snack gods are with you",eggWhat:"Locals have argued about this for thirty years, over to fate",nShops:n=>`${n} places`,sumSparse:n=>`Browse by cuisine and name · ${n} places with checked hours`,pgKicker:"Hours, in progress",pgLabel:"places have checked opening hours",pgText:"Hours come from the place's own posts first, then media and platforms from the past year",pgGo:"Browse by cuisine",pgHow:"How we check",pendT:"Still gathering details",pendTxt:"Hours, address and price are still being checked, peek at Maps above before you go, and tell us if you know",toTop:"Back to top",holidayDef:"Holiday closure",holidayOff:(n,t)=>`${n}, until ${t}`,holidaySoon:(r,n)=>`${r} ${n}`,holTitle:"Closure notices",holSrc:"Source: ",holChecked:"checked",holLink:"View notice",holBanner:n=>`${n} places have announced upcoming closures, marked on each place, check before you go`,helperT:"Helper",helperSub:"What do you need? Tap and I will take you there",hp_open:"What is open now",hps_open:"Jump to places open right now",hp_pick:"Cannot decide",hps_pick:"Let fate pick something that is open",hp_near:"Find the nearest",hps_near:"Needs location permission, never stored",hp_veg:"Vegetarian only",hps_veg:"Tags come from the saved lists, please confirm with the place",hp_big:"Text too small",hps_big:"Turn senior mode on or off",hp_hours:"Where do the hours come from",hps_hours:"Sources and how they are checked",hp_holiday:"Open during the holidays",hps_holiday:"How holiday closures are marked",hp_share:"Recommend or report hours",hps_share:"Know a good place or the right hours, tell us",hp_tour:"Replay the tour",hps_tour:"Four steps, one minute",hpa_hours:(n,t)=>`${n} of ${t} places have opening hours, taken from the places' own posts first, then media or delivery platforms from the past year marked as not official, each shows its source and check date, the rest say unconfirmed`,hpa_holiday:n=>`Holiday or temporary closures are checked against the places' public notices, and each shows the dates, where it was found and when, ${n} places have a notice now, no notice does not mean open, please check before you go`,onbSkip:"Skip",onbBack:"Back",onbNext:"Next",onbGo:"Get started",onbElder:"Bigger text and buttons, you can change this later in Me",tourBtn:"Replay the tour",noPos:"Locations are still being added, use the list for now",reportHours:"Report opening hours",reportNote:"Know this place's hours? Tell us and they will go up once checked",siteLink:"See it on Luzhou Eats",installT:"Add to your home screen",installBtn:"Add to home screen",installIos:"iPhone: open in Safari, tap Share at the bottom, then Add to Home Screen",installAndroid:"Android: open in Chrome, tap the menu at the top right, then Add to Home screen or Install app",installDone:"Already on your home screen",noCoords:n=>`${n} places have no location yet and only appear in the list`,
 savedTitle:"Your pocket list",savedSub:"Saved places live in this browser only, back them up from Me before switching phones",savedEmpty:"Your pocket is empty",savedEmptySub:"Tap the heart on any place to keep it here, no more deciding twice",goMap:"Go to the map",
 addTitle:"Recommend a Luzhou place",addLead:"Find a place in Google Maps, tap Share, copy and paste it here, we sort out the name and address",step1:"Paste the Google Maps share text or link",step2:"Check the details and pick a cuisine",step3:"Save it to your map or recommend it",
 mineTitle:"Places I added",mineEmpty:"Nothing yet, recommend your first place",pasteLabel:"Google Maps link or share text",pastePh:"For example\nRestaurant name\nhttps://maps.app.goo.gl/...",parseBtn:"Sort it out",
@@ -2016,7 +2012,6 @@ function renderExplore(){
   const subCount = {}; all().forEach(s => subOf(s).forEach(x => subCount[x] = (subCount[x]||0) + 1));
   setTimeout(watchFood, 0);
   renderOut();
-  renderSlip();
   $("cuisineTiles").innerHTML = CUISINES.map(c => `<div class="mcat"><button type="button" class="tile" data-gocu="${c.id}" aria-label="${esc(c[S.lang] + " " + L_("nShops")(counts[c.id]||0))}"><b>${esc(S.lang === "zh" ? c.zs : c.es)}</b><span class="lead2" aria-hidden="true">${foodHTML(c.id)}</span><small>${esc(L_("nShops")(counts[c.id]||0))}</small><svg class="ar" aria-hidden="true"><use href="#i-arrow"/></svg></button><p class="msubs">${SUBS.filter(x => x.main === c.id && subCount[x.id]).map(x => `<button type="button" data-gosub="${x.id}">${esc(subName(x.id))}</button>`).join("")}</p></div>`).join("");
 }
 
@@ -2076,7 +2071,7 @@ function cardHTML({s, st, d}, i){
   const dd = selDay(), pp = closedStatus(s) ? null : periods(s, dd), hrs = selMin() === null ? "" : pp && pp.length && !st.on ? (S.day === "today" ? L_("today") : dayName(dd)) + " " + dayText(s, dd) : (pp && pp.length && st.on && pp.length > 1 ? dayText(s, dd) : "");
   const stM = S.mrt ? stDist(s, stOf(S.mrt)) : null;
   const f = FAV.has(s.id), m = selMin(), meta = [stM !== null ? L_("walkSt")(walkMin(stM)) : null, s.price ? s.price.replace("-", "–") : "", d !== null && d !== undefined ? L_("km")(d) : ""].filter(Boolean);
-  return `<li class="card ${st.on || m === null ? "" : "closed"}" data-id="${esc(s.id)}">
+  return `<li class="card ${st.on || st.unk || m === null ? "" : "closed"}" data-id="${esc(s.id)}">
     ${photoOk(s) ? `<img class="thumb" src="${esc(s.photo.src)}" alt="" loading="lazy" decoding="async" width="72" height="72">` : ""}
     <div class="top"><div><h3><button type="button" data-open="${esc(s.id)}">${esc(nameOf(s))}</button></h3><div class="cat">${esc(cuNames(s))}${s.mine ? " · " + esc(L_("mine")) : ""}</div>${saysOf(s).length ? `<p class="say1">「${esc(saysOf(s)[0].text)}」</p>` : ""}</div></div>
     <button type="button" class="heart" data-fav="${esc(s.id)}" aria-pressed="${f}" aria-label="${esc((f ? L_("favDel") : L_("favAdd")) + " " + nameOf(s))}">${icon("heart")}</button>
@@ -2086,6 +2081,18 @@ function cardHTML({s, st, d}, i){
     <div class="cacts"><a class="btn pri" href="${esc(goLink(s))}" target="_blank" rel="noopener">${icon("pin")}${esc(L_("goThere"))}</a>${s.phone ? `<a class="btn" href="tel:${esc(String(s.phone).replace(/[^\d+]/g, ""))}">${esc(L_("call"))}</a>` : ""}<button class="btn" type="button" data-open="${esc(s.id)}">${esc(L_("detailBtn"))}</button></div>
   </li>`;
 }
+/* 找店：先列分類，點開才看店；標記位置時全部攤開 */
+const GRP = {open:new Set(), all:false}, grpOpen = k => GRP.all || S.pinMode || GRP.open.has(k);
+$("list").addEventListener("click", e => {
+  if (e.target.closest("[data-grpall]")){ GRP.all = !GRP.all; GRP.open.clear(); render(); $("list").querySelector("[data-grpall]")?.focus({preventScroll:true}); return; }
+  const b = e.target.closest("[data-grp]"); if (!b) return;
+  const k = +b.dataset.grp, was = grpOpen(k), top = b.getBoundingClientRect().top;
+  if (GRP.all){ GRP.all = false; $("list").querySelectorAll("[data-grp]").forEach(x => GRP.open.add(+x.dataset.grp)); }
+  was ? GRP.open.delete(k) : GRP.open.add(k); render();
+  /* 點的那一行留在原來的位置，畫面不會跳 */
+  const n = $("list").querySelector(`[data-grp="${k}"]`); if (!n) return; n.focus({preventScroll:true});
+  (isMobile() ? window : $("list").closest(".lscroll")).scrollBy({top:n.getBoundingClientRect().top - top, behavior:"instant"});
+});
 function render(){
   const list = $("list");
   if (loadState === "loading"){ list.setAttribute("aria-busy","true"); list.innerHTML = `<li class="sr">${esc(L_("loading"))}</li>` + Array.from({length:5}, () => `<li class="sk" aria-hidden="true"></li>`).join(""); return; }
@@ -2107,7 +2114,8 @@ function render(){
     const ord = c => { const i = CUISINES.findIndex(x => x.id === c); return i < 0 ? 99 : i; }, key = r => r.s.hours ? -1 : ord((r.s.cuisine || [])[0]);
     rows = rows.map((r, i) => [r, i]).sort((a, b) => key(a[0]) - key(b[0]) || a[1] - b[1]).map(x => x[0]);
     let last = null, n = 0;
-    rows.forEach((r, i) => { const k = key(r); if (k !== last){ last = k; const cnt = rows.filter(x => key(x) === k).length, nm = k === -1 ? L_("grpHours") : cuName((r.s.cuisine || [])[0]); body += `<li class="grp" aria-hidden="false"><h3>${esc(nm)}</h3><span>${cnt}</span></li>`; } body += cardHTML(r, i); });
+    rows.forEach((r, i) => { const k = key(r); if (k !== last){ last = k; const cnt = rows.filter(x => key(x) === k).length, nm = k === -1 ? L_("grpHours") : cuName((r.s.cuisine || [])[0]); body += `<li class="grp"><h3><button type="button" data-grp="${k}" aria-expanded="${grpOpen(k)}"><b>${esc(nm)}</b><span>${esc(L_("showN2")(cnt))}</span></button></h3></li>`; } if (grpOpen(k)) body += cardHTML(r, i); });
+    body = `<li class="grpall"><button type="button" class="linkbtn" data-grpall>${esc(L_(GRP.all ? "grpClose" : "grpAll"))}</button></li>` + body;
   }
   list.innerHTML = rows.length ? (grp ? body : rows.map(cardHTML).join("")) : `<li class="empty"><b>${esc(L_("emptyT"))}</b><span>${esc(L_("emptySub"))}</span><button type="button" class="btn" data-reset>${esc(L_("reset"))}</button></li>`;
   $("fsDone").textContent = L_("showN")(rows.length);
@@ -2294,8 +2302,8 @@ function wrapText(ctx, text, max){ const out = []; let line = ""; for (const ch 
 async function makeCard(s){
   try { await document.fonts.ready; } catch {}
   const sayX = saysOf(s)[0], hcX = closureSoon(s, 21), W = 1080, H = 1410 + (sayX ? 170 : 0) + (hcX ? 60 : 0) + (s.address && wrapText(document.createElement("canvas").getContext("2d"), s.address, 700).length > 1 ? 40 : 0), cv = document.createElement("canvas"); cv.width = W; cv.height = H;
-  const x = cv.getContext("2d"), SF = '"Noto Serif TC","Songti TC",serif', F = '"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif', N = '"Manrope","Noto Sans TC",sans-serif';
-  const bg = "#f3efe7", ink = "#1c2025", mute = "#5c6168", line = "#d8d1c4", clay = "#a65c3a", slate = "#2e4253", ok = "#356548";
+  const x = cv.getContext("2d"), SF = '"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif', F = '"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif', N = '"Manrope","Noto Sans TC",sans-serif';
+  const bg = "#ffffff", ink = "#1f1b14", mute = "#5b574f", line = "#d5d2ca", clay = "#b0231c", slate = "#27408b", ok = "#27563b";
   const P = 88, rr = (X, Y, w, h, r) => { x.beginPath(); if (x.roundRect) x.roundRect(X, Y, w, h, r); else x.rect(X, Y, w, h); };
   x.fillStyle = bg; x.fillRect(0, 0, W, H);
   // 刊頭
@@ -2327,7 +2335,7 @@ async function makeCard(s){
   // 頁尾
   x.fillStyle = clay; x.font = `500 24px ${F}`; x.fillText("※ " + L_("tipShare"), P, H - 226);
   x.fillStyle = ink; x.fillRect(P, H - 190, W - P * 2, 2);
-  x.fillStyle = ink; x.font = `700 44px ${SF}`; x.fillText(L_("cardEnd"), P, H - 112);
+  x.fillStyle = ink; x.font = `700 44px ${F}`; x.fillText(L_("cardEnd"), P, H - 112);
   x.fillStyle = mute; x.font = `500 24px ${F}`; x.fillText(L_("cardSee") + " · " + shopLink(s).replace(/^https?:\/\//, "").slice(0, 46), P, H - 66);
   const url = cv.toDataURL("image/png"), out = $("dCardOut"); out.innerHTML = "";
   const img = new Image(); img.src = url; img.alt = nameOf(s) + " " + L_("makeCard"); img.style.cssText = "width:100%;border-radius:12px;border:1px solid var(--line)";
@@ -2377,8 +2385,7 @@ function renderOut(){
     ${geoCard()}
     <div class="outacts"><a class="btn" href="${NEARBY}" target="_blank" rel="noopener">${z ? "看我附近有開的店" : "Open places near me"}</a></div>
     <p class="outnote">${z ? "這顆按鈕會打開 Google 地圖，由它用你手機的定位找店" : "This opens Google Maps, which uses your phone location to search"}</p>
-    <h3>${z ? "這份名單裡，現在確認有開的" : "On our list and confirmed open"} <small>${op.length}</small></h3>
-    ${op.length ? gomBtns() + `<ul class="outlist">${op.slice(0, 8).map(({s, st}) => `<li><button type="button" data-open="${esc(s.id)}"><b>${esc(nameOf(s))}</b><span>${esc(cuNames(s))}・${esc(L_("untilT")(fmt(st.until)))}${kmTo(s) === null ? "" : "・" + esc(farTxt(kmTo(s)))}</span></button><a href="${esc(goBy(s))}" target="_blank" rel="noopener" data-going>${z ? "怎麼去" : "Go"}</a></li>`).join("")}</ul>` : `<p class="outnote">${z ? "名單裡目前沒有確認營業中的店，其他店的時間還在查，可以先看附近的" : "Nothing on our list is confirmed open now, try the nearby search"}</p>`}`;
+    ${op.length ? `<h3>${z ? "名單裡現在有開的" : "Open now on our list"} <small>${op.length}</small></h3>` + gomBtns() + `<ul class="outlist">${op.slice(0, 8).map(({s, st}) => `<li><button type="button" data-open="${esc(s.id)}"><b>${esc(nameOf(s))}</b><span>${esc(cuNames(s))}・${esc(L_("untilT")(fmt(st.until)))}${kmTo(s) === null ? "" : "・" + esc(farTxt(kmTo(s)))}</span></button><a href="${esc(goBy(s))}" target="_blank" rel="noopener" data-going>${z ? "怎麼去" : "Go"}</a></li>`).join("")}</ul>` : ""}`;
 }
 $("outBox").addEventListener("click", e => {
   const g = e.target.closest("[data-gom]");
@@ -2403,11 +2410,10 @@ function geoCard(){
   if (OUT.me) return `<div class="geook">${msg}${b("stop", z ? "不用了，收回位置" : "Stop using my location", "linkbtn")}</div>`;
   if (OUT.busy) return `<div class="geook">${msg}</div>`;
   if (OUT.geo === "no" || OUT.locMsg) return `<div class="geook">${msg}${b("ask", z ? "使用我的位置" : "Use my location", "linkbtn")}</div>`;
-  return `<section class="geoask" aria-labelledby="geoT"><h3 id="geoT">${z ? "可以借用你的位置嗎" : "May we use your location"}</h3>
-    <p>${z ? "同意的話，會用來做兩件事" : "If you agree, it is used for two things"}</p>
-    <ul><li>${z ? "看你那邊的天氣，只會把大概的位置（約 1 公里範圍）給天氣服務 Open-Meteo" : "Weather where you are, only a rough position (about 1 km) goes to Open-Meteo"}</li><li>${z ? "估算你到蘆洲有多遠，只在你的裝置上算" : "How far you are from Luzhou, worked out on your device only"}</li></ul>
-    <p>${z ? "我們不會存下你的位置，隨時可以收回，不同意也能正常使用" : "Your location is never saved, you can stop any time, and the site works without it"}</p>
-    <div class="geobtns">${b("once", z ? "同意，只有這次" : "Yes, just this time", "btn pri")}${b("always", z ? "同意，下次不用再問" : "Yes, and remember", "btn")}${b("no", z ? "不同意" : "No thanks", "btn")}</div></section>`;
+  return `<section class="geoask" aria-labelledby="geoT"><h3 id="geoT">${z ? "可以用你的位置嗎" : "May we use your location"}</h3>
+    <p>${z ? "看你那邊的天氣、離蘆洲多遠，不會存下來" : "For your local weather and distance, never saved"}</p>
+    <div class="geobtns">${b("once", z ? "這次可以" : "This time", "btn pri")}${b("always", z ? "以後都可以" : "Always", "btn")}${b("no", z ? "不用" : "No", "btn")}</div>
+    <details><summary>${z ? "位置會怎麼用" : "How it is used"}</summary><ul><li>${z ? "天氣：只把大概位置（約 1 公里範圍）給天氣服務 Open-Meteo" : "Weather: only a rough position (about 1 km) goes to Open-Meteo"}</li><li>${z ? "距離：只在你的手機或電腦上算" : "Distance: worked out on your device only"}</li><li>${z ? "隨時可以收回，不同意也能正常用" : "Stop any time, the site works without it"}</li></ul></details></section>`;
 }
 function geoAct(k){
   if (k === "ask"){ OUT.geo = ""; OUT.locMsg = ""; store.set("lz.geo.v1", ""); renderOut(); $("outBox").querySelector("[data-geo]")?.focus({preventScroll:true}); return; }
@@ -2453,8 +2459,8 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) load
 
 /* 暖心短句：每句一次造訪最多出現一次，兩句至少隔 45 秒，有別的提示時不插話 */
 const WARM = {
-  redraw:["不急，慢慢挑", "No rush, take your time"], going:["路上小心，出發前先打電話問有沒有開", "Travel safe, and call ahead to check they are open"],
-  idle:["想不到的話，直接送單也可以", "Not sure? Just send it blank"], long:["看很久囉，眼睛休息一下", "You have been browsing a while, rest your eyes"],
+  redraw:["不急，慢慢挑", "No rush, take your time"], going:["路上小心，出發前先打電話問有沒有開", "Travel safe, and call ahead to check they are open"], 
+  long:["看很久囉，眼睛休息一下", "You have been browsing a while, rest your eyes"],
   back:["好久不見，今天想吃什麼", "Good to see you again, what are you craving"]
 };
 const warmed = new Set(); let warmAt = 0;
@@ -2463,87 +2469,13 @@ function warm(k){
   warmed.add(k); warmAt = Date.now(); toast(WARM[k][zhUI() ? 0 : 1]);
 }
 document.addEventListener("click", e => { if (e.target.closest("[data-going]")) warm("going"); });
-let slipIdle; new IntersectionObserver(es => es.forEach(x => { clearTimeout(slipIdle); if (x.isIntersecting) slipIdle = setTimeout(() => { if (!SLIP.cu.size && !SLIP.picks.length && !document.querySelector("dialog[open]")) warm("idle"); }, 15000); }), {rootMargin:"-35% 0px -35% 0px"}).observe($("slipView"));
 setTimeout(() => warm("long"), 6 * 60000);
 (() => { const last = store.get("lz.seen.v1", 0); store.set("lz.seen.v1", Date.now()); if (last && Date.now() - last > 7 * 864e5) setTimeout(() => warm("back"), 2500); })();
-
-/* 點餐單：只借版型，不放任何店家菜單和價錢 */
-const SLIP = {cu:new Set(), meal:null, fav:false, fresh:false, z:1, back:false, picks:[], n:0};
-const SL = () => S.lang === "zh"
-  ? {name:"蘆洲食光 點單", date:"日期", item:"品　　名", n:"間數", want:"想吃", meal:"哪一餐", any:"都可以", fav:"只抽收藏的店", fresh:"只抽沒吃過的", send:"送　單", note:"沒勾口味就是全部都抽", got:"你的餐點來了", again:"重抽三間", back:"回去改單", none:"這張單抽不到店，少勾一點再試試", unk:"營業時間尚未確認，出發前先問一下", open:"公告時間有開", turn:"翻面", all:"直接逛全部分類", zin:"放大", zout:"縮小"}
-  : {name:"Luzhou order slip", date:"Date", item:"Item", n:"Places", want:"Want", meal:"Which meal", any:"Any", fav:"Saved places only", fresh:"Places I have not tried", send:"Send order", note:"Tick nothing to draw from everything", got:"Your order is ready", again:"Draw again", back:"Edit order", none:"Nothing matches, try fewer filters", unk:"Hours not confirmed, check before you go", open:"Listed as open", turn:"Flip", all:"Browse all categories", zin:"Zoom in", zout:"Zoom out"};
-function renderSlip(){
-  const t = SL(), count = {}; all().forEach(s => { if (!closedStatus(s)) cuOf(s).forEach(c => count[c] = (count[c] || 0) + 1); });
-  const now = new Date(), box = (k, v, on, label) => `<button type="button" class="tick" role="checkbox" aria-checked="${on}" data-${k}="${v}" aria-label="${esc(label)}"></button>`;
-  $("slipFront").innerHTML = `<div class="shead"><span>${t.date}</span><u>${now.getMonth()+1}/${now.getDate()}</u></div><h3>${t.name}</h3>
-    <table><thead><tr><th>${t.item}</th><th>${t.n}</th><th>${t.want}</th></tr></thead><tbody>${CUISINES.filter(c => count[c.id]).map(c => `<tr data-row><th scope="row"><span class="inm">${esc(c[S.lang])}</span></th><td class="num">${count[c.id]}</td><td>${box("scu", c.id, SLIP.cu.has(c.id), c[S.lang])}</td></tr>`).join("")}</tbody></table>
-    <p class="slab">${t.meal}</p><div class="smeals">${[null].concat(WMEALS).map(m => `<button type="button" aria-pressed="${SLIP.meal === m}" data-sm="${m || ""}">${m ? esc(L_({breakfast:"wBreakfast", lunch:"wLunch", dinner:"wDinner", latenight:"wLate"}[m])) : t.any}</button>`).join("")}</div>
-    <table><tbody><tr data-row><th scope="row">${t.fav}</th><td>${box("sopt", "fav", SLIP.fav, t.fav)}</td></tr><tr data-row><th scope="row">${t.fresh}</th><td>${box("sopt", "fresh", SLIP.fresh, t.fresh)}</td></tr></tbody></table>
-    <button type="button" class="ssend" data-send>${t.send}</button><p class="snote">${t.note}</p>`;
-  $("slipTurn").textContent = t.turn; $("allCu").textContent = t.all; $("slipIn").setAttribute("aria-label", t.zin); $("slipOut").setAttribute("aria-label", t.zout);
-  renderSlipBack();
-}
-function renderSlipBack(){
-  const t = SL(), d = new Date().getDay();
-  $("slipBack").innerHTML = `<h3>${t.got}</h3>${SLIP.picks.length ? `<ol>${SLIP.picks.map(s => `<li><button type="button" data-open="${esc(s.id)}"><b>${esc(nameOf(s))}</b><span>${esc(cuNames(s))}</span><small>${s.hours && SLIP.meal && mealMatch(s, SLIP.meal, d) ? t.open : s.hours ? esc(dayText(s, d)) : t.unk}</small></button></li>`).join("")}</ol>` : `<p class="snote">${t.none}</p>`}
-    <button type="button" class="ssend" data-send>${t.again}</button><button type="button" class="sback" data-turn>${t.back}</button>`;
-}
-function slipDraw(){
-  SLIP.drawn = true;
-  const d = new Date().getDay(), k = dkey(new Date()), m = SLIP.meal;
-  let pool = all().filter(s => !closedStatus(s) && !closureOn(s, k) && (!SLIP.fav || FAV.has(s.id)) && (!SLIP.fresh || !ATE[s.id]) && (!SLIP.cu.size || cuOf(s).some(c => SLIP.cu.has(c))));
-  if (m) pool = pool.filter(s => s.hours ? mealMatch(s, m, d) : (cuOf(s).some(c => WFIT[m].includes(c)) || (m === "latenight" && (s.meals || []).includes("latenight"))) && !(m !== "breakfast" && cuOf(s).every(c => c === "breakfast" || c === "sweets")));
-  const last = SLIP.picks.map(s => s.id), fresh = pool.filter(s => !last.includes(s.id));
-  SLIP.picks = wShuffle(fresh).concat(wShuffle(pool.filter(s => last.includes(s.id)))).slice(0, 3);
-}
-/* 翻的時候才用 3D，停下來換回平面，字才不會糊 */
-let slipFlat = 0;
-function slipFlip(back){
-  if (back && !SLIP.drawn && loadState === "ok"){ slipDraw(); renderSlipBack(); }
-  const el = $("slip"), ani = back !== SLIP.back && !calmUI(); SLIP.back = back; clearTimeout(slipFlat);
-  if (ani){ el.classList.add("still"); el.classList.remove("flat"); void el.offsetWidth; el.classList.remove("still"); slipFlat = setTimeout(() => el.classList.add("flat"), 640); }
-  el.classList.toggle("turned", back); $("slipFront").inert = back; $("slipBack").inert = !back;
-}
-function slipZoom(z){
-  SLIP.z = Math.min(2.2, Math.max(1, z)); $("slip").style.zoom = SLIP.z; $("slipPct").textContent = Math.round(SLIP.z * 100) + "%";
-  if (SLIP.z === 1) $("slipView").scrollLeft = 0;
-}
-$("slipIn").onclick = () => slipZoom(SLIP.z + .2);
-$("slipOut").onclick = () => slipZoom(SLIP.z - .2);
-$("slipTurn").onclick = () => slipFlip(!SLIP.back);
-$("slip").addEventListener("click", e => {
-  const b = e.target.closest("button") || e.target.closest("[data-row]")?.querySelector(".tick"); if (!b) return;
-  const D = b.dataset;
-  if (D.scu){ SLIP.cu.has(D.scu) ? SLIP.cu.delete(D.scu) : SLIP.cu.add(D.scu); b.setAttribute("aria-checked", SLIP.cu.has(D.scu)); }
-  else if (D.sopt){ SLIP[D.sopt] = !SLIP[D.sopt]; b.setAttribute("aria-checked", SLIP[D.sopt]); }
-  else if (D.sm !== undefined){ SLIP.meal = D.sm || null; b.parentElement.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); }
-  else if (D.send !== undefined){ const again = SLIP.back; slipDraw(); renderSlipBack(); slipFlip(true); if (again && ++SLIP.n >= 3) warm("redraw"); $("slipView").scrollTop = 0; if ($("slipView").getBoundingClientRect().top < 0) $("slipView").scrollIntoView({block:"start", behavior:"smooth"}); }
-  else if (D.turn !== undefined) slipFlip(false);
-});
-/* 兩指縮放、點兩下還原、左右滑翻面；電腦按住 Ctrl 或 ⌘ 滾輪縮放 */
-(() => {
-  const v = $("slipView"), gap = e => Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-  let start = null, pinch = null, lastTap = 0;
-  v.addEventListener("touchstart", e => {
-    if (e.touches.length === 2){ pinch = {g:gap(e), z:SLIP.z}; start = null; }
-    else start = {x:e.touches[0].clientX, y:e.touches[0].clientY};
-  }, {passive:true});
-  v.addEventListener("touchmove", e => { if (pinch && e.touches.length === 2){ e.preventDefault(); slipZoom(pinch.z * gap(e) / pinch.g); } }, {passive:false});
-  v.addEventListener("touchend", e => {
-    if (pinch){ if (!e.touches.length) pinch = null; return; }
-    if (!start) return;
-    const dx = e.changedTouches[0].clientX - start.x, dy = e.changedTouches[0].clientY - start.y; start = null;
-    if (SLIP.z === 1 && Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6) return slipFlip(!SLIP.back);
-    if (Math.abs(dx) < 8 && Math.abs(dy) < 8 && !e.target.closest("button,[data-row]")){ const n = Date.now(); if (n - lastTap < 320) slipZoom(SLIP.z > 1 ? 1 : 1.6); lastTap = n; }
-  });
-  v.addEventListener("dblclick", e => { if (isMouse() && !e.target.closest("button,[data-row]")) slipZoom(SLIP.z > 1 ? 1 : 1.6); });
-  v.addEventListener("wheel", e => { if (e.ctrlKey || e.metaKey){ e.preventDefault(); slipZoom(SLIP.z - e.deltaY * .01); } }, {passive:false});
-})();
 
 /* 交給命運：轉盤 */
 const WMEALS = ["breakfast","lunch","dinner","latenight"];
 const WFIT = {breakfast:["breakfast"], lunch:["noodles","rice","snack","taiwanese","intl","healthy","hotpot","grill"], dinner:["noodles","rice","hotpot","grill","taiwanese","intl","snack","healthy"], latenight:["snack","noodles","grill","hotpot"]};
-const WCOL = ["#2e4253","#f8f5ef","#a65c3a","#e9e3d8","#3d5468","#f3efe7","#7d4a33","#d8d1c4"];
+const WCOL = ["#1f1b14","#f3f3f1","#b0231c","#ffffff","#27408b","#f3f3f1","#b0231c","#ffffff"];
 let wMeal = null, wRot = 0, wList = [], wBusy = false;
 function wDefault(){ const n = new Date(), m = n.getHours()*60 + n.getMinutes(); return m >= 300 && m < 630 ? "breakfast" : m >= 630 && m < 900 ? "lunch" : m >= 900 && m < 1260 ? "dinner" : "latenight"; }
 function wPool(){
@@ -2594,7 +2526,9 @@ function wTick(ms){
   st.addEventListener("wheel", e => { if (wBusy || wList.length < 2) return; e.preventDefault(); const d = (Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX) * (e.deltaMode ? 18 : 1); sum += d; wRot += d * .25; $("wRot").style.transition = "none"; $("wRot").style.transform = `rotate(${wRot}deg)`; clearTimeout(tw); tw = setTimeout(() => { const s = sum; sum = 0; if (Math.abs(s) > 60) wSpin({dir:Math.sign(s), turns:Math.min(9, 3 + Math.round(Math.abs(s) / 160))}); }, 110); }, {passive:false});
   $("wheelDlg").addEventListener("keydown", e => { if ((e.key === "ArrowRight" || e.key === "ArrowLeft") && !e.target.matches("input")){ e.preventDefault(); wSpin({dir:e.key === "ArrowRight" ? 1 : -1, turns:5}); } });
 }
+let wSpins = 0;
 function wSpin(o){
+  if (++wSpins >= 4) setTimeout(() => warm("redraw"), 6500);
   if (wBusy || wList.length < 2) return; wBusy = true; $("wRes").hidden = true;
   const n = wList.length, seg = 360 / n; let i = Math.floor(Math.random() * n);
   const target = 360 - (i + 0.5) * seg + (Math.random() - .5) * seg * .6;
@@ -2776,7 +2710,6 @@ function flyHeart(from){
   el.animate([{transform:"translate(0,0) scale(.6)"},{transform:`translate(${dx * .35}px,${Math.min(0, dy) * .35 - 46}px) scale(1.35) rotate(-14deg)`, offset:.4},{transform:`translate(${dx}px,${dy}px) scale(.6)`, opacity:1, offset:.88},{transform:`translate(${dx}px,${dy}px) scale(.2)`, opacity:0}], {duration:1100, easing:"cubic-bezier(.4,0,.25,1)"}).onfinish = () => { el.remove(); to.animate([{transform:"scale(1)"},{transform:"scale(1.16)"},{transform:"scale(1)"}], {duration:260}); };
 }
 function labelPola(){ document.querySelectorAll("[data-pola]").forEach(b => { b.querySelector(".pback").textContent = L_("polaB")[b.dataset.pola - 1]; b.setAttribute("aria-label", b.getAttribute("aria-pressed") === "true" ? L_("polaB")[b.dataset.pola - 1] : L_("polaL")(b.dataset.pola)); }); }
-$("cue").onclick = () => $("scenes").scrollIntoView({block:"start", behavior:calmUI() ? "auto" : "smooth"});
 $("scenes").addEventListener("click", e => { const b = e.target.closest("[data-pola]"); if (!b) return; const on = b.getAttribute("aria-pressed") !== "true"; document.querySelectorAll("[data-pola]").forEach(x => x.setAttribute("aria-pressed", x === b && on)); labelPola(); });
 if ("IntersectionObserver" in window && !calmUI()){ $("scenes").classList.add("undev"); new IntersectionObserver((en, io) => { if (en.some(x => x.isIntersecting)){ $("scenes").classList.remove("undev"); $("scenes").classList.add("dev"); io.disconnect(); } }, {threshold:.35}).observe($("scenes")); }
 { /* 首頁印章：蓋一下，換一個答案 */
@@ -2821,8 +2754,8 @@ function removeMine(id){ MINE = MINE.filter(m => m.id !== id); store.set("lz.min
 /* ===== 照片與心得：一步一步問，資料不自動送出 ===== */
 const PHS = {
  zh:{
-  invK:"一起把蘆洲收進來", invP:"你手機裡，應該也有一張蘆洲", invPs:"一碗熱湯、一塊老招牌、一句真心話，都能讓下一個人更想出門吃飯", btnP:"分享照片或心得",
-  invW:"你的口袋裡，應該也有一間蘆洲的店", invWs:"寫一句真心話，讓下一個人更想出門吃飯", btnW:"寫下我的心得",
+  invK:"換你推薦", invP:"你有拍蘆洲的店嗎", invPs:"餐點、招牌、店門口都可以，一起放上來給大家看", btnP:"分享照片或心得",
+  invW:"你都去哪間吃", invWs:"跟大家說你都點什麼、好不好吃", btnW:"寫下我的心得",
   linkP:"分享這間店的照片或心得", linkW:"寫下這間店的心得",
   back:"上一步", next:"下一步", start:"開始", step:(a,b)=>`第 ${a} 步，共 ${b} 步`,
   introT:"把你的蘆洲，分給大家看", introB:["大概一分鐘，一次只問一題","網站不是營利使用，照片和心得只給大家參考和欣賞","完全自願，想放再放，之後也可以請我們撤下","填的內容先留在你的手機裡，最後由你自己送出"],
@@ -2836,7 +2769,7 @@ const PHS = {
   terms:[["用在哪裡","蘆洲食光網站，和分享這個網站時的預覽畫面，網站公開在網路上，各地都看得到"],["怎麼用","會調整大小、裁切和壓縮，方便手機瀏覽，不會拿去賣，也不會轉授權給別人"],["用多久","從放上網站開始，到你請我們撤下為止"],["費用","網站不是營利使用，所以沒有稿費，也不會向你收費"],["權利","著作權還是你的，你可以繼續用在任何地方"],["撤下","隨時可以從網站的回饋表單告訴我們，會盡快移除，但別人已經下載或轉傳的，以及網站的舊版紀錄，沒辦法全部收回"]],
   c1:"照片是我自己拍的，或我已經取得拍攝者同意", c1o:"我可以代表店家提供，照片是店家拍的，或已經取得拍攝者同意", c2:"我同意蘆洲食光依照上面的方式，無償使用我提供的照片", c3:"照片裡沒有認得出來的人，或他們都同意公開", c4:"心得是我自己的真實感受，同意刊登在網站上", c4o:"文字由店家提供，內容屬實，同意刊登在網站上",
   minor:"未滿 18 歲的話，請先問過爸媽或監護人",
-  pdT:"個人資料怎麼處理", pd:"蒐集的人是蘆洲食光網站管理者，用來標示作者、確認授權和處理撤下。會用到你填的暱稱，以及你在表單裡留下的聯絡方式。暱稱會公開，聯絡方式只有管理者看得到，保存到內容撤下為止。資料會存放在 Google 表單，公開的內容放在 GitHub，主機可能在國外。你可以隨時要求查詢、閱覽、複製、更正、停止使用或刪除。不提供也不影響使用網站，只是我們沒辦法刊登",
+  pdT:"個人資料怎麼處理", pd:"蒐集的人是蘆洲食光網站管理者，用來標示作者、確認授權和處理撤下；會用到你填的暱稱，以及你在表單裡留下的聯絡方式；暱稱會公開，聯絡方式只有管理者看得到，保存到內容撤下為止；資料會存放在 Google 表單，公開的內容放在 GitHub，主機可能在國外；你可以隨時要求查詢、閱覽、複製、更正、停止使用或刪除；不提供也不影響使用網站，只是我們沒辦法刊登",
   doneT:"都準備好了，剩最後一步", doneP:"按下面的按鈕，會複製這段內容並打開 Google 表單，把內容貼上、選好照片就能送出", doneW:"按下面的按鈕，會複製這段內容並打開 Google 表單，第一題選「網站建議或其他」，再把內容貼上送出", doneN:"送出後會先看過再放上網站，不是每一張都會刊登", login:"上傳照片時，Google 會請你登入帳號",
   goP:"複製內容，去上傳照片", goW:"複製內容，去送出心得", noForm:"照片上傳表單還沒設定，這是管理者預覽", copied:"內容複製好了，到表單貼上就可以", copyNo:"沒辦法自動複製，請長按上面的內容複製",
   eWho:"選一個就好", eShop:"告訴我們是哪一間店", eWhat:"至少選一項", eWords:"寫一句話就可以", eNick:"寫一個暱稱，或選匿名", eAgree:"每一項都勾選，才能繼續",
@@ -3258,7 +3191,7 @@ if (window.visualViewport){ const vv = visualViewport, kb = () => document.body.
   ["lscroll","lpanel"].forEach(id => $(id).addEventListener("scroll", e => { const t = e.target, f = t.scrollHeight - t.clientHeight; if (f > 0) $("listTop").style.setProperty("--eat", Math.min(1, t.scrollTop / f).toFixed(3)); }, {passive:true}));
   const listScroller = () => isMobile() ? $("lscroll") : $("lpanel");
   let tk = 0;
-  const onWin = () => { if (tk) return; tk = requestAnimationFrame(() => { tk = 0; const y = scrollY; $("cue").classList.toggle("off", y > 60); const full = document.documentElement.scrollHeight - innerHeight, nearEnd = y > full - 160; eatBowl($("topBtn"), full > 0 ? y / full : 0); $("topBtn").hidden = (S.view === "map" && !pageList()) || !(y > innerHeight * 1.2 || (nearEnd && y > 300)); }); };
+  const onWin = () => { if (tk) return; tk = requestAnimationFrame(() => { tk = 0; const y = scrollY; const full = document.documentElement.scrollHeight - innerHeight, nearEnd = y > full - 160; eatBowl($("topBtn"), full > 0 ? y / full : 0); $("topBtn").hidden = (S.view === "map" && !pageList()) || !(y > innerHeight * 1.2 || (nearEnd && y > 300)); }); };
   addEventListener("scroll", onWin, {passive:true}); addEventListener("hashchange", () => setTimeout(onWin, 50));
   const onList = e => { $("listTop").hidden = e.currentTarget.scrollTop < 600; };
   $("lscroll").addEventListener("scroll", onList, {passive:true}); $("lpanel").addEventListener("scroll", onList, {passive:true});
